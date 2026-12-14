@@ -15,6 +15,9 @@ terraform {
       #
       # 2.0.0 은 REST v2 기반 재작성판이다 (1.0.8 이 쓰던 REST v1 은 2026-11-15 폐기).
       # 정확한 버전 고정. 자세한 내용은 terraform/README.md 참조 (#115).
+      # 2.2.0 (2026-12-11) is a GitHub release only; the registry served 2.0.0
+      # as the newest on 2026-12-14 (#200).
+      # 2.2.0 은 GitHub 릴리스뿐이고 2026-12-14 레지스트리 최신은 2.0.0 (#200).
       version = "= 2.0.0"
     }
   }

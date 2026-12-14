@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-14",
+ "terraform": "1.17.2",
+ "provider": "2.0.0 -> 2.2.0 (GitHub release, filesystem mirror)",
+ "steps": [
+  [
+   "22:30:58",
+   "terraform init rc 0 2.1s https://developer.hashicorp.com/terraform/cli/plugins/signing | Terraform has created a lock file .terraform.lock.hcl to record the provider | selections it made above. Include this file in your version control repository | so that Terraform can guarantee to make the same selections by default when | you run \"terraform init\" in the future. | Terraform has been successfully initialized!"
+  ],
+  [
+   "22:30:59",
+   "terraform apply rc 1 1.5s   with runpod_pod.lab, |   on main.tf line 29, in resource \"runpod_pod\" \"lab\": |   29: resource \"runpod_pod\" \"lab\" { | API returned status 400: {\"detail\":\"There are no longer any instances | available with the requested specifications. Please refresh and try | again.\",\"status\":400,\"title\":\"Bad Request\"}"
+  ],
+  [
+   "22:30:59",
+   "terraform destroy rc 0 0.1s Changes to Outputs: |   - cost_reminder = \"This Pod is billing per minute right now. Run `terraform destroy` when done. / \uc774 Pod \ub294 \uc9c0\uae08 \ubd84 \ub2e8\uc704\ub85c \uacfc\uae08\ub418\uace0 \uc788\uc2b5\ub2c8\ub2e4. \ub05d\ub098\uba74 `terraform destroy` \ub97c \uc2e4\ud589\ud558\uc138\uc694.\" -> null | You can apply this plan to save these new output values to the Terraform | state, without changing any real infrastructure. | Destroy complete! Resources: 0 destroyed."
+  ],
+  [
+   "22:30:59",
+   "terraform init rc 0 0.1s Initializing the backend... | Initializing provider plugins... | - Reusing version 2.0.0 of runpod/runpod from the dependency lock file | - Using previously-installed runpod/runpod v2.0.0 | Terraform has been successfully initialized!"
+  ],
+  [
+   "22:31:01",
+   "terraform apply rc 0 2.1s placement = { |   \"data_center_id\" = tostring(null) |   \"gpu_type_id\" = \"NVIDIA GeForce RTX 4090\" | } | pod_id = \"z0fcriu0ausp1x\" | pod_status = \"RUNNING\""
+  ],
+  [
+   "22:31:01",
+   "A 2.0.0 apply NVIDIA GeForce RTX 4090 z0fcriu0ausp1x 2.1s"
+  ],
+  [
+   "22:31:19",
+   "A ssh after 14 s; PID1 etimes 15"
+  ],
+  [
+   "22:31:19",
+   "terraform init rc 0 0.3s darwin_arm64, so Terraform running on another platform will fail to install | these providers. | To calculate additional checksums for another platform, run: |   terraform providers lock -platform=linux_amd64 | (where linux_amd64 is the platform to generate) | Terraform has been successfully initialized!"
+  ],
+  [
+   "22:31:19",
+   "upgrade ['- Finding runpod/runpod versions matching \"2.2.0\"...', '- Installing runpod/runpod v2.2.0...', '- Installed runpod/runpod v2.2.0 (unauthenticated)']"
+  ],
+  [
+   "22:31:21",
+   "terraform plan rc 0 1.9s   with runpod_pod.lab, |   on main.tf line 29, in resource \"runpod_pod\" \"lab\": |   29: resource \"runpod_pod\" \"lab\" { | API returned status 401: {\"error\":{}} | The deprecated attributes served by the GraphQL shim are reported as null. | Remove them from the configuration to stop depending on that API."
+  ],
+  [
+   "22:31:25",
+   "terraform plan rc 0 1.1s   with runpod_pod.lab, |   on main.tf line 29, in resource \"runpod_pod\" \"lab\": |   29: resource \"runpod_pod\" \"lab\" { | API returned status 401: {\"error\":{}} | The deprecated attributes served by the GraphQL shim are reported as null. | Remove them from the configuration to stop depending on that API."
+  ],
+  [
+   "22:31:25",
+   "rename plan ~ update in-place | ~ resource \"runpod_pod\" \"lab\" { | ~ args              = null -> (known after apply) | ~ cost              = 0.89 -> (known after apply) | ~ created_at        = \"2026-12-14T13:31:00Z\" -> (known after apply) | ~ cuda_version      = \"13.2\" -> (known after apply) | ~ env               = { | ~ global_networking = false -> (known after apply) | ~ locked            = false -> (known after apply) | ~ memory_in_gb      = 50 -> (known after apply) | ~ name              = \"hol-200b-pod\""
+  ],
+  [
+   "22:31:28",
+   "terraform apply rc 0 2.6s placement = { |   \"data_center_id\" = tostring(null) |   \"gpu_type_id\" = \"NVIDIA GeForce RTX 4090\" | } | pod_id = \"z0fcriu0ausp1x\" | pod_status = \"RUNNING\""
+  ],
+  [
+   "22:31:53",
+   "rename: name now hol-200b-pod-renamed PID1 etimes before 21 after 23 ssh endpoint same False"
+  ],
+  [
+   "22:31:58",
+   "terraform plan rc 0 1.0s   with runpod_pod.lab, |   on main.tf line 29, in resource \"runpod_pod\" \"lab\": |   29: resource \"runpod_pod\" \"lab\" { | API returned status 401: {\"error\":{}} | The deprecated attributes served by the GraphQL shim are reported as null. | Remove them from the configuration to stop depending on that API."
+  ],
+  [
+   "22:31:58",
+   "wait_for_ready plan ~ update in-place | ~ resource \"runpod_pod\" \"lab\" { | ~ args              = null -> (known after apply) | + cluster_id        = (known after apply) | + cluster_ip        = (known after apply) | ~ cost              = 0.89 -> (known after apply) | ~ created_at        = \"2026-12-14T13:31:00Z\" -> (known after apply) | ~ cuda_version      = \"13.2\" -> (known after apply) | + data_center_id    = (known after apply) | ~ env               = { | ~ global_networking = false -> (known after apply) | ~ locke"
+  ],
+  [
+   "22:32:01",
+   "terraform apply rc 0 2.7s placement = { |   \"data_center_id\" = tostring(null) |   \"gpu_type_id\" = \"NVIDIA GeForce RTX 4090\" | } | pod_id = \"z0fcriu0ausp1x\" | pod_status = \"RUNNING\""
+  ],
+  [
+   "22:32:15",
+   "wait_for_ready apply on existing: PID1 etimes before 26 after 44"
+  ],
+  [
+   "22:32:19",
+   "terraform destroy rc 0 3.6s     } -> null |   - pod_id        = \"z0fcriu0ausp1x\" -> null |   - pod_status    = \"RUNNING\" -> null | runpod_pod.lab: Destroying... [id=z0fcriu0ausp1x] | runpod_pod.lab: Destruction complete after 1s | Destroy complete! Resources: 1 destroyed."
+  ],
+  [
+   "22:32:19",
+   "destroy 1 0 3.6s"
+  ],
+  [
+   "22:34:09",
+   "terraform apply rc 0 110.9s placement = { |   \"data_center_id\" = \"US-NC-1\" |   \"gpu_type_id\" = \"NVIDIA GeForce RTX 4090\" | } | pod_id = \"3k3e17eprm3j4y\" | pod_status = \"RUNNING\""
+  ],
+  [
+   "22:34:13",
+   "B wait_for_ready create apply 110.9s ssh at once (0, 'GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-<uuid>)\\n      4') 3.1s after apply"
+  ],
+  [
+   "22:34:13",
+   "B jupyter proxy right after apply 403 3.1s after apply"
+  ],
+  [
+   "22:39:16",
+   "B jupyter 200 at 306.3 not 200 (403)"
+  ],
+  [
+   "22:39:16",
+   "B outputs status RUNNING"
+  ],
+  [
+   "22:39:18",
+   "terraform destroy rc 0 2.0s     } -> null |   - pod_id        = \"3k3e17eprm3j4y\" -> null |   - pod_status    = \"RUNNING\" -> null | runpod_pod.lab: Destroying... [id=3k3e17eprm3j4y] | runpod_pod.lab: Destruction complete after 1s | Destroy complete! Resources: 1 destroyed."
+  ],
+  [
+   "22:39:18",
+   "destroy 2 0 2.0s"
+  ],
+  [
+   "22:39:20",
+   "terraform init rc 0 2.0s https://developer.hashicorp.com/terraform/cli/plugins/signing | Terraform has created a lock file .terraform.lock.hcl to record the provider | selections it made above. Include this file in your version control repository | so that Terraform can guarantee to make the same selections by default when | you run \"terraform init\" in the future. | Terraform has been successfully initialized!"
+  ],
+  [
+   "22:39:23",
+   "terraform apply rc 0 3.1s test_command = <<EOT | curl -X POST \"https://api.runpod.ai/v2/t0tou6v2eztyan/runsync\" \\ |   -H \"Authorization: Bearer $RUNPOD_API_KEY\" \\ |   -H \"Content-Type: application/json\" \\ |   -d '{\"input\": {\"name\": \"Terraform\"}}' | EOT"
+  ],
+  [
+   "22:39:23",
+   "terraform init rc 0 0.1s darwin_arm64, so Terraform running on another platform will fail to install | these providers. | To calculate additional checksums for another platform, run: |   terraform providers lock -platform=linux_amd64 | (where linux_amd64 is the platform to generate) | Terraform has been successfully initialized!"
+  ],
+  [
+   "22:39:26",
+   "terraform plan rc 0 2.8s   with runpod_serverless_endpoint.hello, |   on main.tf line 29, in resource \"runpod_serverless_endpoint\" \"hello\": |   29: resource \"runpod_serverless_endpoint\" \"hello\" { | API returned status 401: {\"error\":{}} | The deprecated attributes served by the GraphQL shim are reported as null. | Remove them from the configuration to stop depending on that API."
+  ],
+  [
+   "22:39:58",
+   "01 request wall 32.4 COMPLETED delay 31326 {\"greeting\": \"Hello, Terraform!\", \"worker_id\": \"t3ywfee9fs2xoz\"}"
+  ],
+  [
+   "22:40:04",
+   "terraform destroy rc 0 5.8s     EOT -> null | runpod_serverless_endpoint.hello: Destroying... [id=t0tou6v2eztyan] | runpod_serverless_endpoint.hello: Destruction complete after 2s | runpod_template.hello: Destroying... [id=h0waggzxey] | runpod_template.hello: Destruction complete after 1s | Destroy complete! Resources: 2 destroyed."
+  ],
+  [
+   "22:40:04",
+   "01 destroy 0 5.8s"
+  ],
+  [
+   "22:40:30",
+   "end pods [] volumes [] endpoints [('3xiuyqtrh6r0zl', '02-llm-chat'), ('ku3jultxavac2v', '01-hello-world')] templates [] spend {'current': 0, 'limit': 100}"
+  ]
+ ],
+ "plan_after_upgrade_rc": 0,
+ "plan01_after_upgrade_rc": 0
+}
