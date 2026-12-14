@@ -132,6 +132,12 @@ This keeps each lab self-contained, matching Runpod's own repos — `runpod-work
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}" alt="Releases tab of 02-llm-chat: one release per merge to main" loading="lazy" width="1400" height="998"></a><figcaption>Releases (02-llm-chat), 2026-11-07: release #24 is the merge of PR #51, which changed only <code>inference-characterization/</code> files.</figcaption></figure>
 
+**After a repository rename** ([#210](https://github.com/litkhai/notes-on-runpod/issues/210)). The connection follows the repository, not its name. `litkhai/runpod-hols` became `litkhai/notes-on-runpod` on 2026-12-14; both endpoints built the rename merge and the next one and rolled them out. The build image switched from `litkhai-runpod-hols-main-…` to `litkhai-notes-on-runpod-main-…` at the rename commit itself (`GET /v2/serverless/{id}/builds`). The endpoint's **GitHub repository** field still shows, and links to, the old name, which GitHub redirects. Nothing needed reconnecting. Read on 2026-12-14; nothing was changed in the console.
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}" alt="Endpoint details of 02-llm-chat: GitHub repository still litkhai/runpod-hols" loading="lazy" width="1568" height="124"></a><figcaption>02-llm-chat, 2026-12-14, after the rename: the <strong>GitHub repository</strong> field keeps the old name.</figcaption></figure>
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}" alt="Builds tab of 02-llm-chat: the rename merge and the next one built from main" loading="lazy" width="1254" height="411"></a><figcaption>Builds (02-llm-chat), same day: the rename merge and the next merge both built, the latest active.</figcaption></figure>
+
 ### Measured on a live endpoint
 
 Lab 01 deployed from GitHub, CPU workers, `workers_min = 0`:
@@ -478,6 +484,12 @@ docker buildx build --file /app/<id>/temp/serverless/01-hello-worker/Dockerfile 
 </div>
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}" alt="02-llm-chat 의 Releases 탭: main 에 머지할 때마다 릴리스 하나" loading="lazy" width="1400" height="998"></a><figcaption>Releases (02-llm-chat), 2026-11-07: 릴리스 #24 는 <code>inference-characterization/</code> 파일만 바꾼 PR #51 의 머지다.</figcaption></figure>
+
+**저장소 이름을 바꾼 뒤** ([#210](https://github.com/litkhai/notes-on-runpod/issues/210)). 연결은 이름이 아니라 저장소를 따라갑니다. 2026-12-14 에 `litkhai/runpod-hols` 가 `litkhai/notes-on-runpod` 로 바뀌었고, 두 엔드포인트 모두 이름 변경 머지와 그다음 머지를 빌드해 배포했습니다. 빌드 이미지 이름은 이름 변경 커밋에서 바로 `litkhai-runpod-hols-main-…` 에서 `litkhai-notes-on-runpod-main-…` 으로 바뀌었습니다 (`GET /v2/serverless/{id}/builds`). 엔드포인트의 **GitHub repository** 필드는 여전히 옛 이름을 보여주고 그 주소로 링크하며, GitHub 가 새 주소로 넘겨줍니다. 다시 연결할 것은 없었습니다. 2026-12-14 에 읽기만 했고 콘솔에서는 아무것도 바꾸지 않았습니다.
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}" alt="02-llm-chat 엔드포인트 정보: GitHub repository 가 여전히 litkhai/runpod-hols" loading="lazy" width="1568" height="124"></a><figcaption>이름 변경 뒤의 02-llm-chat, 2026-12-14: <strong>GitHub repository</strong> 필드는 옛 이름 그대로입니다.</figcaption></figure>
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}" alt="02-llm-chat 의 Builds 탭: 이름 변경 머지와 그다음 머지가 main 에서 빌드됨" loading="lazy" width="1254" height="411"></a><figcaption>Builds (02-llm-chat), 같은 날: 이름 변경 머지와 다음 머지가 모두 빌드됐고 최신 빌드가 활성입니다.</figcaption></figure>
 
 ### 실제 엔드포인트 실측
 
@@ -826,6 +838,12 @@ docker buildx build --file /app/<id>/temp/serverless/01-hello-worker/Dockerfile 
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}" alt="02-llm-chat 的 Releases 标签页：每次合并到 main 都有一个 release" loading="lazy" width="1400" height="998"></a><figcaption>Releases（02-llm-chat），2026-11-07：release #24 是 PR #51 的合并，而它只改了 <code>inference-characterization/</code> 下的文件。</figcaption></figure>
 
+**仓库改名之后**（[#210](https://github.com/litkhai/notes-on-runpod/issues/210)）。连接跟随的是仓库本身，而不是名称。2026-12-14 `litkhai/runpod-hols` 改名为 `litkhai/notes-on-runpod`；两个端点都构建并发布了改名合并及其后的一次合并。构建镜像名称在改名提交本身就从 `litkhai-runpod-hols-main-…` 变为 `litkhai-notes-on-runpod-main-…`（`GET /v2/serverless/{id}/builds`）。端点的 **GitHub repository** 字段仍显示并链接旧名称，由 GitHub 重定向。无需重新连接。2026-12-14 只读查看，未在控制台中做任何更改。
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}" alt="02-llm-chat 端点详情：GitHub repository 仍为 litkhai/runpod-hols" loading="lazy" width="1568" height="124"></a><figcaption>改名后的 02-llm-chat，2026-12-14：<strong>GitHub repository</strong> 字段保留旧名称。</figcaption></figure>
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}" alt="02-llm-chat 的 Builds 标签页：改名合并及下一次合并均从 main 构建" loading="lazy" width="1254" height="411"></a><figcaption>Builds（02-llm-chat），同一天：改名合并和下一次合并都已构建，最新一次为活动构建。</figcaption></figure>
+
 ### 在线端点实测
 
 实验 01 从 GitHub 部署，CPU worker，`workers_min = 0`：
@@ -1172,6 +1190,12 @@ docker buildx build --file /app/<id>/temp/serverless/01-hello-worker/Dockerfile 
 </div>
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/github-releases.webp' | relative_url }}" alt="02-llm-chat の Releases タブ：main へのマージごとに 1 リリース" loading="lazy" width="1400" height="998"></a><figcaption>Releases（02-llm-chat）、2026-11-07：リリース #24 は <code>inference-characterization/</code> のファイルしか変えていない PR #51 のマージです。</figcaption></figure>
+
+**リポジトリ名を変えた後**（[#210](https://github.com/litkhai/notes-on-runpod/issues/210)）。連携は名前ではなくリポジトリそのものに従います。2026-12-14 に `litkhai/runpod-hols` は `litkhai/notes-on-runpod` になり、両エンドポイントとも改名のマージとその次のマージをビルドしてロールアウトしました。ビルドイメージ名は改名コミットそのもので `litkhai-runpod-hols-main-…` から `litkhai-notes-on-runpod-main-…` に変わりました（`GET /v2/serverless/{id}/builds`）。エンドポイントの **GitHub repository** 欄は旧名のまま表示・リンクし、GitHub がリダイレクトします。再接続は不要でした。2026-12-14 に読み取りのみで確認し、コンソールでは何も変更していません。
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-repo-field.webp' | relative_url }}" alt="02-llm-chat のエンドポイント情報：GitHub repository は litkhai/runpod-hols のまま" loading="lazy" width="1568" height="124"></a><figcaption>改名後の 02-llm-chat、2026-12-14：<strong>GitHub repository</strong> 欄は旧名のままです。</figcaption></figure>
+
+<figure class="shot"><a href="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/rename-builds.webp' | relative_url }}" alt="02-llm-chat の Builds タブ：改名のマージと次のマージが main からビルド" loading="lazy" width="1254" height="411"></a><figcaption>Builds（02-llm-chat）、同じ日：改名のマージと次のマージの両方がビルドされ、最新が有効です。</figcaption></figure>
 
 ### 稼働中のエンドポイントでの実測
 

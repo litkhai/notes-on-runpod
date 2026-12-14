@@ -102,6 +102,8 @@ Nothing to build locally. Runpod clones the repo, builds the image and stores it
 > The first build pulls a ~4GB base image, so expect several minutes. Later builds reuse cached layers.
 
 > **Every push redeploys.** The docs say a **GitHub release** is required, but every push to the connected branch triggered a build: this endpoint had 24 releases by 2026-11-07, one per merge to `main`, including merges that changed nothing under `serverless/02-llm-chat/`. Get the config right before deploying — each loop is a full image build.
+>
+> **A repository rename keeps the connection** ([#210](https://github.com/litkhai/notes-on-runpod/issues/210)): after the rename to `notes-on-runpod` on 2026-12-14 the next merges built and rolled out as before, with image names under the new name; the console's **GitHub repository** field still shows `litkhai/runpod-hols` (GitHub redirects it).
 
 ### Step 2 — Call it
 
@@ -326,6 +328,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 > 첫 빌드는 약 4GB 베이스 이미지를 받으므로 수 분 걸립니다. 이후 빌드는 레이어 캐시를 재사용합니다.
 
 > **푸시할 때마다 재배포됩니다.** 문서는 **GitHub 릴리스**가 필요하다고 하지만, 연결된 브랜치에 푸시할 때마다 빌드가 돌았습니다. 이 엔드포인트는 2026-11-07 까지 `main` 머지마다 하나씩 릴리스 24개가 쌓였고, `serverless/02-llm-chat/` 아래를 전혀 바꾸지 않은 머지도 포함됩니다. 매번 이미지 전체를 빌드하므로 배포 전에 설정을 제대로 잡아두세요.
+>
+> **저장소 이름을 바꿔도 연결은 유지됩니다** ([#210](https://github.com/litkhai/notes-on-runpod/issues/210)): 2026-12-14 에 `notes-on-runpod` 로 바꾼 뒤에도 다음 머지들이 이전처럼 빌드·배포됐고 이미지 이름은 새 이름으로 바뀌었습니다. 콘솔의 **GitHub repository** 필드는 여전히 `litkhai/runpod-hols` 입니다 (GitHub 가 넘겨줌).
 
 ### 2단계 — 호출
 
