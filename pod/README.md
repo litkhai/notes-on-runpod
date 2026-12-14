@@ -68,7 +68,7 @@ Note that `runpod/containers` is shared ground with the Serverless track — `ru
 
 ### Queued Pods — wait for a GPU instead of failing
 
-A REST v2 create with `queue` is placed when stock appears, instead of failing with *no instances currently available*. Run on 2026-11-24 with the lab key ([#111](https://github.com/litkhai/runpod-hols/issues/111)):
+A REST v2 create with `queue` is placed when stock appears, instead of failing with *no instances currently available*. Run on 2026-11-24 with the lab key ([#111](https://github.com/litkhai/notes-on-runpod/issues/111)):
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -89,7 +89,7 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 
 What it changes:
 
-- **No retry loop for stock.** In October a type with no stock failed 10 creates out of 10 (C25), and stock flipped all day (C27). This RTX 2000 Ada read `NONE` before and after and was still placed in between. `queue` exists only on `POST /v2/pods`; the cluster lab's wait for A100 or H100 ([#93](https://github.com/litkhai/runpod-hols/issues/93)) still polls.
+- **No retry loop for stock.** In October a type with no stock failed 10 creates out of 10 (C25), and stock flipped all day (C27). This RTX 2000 Ada read `NONE` before and after and was still placed in between. `queue` exists only on `POST /v2/pods`; the cluster lab's wait for A100 or H100 ([#93](https://github.com/litkhai/notes-on-runpod/issues/93)) still polls.
 - **A queued Pod costs nothing until it deploys — then it bills without asking.** Bound it with `expiresAt` (default and cap 30 days) or `allowedHours`, and watch `/v2/queued-pods`. `notifyEmail` must be an address on the account; not tried here.
 - **Billing lags.** Five minutes after the deploy, `/v2/billing/pods` had no record yet; `spendRate.current` is the live signal.
 
@@ -160,7 +160,7 @@ Pod 는 코드 저장소가 필요 없습니다. 콘솔, CLI, SDK 로 기동하�
 
 ### 대기 Pod — 실패하는 대신 GPU 를 기다리기
 
-REST v2 생성에 `queue` 를 주면 *no instances currently available* 로 실패하는 대신 재고가 생길 때 배치됩니다. 2026-11-24 에 실습용 키로 실행했습니다 ([#111](https://github.com/litkhai/runpod-hols/issues/111)).
+REST v2 생성에 `queue` 를 주면 *no instances currently available* 로 실패하는 대신 재고가 생길 때 배치됩니다. 2026-11-24 에 실습용 키로 실행했습니다 ([#111](https://github.com/litkhai/notes-on-runpod/issues/111)).
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -181,7 +181,7 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 
 바뀌는 것:
 
-- **재고를 위한 재시도 루프가 필요 없습니다.** 10월에는 재고 없는 종류가 생성 10번 중 10번 실패했고 (C25), 재고는 하루 종일 바뀌었습니다 (C27). 이 RTX 2000 Ada 는 전후로 `NONE` 이었는데도 그 사이에 배치됐습니다. `queue` 는 `POST /v2/pods` 에만 있으므로 A100·H100 을 기다리는 클러스터 실습 ([#93](https://github.com/litkhai/runpod-hols/issues/93)) 은 여전히 폴링합니다.
+- **재고를 위한 재시도 루프가 필요 없습니다.** 10월에는 재고 없는 종류가 생성 10번 중 10번 실패했고 (C25), 재고는 하루 종일 바뀌었습니다 (C27). 이 RTX 2000 Ada 는 전후로 `NONE` 이었는데도 그 사이에 배치됐습니다. `queue` 는 `POST /v2/pods` 에만 있으므로 A100·H100 을 기다리는 클러스터 실습 ([#93](https://github.com/litkhai/notes-on-runpod/issues/93)) 은 여전히 폴링합니다.
 - **대기 Pod 은 배치되기 전까지 무료지만, 배치되면 묻지 않고 과금됩니다.** `expiresAt` (기본값이자 상한 30일) 이나 `allowedHours` 로 제한하고 `/v2/queued-pods` 를 지켜보세요. `notifyEmail` 은 계정의 주소여야 하며 여기서는 시도하지 않았습니다.
 - **과금 기록은 늦게 올라옵니다.** 배치 5분 뒤에도 `/v2/billing/pods` 에 기록이 없었습니다. 실시간 신호는 `spendRate.current` 입니다.
 

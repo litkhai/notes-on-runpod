@@ -54,12 +54,12 @@ Things noticed on the way:
 
 - After the build, `/health` showed **five idle workers** — as many as the max — and kept showing `idle: 5` for ~20 s after jobs started running. Treat `/health` as late by tens of seconds.
 - Changing the template env replaced all workers (new worker ids) without a new build.
-- `GET /v1/templates/<id>` returned 404 for this GitHub-built template, while `PATCH` on the same id worked (REST v1; the curl lines above are the REST v2 form, not re-run — [#101](https://github.com/litkhai/runpod-hols/issues/101)).
+- `GET /v1/templates/<id>` returned 404 for this GitHub-built template, while `PATCH` on the same id worked (REST v1; the curl lines above are the REST v2 form, not re-run — [#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 
 ### Re-run on SDK 2.4.0 (2026-11-25)
 
-The same 50 jobs of 2 s, with the probe built on `runpod==2.4.0` (`docker.io/litkhai/runpod-hols-probe:sdk2.4.0`) on endpoints created over REST v2 (CPU `cpu5g`, 2 vCPU / 8 GB, idle timeout 5 s, FlashBoot off), one endpoint per setting, two minutes of warm-up before each burst ([#138](https://github.com/litkhai/runpod-hols/issues/138)). A control ran the 1.12.0 probe (`…:sdk1.12.0`) the same way.
+The same 50 jobs of 2 s, with the probe built on `runpod==2.4.0` (`docker.io/litkhai/runpod-hols-probe:sdk2.4.0`) on endpoints created over REST v2 (CPU `cpu5g`, 2 vCPU / 8 GB, idle timeout 5 s, FlashBoot off), one endpoint per setting, two minutes of warm-up before each burst ([#138](https://github.com/litkhai/notes-on-runpod/issues/138)). A control ran the 1.12.0 probe (`…:sdk1.12.0`) the same way.
 
 | Run | 1.12.0, 2026-11-07 | 2.4.0, 2026-11-25 | 1.12.0 control, 2026-11-25 |
 |---|---|---|---|
@@ -70,13 +70,13 @@ The same 50 jobs of 2 s, with the probe built on `runpod==2.4.0` (`docker.io/lit
 
 - **2.4 took about a second off every job.** A concurrency-1 worker started its next 2 s job every 2.33 s (median) instead of 3.34 s; the control on the same day and setup kept 3.34 s. 2.4 frees a job's slot before its result is uploaded and takes the next job meanwhile, so the ~1.3 s gap became ~0.3 s. On the same two workers the burst finished in 64.7 s instead of 93.1 s.
 - **Only two workers ran jobs on the new endpoints, with either SDK.** Up to six more cycled between initialising and idle without taking a job. The 2026-11-07 endpoint had five workers ready after its build; why fresh REST endpoints held at two was not found.
-  Re-checked 2026-11-26 ([#147](https://github.com/litkhai/runpod-hols/issues/147)) with 30 jobs of 10 s on fresh REST endpoints (SDK 2.4.0 probe, `cpu5g` 2 vCPU, queue delay 4 s): `workers.max` 3, 5 and 8 reached 3, 4 and 5 running workers and finished in 107, 77 and 68 s. The two-worker ceiling did not recur; with 2 s jobs the backlog may simply have drained before more workers were needed.
+  Re-checked 2026-11-26 ([#147](https://github.com/litkhai/notes-on-runpod/issues/147)) with 30 jobs of 10 s on fresh REST endpoints (SDK 2.4.0 probe, `cpu5g` 2 vCPU, queue delay 4 s): `workers.max` 3, 5 and 8 reached 3, 4 and 5 running workers and finished in 107, 77 and 68 s. The two-worker ceiling did not recur; with 2 s jobs the backlog may simply have drained before more workers were needed.
 - **Changing the template env did not reach an endpoint created over REST.** The create copies the template into the endpoint (`templateId` reads back `null`), so `PATCH /v2/templates/{id}` left the workers unchanged — unlike the GitHub-built template above. Each setting got its own endpoint instead.
 - **REST rejects `idleTimeout` with request-count scaling:** `idleTimeout does not apply to queue-based endpoints scaling on requestCount` (400).
 
 ### Re-run on SDK 2.4.1 (2026-12-10)
 
-The same 50 jobs of 2 s, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/runpod-hols/issues/196)); `workers.max` 5, one minute after a warm-up job. Results in `results/sdk2.4.1_queue_delay_c1.json`.
+The same 50 jobs of 2 s, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)); `workers.max` 5, one minute after a warm-up job. Results in `results/sdk2.4.1_queue_delay_c1.json`.
 
 - Finished in **60.5 s**; four workers took jobs (17, 15, 11 and 7), five ran at the peak. `delayTime` 19.2–54.2 s: the warm worker had already scaled down, so the burst started cold.
 - **A concurrency-1 worker started its next 2 s job every 2.23 s** (median, 2.19–2.30 s), as on 2.4.0 (2.33 s).
@@ -84,7 +84,7 @@ The same 50 jobs of 2 s, with the probe worker (`handler.py` unchanged) on `runp
 
 ### Re-run on SDK 2.5.0 (2026-12-14)
 
-Same 50 jobs, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/runpod-hols/issues/198)); `results/sdk2.5.0_queue_delay_c1.json`. Finished in 65.1 s on four workers (18, 17, 13 and 2 jobs), `delayTime` 21.7–60.4 s (cold start); next 2 s job every 2.24 s (median), as on 2.4.1.
+Same 50 jobs, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)); `results/sdk2.5.0_queue_delay_c1.json`. Finished in 65.1 s on four workers (18, 17, 13 and 2 jobs), `delayTime` 21.7–60.4 s (cold start); next 2 s job every 2.24 s (median), as on 2.4.1.
 
 ---
 
@@ -138,12 +138,12 @@ python3 burst.py <id> --jobs 50 --seconds 2 --label request_count25_c4 --out res
 
 - 빌드 뒤 `/health` 는 **idle 워커 5개** — 최대치만큼 — 를 보였고, 작업이 돌기 시작한 뒤에도 약 20초 동안 `idle: 5` 를 유지했다. `/health` 는 수십 초 늦는다고 보자.
 - 템플릿 env 를 바꾸자 새 빌드 없이 워커가 모두 교체됐다 (새 워커 id).
-- 이 GitHub 빌드 템플릿에 `GET /v1/templates/<id>` 는 404 를 돌려줬지만, 같은 id 로 `PATCH` 는 됐다 (REST v1. 위 curl 은 REST v2 형태이며 다시 실행하지 않음 — [#101](https://github.com/litkhai/runpod-hols/issues/101)).
+- 이 GitHub 빌드 템플릿에 `GET /v1/templates/<id>` 는 404 를 돌려줬지만, 같은 id 로 `PATCH` 는 됐다 (REST v1. 위 curl 은 REST v2 형태이며 다시 실행하지 않음 — [#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 
 ### SDK 2.4.0 재실행 (2026-11-25)
 
-같은 2초짜리 작업 50개를 `runpod==2.4.0` 으로 빌드한 프로브 (`docker.io/litkhai/runpod-hols-probe:sdk2.4.0`) 로 돌렸다. 엔드포인트는 REST v2 로 만들었고 (CPU `cpu5g`, 2 vCPU / 8 GB, 유휴 타임아웃 5초, FlashBoot 끔), 설정마다 따로 만들어 버스트 전에 2분씩 워커를 준비시켰다 ([#138](https://github.com/litkhai/runpod-hols/issues/138)). 대조군으로 1.12.0 프로브 (`…:sdk1.12.0`) 를 같은 방식으로 돌렸다.
+같은 2초짜리 작업 50개를 `runpod==2.4.0` 으로 빌드한 프로브 (`docker.io/litkhai/runpod-hols-probe:sdk2.4.0`) 로 돌렸다. 엔드포인트는 REST v2 로 만들었고 (CPU `cpu5g`, 2 vCPU / 8 GB, 유휴 타임아웃 5초, FlashBoot 끔), 설정마다 따로 만들어 버스트 전에 2분씩 워커를 준비시켰다 ([#138](https://github.com/litkhai/notes-on-runpod/issues/138)). 대조군으로 1.12.0 프로브 (`…:sdk1.12.0`) 를 같은 방식으로 돌렸다.
 
 | 실행 | 1.12.0, 2026-11-07 | 2.4.0, 2026-11-25 | 1.12.0 대조군, 2026-11-25 |
 |---|---|---|---|
@@ -154,13 +154,13 @@ python3 burst.py <id> --jobs 50 --seconds 2 --label request_count25_c4 --out res
 
 - **2.4 는 작업마다 약 1초를 줄였다.** 동시성 1 워커가 2초 작업을 3.34초가 아니라 2.33초 (중앙값) 마다 시작했고, 같은 날 같은 설정의 대조군은 3.34초 그대로였다. 2.4 는 결과를 올리기 전에 슬롯을 비우고 그동안 다음 작업을 받으므로, 약 1.3초이던 간격이 약 0.3초가 됐다. 같은 워커 2개로 버스트가 93.1초 대신 64.7초에 끝났다.
 - **새 엔드포인트에서는 SDK 와 상관없이 워커 2개만 작업을 받았다.** 나머지 최대 6개는 작업을 받지 않고 초기화와 idle 을 오갔다. 2026-11-07 엔드포인트는 빌드 뒤 워커 5개가 준비돼 있었다. 새 REST 엔드포인트가 2개에 머문 이유는 찾지 못했다.
-  2026-11-26 다시 확인 ([#147](https://github.com/litkhai/runpod-hols/issues/147)): 새 REST 엔드포인트(SDK 2.4.0 프로브, `cpu5g` vCPU 2개, 큐 지연 4초)에 10초 작업 30개를 보냈더니 `workers.max` 3, 5, 8 에서 실행 워커가 3, 4, 5 개까지 늘었고 107, 77, 68초에 끝났다. 워커 2개 한계는 다시 나타나지 않았다. 2초 작업에서는 워커가 더 필요해지기 전에 큐가 비었을 수 있다.
+  2026-11-26 다시 확인 ([#147](https://github.com/litkhai/notes-on-runpod/issues/147)): 새 REST 엔드포인트(SDK 2.4.0 프로브, `cpu5g` vCPU 2개, 큐 지연 4초)에 10초 작업 30개를 보냈더니 `workers.max` 3, 5, 8 에서 실행 워커가 3, 4, 5 개까지 늘었고 107, 77, 68초에 끝났다. 워커 2개 한계는 다시 나타나지 않았다. 2초 작업에서는 워커가 더 필요해지기 전에 큐가 비었을 수 있다.
 - **템플릿 env 를 바꿔도 REST 로 만든 엔드포인트에는 반영되지 않았다.** 생성 시 템플릿을 엔드포인트에 복사하므로 (`templateId` 를 다시 읽으면 `null`), `PATCH /v2/templates/{id}` 는 워커를 바꾸지 않았다. 위의 GitHub 빌드 템플릿과 다르다. 그래서 설정마다 엔드포인트를 따로 만들었다.
 - **REST 는 요청 수 스케일링에 `idleTimeout` 을 주면 거부한다:** `idleTimeout does not apply to queue-based endpoints scaling on requestCount` (400).
 
 ### SDK 2.4.1 재실행 (2026-12-10)
 
-같은 2초짜리 작업 50개. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). `workers.max` 5, 준비 작업 1분 뒤. 결과는 `results/sdk2.4.1_queue_delay_c1.json`.
+같은 2초짜리 작업 50개. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)). `workers.max` 5, 준비 작업 1분 뒤. 결과는 `results/sdk2.4.1_queue_delay_c1.json`.
 
 - **60.5초**에 끝났다. 워커 네 개가 작업을 받았고 (17, 15, 11, 7개), 최대 다섯 개가 실행 중이었다. `delayTime` 19.2–54.2초: 준비된 워커가 이미 내려가 있어 버스트가 콜드로 시작했다.
 - **동시성 1 워커는 다음 2초 작업을 2.23초마다 시작했다** (중앙값, 2.19–2.30초). 2.4.0 (2.33초) 과 같다.
@@ -168,4 +168,4 @@ python3 burst.py <id> --jobs 50 --seconds 2 --label request_count25_c4 --out res
 
 ### SDK 2.5.0 재실행 (2026-12-14)
 
-같은 작업 50개, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). `results/sdk2.5.0_queue_delay_c1.json`. 워커 네 개 (작업 18, 17, 13, 2개) 로 65.1초에 끝났고, `delayTime` 21.7–60.4초 (콜드 스타트). 다음 2초 작업은 2.24초마다 (중앙값) 시작해 2.4.1 과 같다.
+같은 작업 50개, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)). `results/sdk2.5.0_queue_delay_c1.json`. 워커 네 개 (작업 18, 17, 13, 2개) 로 65.1초에 끝났고, `delayTime` 21.7–60.4초 (콜드 스타트). 다음 2초 작업은 2.24초마다 (중앙값) 시작해 2.4.1 과 같다.

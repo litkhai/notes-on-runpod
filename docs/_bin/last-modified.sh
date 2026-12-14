@@ -10,7 +10,7 @@
 # 공개 저장소를 blob 없이 새로 클론한다. 둘 다 안 되면 빈 파일을 남겨
 # 레이아웃이 틀린 날짜 대신 아무것도 표시하지 않게 한다.
 set -u
-REPO_URL=https://github.com/litkhai/runpod-hols.git
+REPO_URL=https://github.com/litkhai/notes-on-runpod.git
 cd "$(dirname "$0")/.." || exit 0          # docs/
 out=_data/last_modified.json
 mkdir -p _data

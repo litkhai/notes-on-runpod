@@ -16,7 +16,7 @@ Read out of the installed source at 1.11.0 and 1.12.0, and confirmed by running 
 
 ### What changed in 2.x
 
-Read from the installed 2.1.0 source on 2026-11-05 and compared with 1.12.0. On 2026-11-25 the Lab 01 hello-worker was rebuilt with `runpod==2.4.0` (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) and run ([#136](https://github.com/litkhai/runpod-hols/issues/136)): the local `test_input.json` run passed; on a CPU Serverless endpoint (`cpu3c`, 2 vCPU) created over REST v2, `run_sync` from the 2.4.0 client returned `Hello, SDK 2.4!` in 7 s including the cold start; a job cancelled while queued made `job.output()` raise `JobError: job … CANCELLED`. The endpoint was deleted afterwards. Locally, a handler returning `float("nan")` completed on 1.12.0 (`{'x': nan}`) and failed on 2.4.0 (*return value must be json-serializable*). The labs' workers stay on `runpod~=1.12.0`, the version they were deployed and measured with.
+Read from the installed 2.1.0 source on 2026-11-05 and compared with 1.12.0. On 2026-11-25 the Lab 01 hello-worker was rebuilt with `runpod==2.4.0` (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) and run ([#136](https://github.com/litkhai/notes-on-runpod/issues/136)): the local `test_input.json` run passed; on a CPU Serverless endpoint (`cpu3c`, 2 vCPU) created over REST v2, `run_sync` from the 2.4.0 client returned `Hello, SDK 2.4!` in 7 s including the cold start; a job cancelled while queued made `job.output()` raise `JobError: job … CANCELLED`. The endpoint was deleted afterwards. Locally, a handler returning `float("nan")` completed on 1.12.0 (`{'x': nan}`) and failed on 2.4.0 (*return value must be json-serializable*). The labs' workers stay on `runpod~=1.12.0`, the version they were deployed and measured with.
 
 | | 2.1.0 |
 |---|---|
@@ -29,7 +29,7 @@ Moving a worker to 2.x is a rebuild and a run, not a version bump: the image cha
 
 ### From 2.1 to 2.4
 
-Read from the 2.4.0 wheel on 2026-11-25 and compared with 2.1.0 ([#134](https://github.com/litkhai/runpod-hols/issues/134)).
+Read from the 2.4.0 wheel on 2026-11-25 and compared with 2.1.0 ([#134](https://github.com/litkhai/notes-on-runpod/issues/134)).
 
 | | 2.4.0 |
 |---|---|
@@ -43,7 +43,7 @@ The handler contract is unchanged, apart from a bare `{}` return (see *Checked a
 
 ### Checked against 2.4.0
 
-The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in it was checked against the source of the 2.4.0 wheel, the current release ([#166](https://github.com/litkhai/runpod-hols/issues/166)). Beyond the two tables above, these no longer hold; the rest still does. Read from source only — nothing in this table was run.
+The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in it was checked against the source of the 2.4.0 wheel, the current release ([#166](https://github.com/litkhai/notes-on-runpod/issues/166)). Beyond the two tables above, these no longer hold; the rest still does. Read from source only — nothing in this table was run.
 
 | Claim in the text | 2.4.0 |
 |---|---|
@@ -59,7 +59,7 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 
 ### From 2.4.0 to 2.4.1
 
-Read from the 2.4.1 wheel (2026-12-01) on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/runpod-hols/issues/172)); source only, nothing run. `rp_job`, `rp_local` and `_health/` did not change, so the handler contract and the fitness checks stay as above.
+Read from the 2.4.1 wheel (2026-12-01) on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/notes-on-runpod/issues/172)); source only, nothing run. `rp_job`, `rp_local` and `_health/` did not change, so the handler contract and the fitness checks stay as above.
 
 | | 2.4.1 |
 |---|---|
@@ -294,7 +294,7 @@ Local `test_input.json` runs do **not** exercise streaming — the generator com
 | `--rp_log_level` | `ERROR`, `WARN`, `INFO`, `DEBUG` |
 | `--rp_debugger` | Attach the SDK debugger |
 
-[Full reference in the repo →](https://github.com/litkhai/runpod-hols/blob/main/sdk/worker.md)
+[Full reference in the repo →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/worker.md)
 
 </div>
 
@@ -306,7 +306,7 @@ Local `test_input.json` runs do **not** exercise streaming — the generator com
 
 ### 2.x 에서 바뀐 것
 
-2026-11-05 에 설치된 2.1.0 소스를 읽고 1.12.0 과 비교했습니다. 2026-11-25 에 실습 01 hello-worker 를 `runpod==2.4.0` 으로 다시 빌드해 (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) 실행했습니다 ([#136](https://github.com/litkhai/runpod-hols/issues/136)). 로컬 `test_input.json` 실행은 통과했고, REST v2 로 만든 CPU Serverless 엔드포인트 (`cpu3c`, vCPU 2개) 에서 2.4.0 클라이언트의 `run_sync` 가 콜드 스타트를 포함해 7초 만에 `Hello, SDK 2.4!` 를 돌려줬습니다. 대기 중에 취소한 작업에서는 `job.output()` 이 `JobError: job … CANCELLED` 를 던졌습니다. 엔드포인트는 끝난 뒤 지웠습니다. 로컬에서 `float("nan")` 을 돌려주는 핸들러는 1.12.0 에서는 완료 (`{'x': nan}`), 2.4.0 에서는 실패 (*return value must be json-serializable*) 했습니다. 실습 워커는 배포하고 측정한 버전인 `runpod~=1.12.0` 에 그대로 둡니다.
+2026-11-05 에 설치된 2.1.0 소스를 읽고 1.12.0 과 비교했습니다. 2026-11-25 에 실습 01 hello-worker 를 `runpod==2.4.0` 으로 다시 빌드해 (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) 실행했습니다 ([#136](https://github.com/litkhai/notes-on-runpod/issues/136)). 로컬 `test_input.json` 실행은 통과했고, REST v2 로 만든 CPU Serverless 엔드포인트 (`cpu3c`, vCPU 2개) 에서 2.4.0 클라이언트의 `run_sync` 가 콜드 스타트를 포함해 7초 만에 `Hello, SDK 2.4!` 를 돌려줬습니다. 대기 중에 취소한 작업에서는 `job.output()` 이 `JobError: job … CANCELLED` 를 던졌습니다. 엔드포인트는 끝난 뒤 지웠습니다. 로컬에서 `float("nan")` 을 돌려주는 핸들러는 1.12.0 에서는 완료 (`{'x': nan}`), 2.4.0 에서는 실패 (*return value must be json-serializable*) 했습니다. 실습 워커는 배포하고 측정한 버전인 `runpod~=1.12.0` 에 그대로 둡니다.
 
 | | 2.1.0 |
 |---|---|
@@ -319,7 +319,7 @@ Local `test_input.json` runs do **not** exercise streaming — the generator com
 
 ### 2.1 에서 2.4 로
 
-2026-11-25 에 2.4.0 휠을 읽고 2.1.0 과 비교했습니다 ([#134](https://github.com/litkhai/runpod-hols/issues/134)).
+2026-11-25 에 2.4.0 휠을 읽고 2.1.0 과 비교했습니다 ([#134](https://github.com/litkhai/notes-on-runpod/issues/134)).
 
 | | 2.4.0 |
 |---|---|
@@ -333,7 +333,7 @@ Local `test_input.json` runs do **not** exercise streaming — the generator com
 
 ### 2.4.0 기준으로 다시 확인
 
-이 문서의 나머지는 1.11.0 과 1.12.0 에서 읽었습니다. 2026-11-27 에 그 내용을 현재 릴리스인 2.4.0 휠의 소스와 하나씩 대조했습니다 ([#166](https://github.com/litkhai/runpod-hols/issues/166)). 위의 두 표 말고 더는 맞지 않는 것은 아래와 같고, 나머지는 그대로 맞습니다. 소스만 읽었으며 이 표의 내용은 실행하지 않았습니다.
+이 문서의 나머지는 1.11.0 과 1.12.0 에서 읽었습니다. 2026-11-27 에 그 내용을 현재 릴리스인 2.4.0 휠의 소스와 하나씩 대조했습니다 ([#166](https://github.com/litkhai/notes-on-runpod/issues/166)). 위의 두 표 말고 더는 맞지 않는 것은 아래와 같고, 나머지는 그대로 맞습니다. 소스만 읽었으며 이 표의 내용은 실행하지 않았습니다.
 
 | 본문의 주장 | 2.4.0 |
 |---|---|
@@ -349,7 +349,7 @@ Local `test_input.json` runs do **not** exercise streaming — the generator com
 
 ### 2.4.0 에서 2.4.1 로
 
-2026-12-07 에 2.4.1 휠 (2026-12-01) 을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/runpod-hols/issues/172)). 소스만 읽었고 실행하지 않았습니다. `rp_job`, `rp_local`, `_health/` 는 바뀌지 않아 핸들러 계약과 fitness check 는 위와 같습니다.
+2026-12-07 에 2.4.1 휠 (2026-12-01) 을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/notes-on-runpod/issues/172)). 소스만 읽었고 실행하지 않았습니다. `rp_job`, `rp_local`, `_health/` 는 바뀌지 않아 핸들러 계약과 fitness check 는 위와 같습니다.
 
 | | 2.4.1 |
 |---|---|
@@ -584,7 +584,7 @@ SDK 가 잡습니다. 워커는 살아남고 작업만 실패하며, `error_type
 | `--rp_log_level` | `ERROR`, `WARN`, `INFO`, `DEBUG` |
 | `--rp_debugger` | SDK 디버거 연결 |
 
-[저장소에서 전체 레퍼런스 보기 →](https://github.com/litkhai/runpod-hols/blob/main/sdk/worker.md)
+[저장소에서 전체 레퍼런스 보기 →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/worker.md)
 
 </div>
 
@@ -598,7 +598,7 @@ SDK 中**在你的 worker 容器内部运行**的那一半。另一半见 [Clien
 
 ### 2.x 中的变化
 
-于 2026-11-05 读取已安装的 2.1.0 源码，并与 1.12.0 对比。2026-11-25 用 `runpod==2.4.0` 重新构建实验 01 的 hello-worker（`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`）并运行（[#136](https://github.com/litkhai/runpod-hols/issues/136)）：本地 `test_input.json` 运行通过；在通过 REST v2 创建的 CPU Serverless endpoint（`cpu3c`，2 vCPU）上，2.4.0 客户端的 `run_sync` 在 7 s 内（含冷启动）返回 `Hello, SDK 2.4!`；排队时被取消的 job 让 `job.output()` 抛出 `JobError: job … CANCELLED`。endpoint 随后已删除。在本地，返回 `float("nan")` 的 handler 在 1.12.0 上完成（`{'x': nan}`），在 2.4.0 上失败（*return value must be json-serializable*）。实验的 worker 仍停留在 `runpod~=1.12.0`，即部署和测量时所用的版本。
+于 2026-11-05 读取已安装的 2.1.0 源码，并与 1.12.0 对比。2026-11-25 用 `runpod==2.4.0` 重新构建实验 01 的 hello-worker（`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`）并运行（[#136](https://github.com/litkhai/notes-on-runpod/issues/136)）：本地 `test_input.json` 运行通过；在通过 REST v2 创建的 CPU Serverless endpoint（`cpu3c`，2 vCPU）上，2.4.0 客户端的 `run_sync` 在 7 s 内（含冷启动）返回 `Hello, SDK 2.4!`；排队时被取消的 job 让 `job.output()` 抛出 `JobError: job … CANCELLED`。endpoint 随后已删除。在本地，返回 `float("nan")` 的 handler 在 1.12.0 上完成（`{'x': nan}`），在 2.4.0 上失败（*return value must be json-serializable*）。实验的 worker 仍停留在 `runpod~=1.12.0`，即部署和测量时所用的版本。
 
 | | 2.1.0 |
 |---|---|
@@ -611,7 +611,7 @@ SDK 中**在你的 worker 容器内部运行**的那一半。另一半见 [Clien
 
 ### 从 2.1 到 2.4
 
-2026-11-25 读取 2.4.0 的 wheel 并与 2.1.0 对比（[#134](https://github.com/litkhai/runpod-hols/issues/134)）。
+2026-11-25 读取 2.4.0 的 wheel 并与 2.1.0 对比（[#134](https://github.com/litkhai/notes-on-runpod/issues/134)）。
 
 | | 2.4.0 |
 |---|---|
@@ -625,7 +625,7 @@ handler 契约不变，只有单独返回 `{}` 时不同（见“对照 2.4.0 �
 
 ### 对照 2.4.0 复查
 
-本页其余内容读自 1.11.0 和 1.12.0。2026-11-27 把其中每条说法与当前版本 2.4.0 wheel 的源码逐一对照（[#166](https://github.com/litkhai/runpod-hols/issues/166)）。除上面两张表外，下列内容不再成立，其余仍然成立。只读了源码——表中内容均未实际运行。
+本页其余内容读自 1.11.0 和 1.12.0。2026-11-27 把其中每条说法与当前版本 2.4.0 wheel 的源码逐一对照（[#166](https://github.com/litkhai/notes-on-runpod/issues/166)）。除上面两张表外，下列内容不再成立，其余仍然成立。只读了源码——表中内容均未实际运行。
 
 | 正文中的说法 | 2.4.0 |
 |---|---|
@@ -641,7 +641,7 @@ handler 契约不变，只有单独返回 `{}` 时不同（见“对照 2.4.0 �
 
 ### 从 2.4.0 到 2.4.1
 
-2026-12-07 读取 2.4.1 wheel（2026-12-01）并与 2.4.0 对比（[#172](https://github.com/litkhai/runpod-hols/issues/172)）；只读源码，未运行。`rp_job`、`rp_local` 和 `_health/` 没有变化，所以 handler 契约和 fitness check 与上文相同。
+2026-12-07 读取 2.4.1 wheel（2026-12-01）并与 2.4.0 对比（[#172](https://github.com/litkhai/notes-on-runpod/issues/172)）；只读源码，未运行。`rp_job`、`rp_local` 和 `_health/` 没有变化，所以 handler 契约和 fitness check 与上文相同。
 
 | | 2.4.1 |
 |---|---|
@@ -876,7 +876,7 @@ SDK 会捕获异常，worker 存活，作业失败并返回一个 JSON，其中�
 | `--rp_log_level` | `ERROR`、`WARN`、`INFO`、`DEBUG` |
 | `--rp_debugger` | 挂接 SDK 调试器 |
 
-[在仓库中查看完整参考 →](https://github.com/litkhai/runpod-hols/blob/main/sdk/worker.md)
+[在仓库中查看完整参考 →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/worker.md)
 
 </div>
 
@@ -890,7 +890,7 @@ SDK のうち、**worker コンテナの中で動く**半分です。もう半�
 
 ### 2.x での変更点
 
-2026-11-05 にインストール済みの 2.1.0 のソースを読み、1.12.0 と比較しました。2026-11-25 にラボ 01 の hello-worker を `runpod==2.4.0` で再ビルドし（`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`）、実行しました（[#136](https://github.com/litkhai/runpod-hols/issues/136)）。ローカルの `test_input.json` の実行は成功し、REST v2 で作成した CPU の Serverless endpoint（`cpu3c`、2 vCPU）では、2.4.0 クライアントの `run_sync` がコールドスタート込みで 7 秒で `Hello, SDK 2.4!` を返しました。キュー待ちの間にキャンセルした job では `job.output()` が `JobError: job … CANCELLED` を送出しました。endpoint は終了後に削除しました。ローカルでは、`float("nan")` を返す handler は 1.12.0 では完了し（`{'x': nan}`）、2.4.0 では失敗しました（*return value must be json-serializable*）。ラボの worker は、デプロイと計測に使ったバージョンである `runpod~=1.12.0` のままです。
+2026-11-05 にインストール済みの 2.1.0 のソースを読み、1.12.0 と比較しました。2026-11-25 にラボ 01 の hello-worker を `runpod==2.4.0` で再ビルドし（`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`）、実行しました（[#136](https://github.com/litkhai/notes-on-runpod/issues/136)）。ローカルの `test_input.json` の実行は成功し、REST v2 で作成した CPU の Serverless endpoint（`cpu3c`、2 vCPU）では、2.4.0 クライアントの `run_sync` がコールドスタート込みで 7 秒で `Hello, SDK 2.4!` を返しました。キュー待ちの間にキャンセルした job では `job.output()` が `JobError: job … CANCELLED` を送出しました。endpoint は終了後に削除しました。ローカルでは、`float("nan")` を返す handler は 1.12.0 では完了し（`{'x': nan}`）、2.4.0 では失敗しました（*return value must be json-serializable*）。ラボの worker は、デプロイと計測に使ったバージョンである `runpod~=1.12.0` のままです。
 
 | | 2.1.0 |
 |---|---|
@@ -903,7 +903,7 @@ worker を 2.x に移すのはバージョン番号の変更ではなく、再�
 
 ### 2.1 から 2.4 へ
 
-2026-11-25 に 2.4.0 の wheel を読み、2.1.0 と比較しました（[#134](https://github.com/litkhai/runpod-hols/issues/134)）。
+2026-11-25 に 2.4.0 の wheel を読み、2.1.0 と比較しました（[#134](https://github.com/litkhai/notes-on-runpod/issues/134)）。
 
 | | 2.4.0 |
 |---|---|
@@ -917,7 +917,7 @@ handler の契約は変わりません。ただし `{}` だけを返す場合は
 
 ### 2.4.0 で再確認
 
-このページの残りは 1.11.0 と 1.12.0 で読んだ内容です。2026-11-27 に、その一つひとつを現行リリース 2.4.0 の wheel のソースと照合しました（[#166](https://github.com/litkhai/runpod-hols/issues/166)）。上の 2 つの表のほかに成り立たなくなった点は下のとおりで、それ以外は今も成り立ちます。ソースを読んだだけで、この表の内容は実行していません。
+このページの残りは 1.11.0 と 1.12.0 で読んだ内容です。2026-11-27 に、その一つひとつを現行リリース 2.4.0 の wheel のソースと照合しました（[#166](https://github.com/litkhai/notes-on-runpod/issues/166)）。上の 2 つの表のほかに成り立たなくなった点は下のとおりで、それ以外は今も成り立ちます。ソースを読んだだけで、この表の内容は実行していません。
 
 | 本文の記述 | 2.4.0 |
 |---|---|
@@ -933,7 +933,7 @@ handler の契約は変わりません。ただし `{}` だけを返す場合は
 
 ### 2.4.0 から 2.4.1 へ
 
-2026-12-07 に 2.4.1 の wheel（2026-12-01）を読み、2.4.0 と比較しました（[#172](https://github.com/litkhai/runpod-hols/issues/172)）。ソースを読んだだけで、実行はしていません。`rp_job`・`rp_local`・`_health/` は変わっていないので、handler の契約と fitness check は上記のままです。
+2026-12-07 に 2.4.1 の wheel（2026-12-01）を読み、2.4.0 と比較しました（[#172](https://github.com/litkhai/notes-on-runpod/issues/172)）。ソースを読んだだけで、実行はしていません。`rp_job`・`rp_local`・`_health/` は変わっていないので、handler の契約と fitness check は上記のままです。
 
 | | 2.4.1 |
 |---|---|
@@ -1168,6 +1168,6 @@ SDK が捕捉し、worker は生き残り、ジョブは `error_type`、`error_m
 | `--rp_log_level` | `ERROR`、`WARN`、`INFO`、`DEBUG` |
 | `--rp_debugger` | SDK デバッガーをアタッチ |
 
-[リポジトリで完全なリファレンスを見る →](https://github.com/litkhai/runpod-hols/blob/main/sdk/worker.md)
+[リポジトリで完全なリファレンスを見る →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/worker.md)
 
 </div>

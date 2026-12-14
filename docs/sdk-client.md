@@ -109,16 +109,16 @@ is_completed(s) -> s in ["COMPLETED", "FAILED", "TIMED_OUT", "CANCELLED"]
 | User-Agent | `RunPod-Python-SDK/1.12.0 …` | Same format with `2.1.0`; agent detection unchanged |
 
 <div class="warn" markdown="1">
-**Code written for 1.x can fail silently on 2.x.** A Pod no longer has `desiredStatus`, so a filter such as `p.get("desiredStatus") == "RUNNING"` returns nothing — and a guard built on it stops guarding. The Pod lab stayed on `runpod~=1.12.0` for that reason until 2026-11-24, when it was ported to 2.4.0 and re-run ([#126](https://github.com/litkhai/runpod-hols/issues/126)).
+**Code written for 1.x can fail silently on 2.x.** A Pod no longer has `desiredStatus`, so a filter such as `p.get("desiredStatus") == "RUNNING"` returns nothing — and a guard built on it stops guarding. The Pod lab stayed on `runpod~=1.12.0` for that reason until 2026-11-24, when it was ported to 2.4.0 and re-run ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)).
 </div>
 
-The SDK uses the `/v2` paths on `api.runpod.io` — REST v2, [spec](https://api.runpod.io/v2/openapi.json). REST v1 at `https://rest.runpod.io/v1` was retired on 2026-11-15 and its host no longer resolves (checked 2026-11-24, [#101](https://github.com/litkhai/runpod-hols/issues/101)).
+The SDK uses the `/v2` paths on `api.runpod.io` — REST v2, [spec](https://api.runpod.io/v2/openapi.json). REST v1 at `https://rest.runpod.io/v1` was retired on 2026-11-15 and its host no longer resolves (checked 2026-11-24, [#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 The upstream `CHANGELOG.md` labels the 2.0.0 notes as a second `2.1.0` section dated 2026-10-28. The GitHub release `v2.0.0` carries those notes under `2.0.0`, and PyPI and the tags agree on 2.0.0 for 2026-10-30.
 
 ### From 2.1 to 2.4
 
-2.2.0 reached PyPI on 2026-11-09, 2.3.0 on 2026-11-17 and 2.4.0 on 2026-11-20. Read from the 2.4.0 wheel on 2026-11-25 and compared with 2.1.0 ([#134](https://github.com/litkhai/runpod-hols/issues/134)); the `JobError` rows were run against a stubbed client, nothing else was called.
+2.2.0 reached PyPI on 2026-11-09, 2.3.0 on 2026-11-17 and 2.4.0 on 2026-11-20. Read from the 2.4.0 wheel on 2026-11-25 and compared with 2.1.0 ([#134](https://github.com/litkhai/notes-on-runpod/issues/134)); the `JobError` rows were run against a stubbed client, nothing else was called.
 
 | | 2.4.0 |
 |---|---|
@@ -131,7 +131,7 @@ The upstream `CHANGELOG.md` labels the 2.0.0 notes as a second `2.1.0` section d
 
 ### Checked against 2.4.0
 
-The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in it was checked against the source of the 2.4.0 wheel, the current release ([#166](https://github.com/litkhai/runpod-hols/issues/166)). These no longer hold, or never did; the rest still does. Read from source only — nothing in this table was run.
+The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in it was checked against the source of the 2.4.0 wheel, the current release ([#166](https://github.com/litkhai/notes-on-runpod/issues/166)). These no longer hold, or never did; the rest still does. Read from source only — nothing in this table was run.
 
 | Claim in the text | 2.4.0 |
 |---|---|
@@ -147,7 +147,7 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 
 ### From 2.4.0 to 2.4.1
 
-2.4.1 reached PyPI on 2026-12-01. Read from the 2.4.1 wheel on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/runpod-hols/issues/172)); source only then, run on 2026-12-10 (below). `api/`, the User-Agent code and the host settings did not change.
+2.4.1 reached PyPI on 2026-12-01. Read from the 2.4.1 wheel on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/notes-on-runpod/issues/172)); source only then, run on 2026-12-10 (below). `api/`, the User-Agent code and the host settings did not change.
 
 | | 2.4.1 |
 |---|---|
@@ -158,7 +158,7 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 | Retries | The client's retry adapter (5 tries, back-off 1, on 408 and 429) is now mounted on `https://` as well; in 2.4.0 it was on `http://` only, so production calls never retried |
 | CLI SSH | `rp ssh` pins Pod host keys in `~/.runpod/known_hosts` and rejects a changed key, instead of accepting any |
 
-**Run on 2026-12-10** ([#196](https://github.com/litkhai/runpod-hols/issues/196)): the same calls from the 2.4.0 and the 2.4.1 client, against CPU endpoints running the lab 06 probe worker on 2.4.1. Results in `sdk/results/client_2.4.0_vs_2.4.1.json`.
+**Run on 2026-12-10** ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)): the same calls from the 2.4.0 and the 2.4.1 client, against CPU endpoints running the lab 06 probe worker on 2.4.1. Results in `sdk/results/client_2.4.0_vs_2.4.1.json`.
 
 | Call | 2.4.0 | 2.4.1 |
 |---|---|---|
@@ -173,7 +173,7 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 
 ### From 2.4.1 to 2.5.0
 
-2.5.0 reached PyPI on 2026-12-11. It needs Python 3.11 or newer and adds CLI commands; `endpoint/runner.py` differs from 2.4.1 only in type annotations. Run on 2026-12-14 ([#198](https://github.com/litkhai/runpod-hols/issues/198)); results in `sdk/results/client_2.5.0.json`.
+2.5.0 reached PyPI on 2026-12-11. It needs Python 3.11 or newer and adds CLI commands; `endpoint/runner.py` differs from 2.4.1 only in type annotations. Run on 2026-12-14 ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)); results in `sdk/results/client_2.5.0.json`.
 
 | | 2.5.0 |
 |---|---|
@@ -186,7 +186,7 @@ The labs keep `runpod~=2.4.0`, which does not select 2.5.0.
 
 ### REST v1 to v2
 
-The labs that call the REST API directly moved to REST v2 on 2026-11-24 ([#101](https://github.com/litkhai/runpod-hols/issues/101)). REST v1 at `rest.runpod.io` was retired on 2026-11-15; its host no longer resolves. Field names below are from the [v2 spec](https://api.runpod.io/v2/openapi.json) (75 paths, read 2026-11-24).
+The labs that call the REST API directly moved to REST v2 on 2026-11-24 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)). REST v1 at `rest.runpod.io` was retired on 2026-11-15; its host no longer resolves. Field names below are from the [v2 spec](https://api.runpod.io/v2/openapi.json) (75 paths, read 2026-11-24).
 
 | What | REST v1 | REST v2 |
 |---|---|---|
@@ -253,7 +253,7 @@ runpod config    runpod pod    runpod exec    runpod ssh    runpod project
 
 In 2.x the `runpod` command is the new `rp` CLI instead — see the table above.
 
-[Full reference in the repo →](https://github.com/litkhai/runpod-hols/blob/main/sdk/client.md)
+[Full reference in the repo →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/client.md)
 
 </div>
 
@@ -360,16 +360,16 @@ is_completed(s) -> s in ["COMPLETED", "FAILED", "TIMED_OUT", "CANCELLED"]
 | User-Agent | `RunPod-Python-SDK/1.12.0 …` | 같은 형식에 `2.1.0`. 에이전트 감지는 그대로 |
 
 <div class="warn" markdown="1">
-**1.x 용 코드가 2.x 에서 조용히 틀릴 수 있습니다.** Pod 에 더는 `desiredStatus` 가 없으므로 `p.get("desiredStatus") == "RUNNING"` 같은 필터는 아무것도 돌려주지 않고, 그 위에 세운 안전장치는 작동을 멈춥니다. 그래서 Pod 실습은 2026-11-24 까지 `runpod~=1.12.0` 에 머물렀고, 이후 2.4.0 으로 포팅해 다시 실행했습니다 ([#126](https://github.com/litkhai/runpod-hols/issues/126)).
+**1.x 용 코드가 2.x 에서 조용히 틀릴 수 있습니다.** Pod 에 더는 `desiredStatus` 가 없으므로 `p.get("desiredStatus") == "RUNNING"` 같은 필터는 아무것도 돌려주지 않고, 그 위에 세운 안전장치는 작동을 멈춥니다. 그래서 Pod 실습은 2026-11-24 까지 `runpod~=1.12.0` 에 머물렀고, 이후 2.4.0 으로 포팅해 다시 실행했습니다 ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)).
 </div>
 
-SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](https://api.runpod.io/v2/openapi.json)). `https://rest.runpod.io/v1` 의 REST v1 은 2026-11-15 에 폐기됐고 호스트가 더는 조회되지 않습니다 (2026-11-24 확인, [#101](https://github.com/litkhai/runpod-hols/issues/101)).
+SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](https://api.runpod.io/v2/openapi.json)). `https://rest.runpod.io/v1` 의 REST v1 은 2026-11-15 에 폐기됐고 호스트가 더는 조회되지 않습니다 (2026-11-24 확인, [#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 상류 `CHANGELOG.md` 는 2.0.0 의 노트를 2026-10-28 날짜의 두 번째 `2.1.0` 섹션으로 표기합니다. GitHub 릴리스 `v2.0.0` 에는 같은 노트가 `2.0.0` 으로 올라 있고, PyPI 와 태그도 2026-10-30 의 2.0.0 으로 일치합니다.
 
 ### 2.1 에서 2.4 로
 
-2.2.0 은 2026-11-09, 2.3.0 은 2026-11-17, 2.4.0 은 2026-11-20 에 PyPI 에 올라왔습니다. 2026-11-25 에 2.4.0 휠을 읽고 2.1.0 과 비교했습니다 ([#134](https://github.com/litkhai/runpod-hols/issues/134)). `JobError` 두 행은 가짜 클라이언트로 실행해 확인했고, 그 밖에는 호출하지 않았습니다.
+2.2.0 은 2026-11-09, 2.3.0 은 2026-11-17, 2.4.0 은 2026-11-20 에 PyPI 에 올라왔습니다. 2026-11-25 에 2.4.0 휠을 읽고 2.1.0 과 비교했습니다 ([#134](https://github.com/litkhai/notes-on-runpod/issues/134)). `JobError` 두 행은 가짜 클라이언트로 실행해 확인했고, 그 밖에는 호출하지 않았습니다.
 
 | | 2.4.0 |
 |---|---|
@@ -382,7 +382,7 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 
 ### 2.4.0 기준으로 다시 확인
 
-이 문서의 나머지는 1.11.0 과 1.12.0 에서 읽었습니다. 2026-11-27 에 그 내용을 현재 릴리스인 2.4.0 휠의 소스와 하나씩 대조했습니다 ([#166](https://github.com/litkhai/runpod-hols/issues/166)). 아래는 더는 맞지 않거나 처음부터 틀렸던 것이고, 나머지는 그대로 맞습니다. 소스만 읽었으며 이 표의 내용은 실행하지 않았습니다.
+이 문서의 나머지는 1.11.0 과 1.12.0 에서 읽었습니다. 2026-11-27 에 그 내용을 현재 릴리스인 2.4.0 휠의 소스와 하나씩 대조했습니다 ([#166](https://github.com/litkhai/notes-on-runpod/issues/166)). 아래는 더는 맞지 않거나 처음부터 틀렸던 것이고, 나머지는 그대로 맞습니다. 소스만 읽었으며 이 표의 내용은 실행하지 않았습니다.
 
 | 본문의 주장 | 2.4.0 |
 |---|---|
@@ -398,7 +398,7 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 
 ### 2.4.0 에서 2.4.1 로
 
-2.4.1 은 2026-12-01 에 PyPI 에 올라왔습니다. 2026-12-07 에 2.4.1 휠을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/runpod-hols/issues/172)). 그때는 소스만 읽었고, 2026-12-10 에 실행했습니다 (아래). `api/`, User-Agent 코드, 호스트 설정은 바뀌지 않았습니다.
+2.4.1 은 2026-12-01 에 PyPI 에 올라왔습니다. 2026-12-07 에 2.4.1 휠을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/notes-on-runpod/issues/172)). 그때는 소스만 읽었고, 2026-12-10 에 실행했습니다 (아래). `api/`, User-Agent 코드, 호스트 설정은 바뀌지 않았습니다.
 
 | | 2.4.1 |
 |---|---|
@@ -409,7 +409,7 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 | 재시도 | 클라이언트의 재시도 어댑터 (5회, back-off 1, 408·429) 가 이제 `https://` 에도 붙습니다. 2.4.0 에서는 `http://` 에만 있어 실제 호출은 재시도하지 않았습니다 |
 | CLI SSH | `rp ssh` 가 Pod 호스트 키를 `~/.runpod/known_hosts` 에 고정하고, 바뀐 키는 거부합니다. 전에는 아무 키나 받았습니다 |
 
-**2026-12-10 실행** ([#196](https://github.com/litkhai/runpod-hols/issues/196)): 2.4.0 과 2.4.1 클라이언트로 같은 호출을 했습니다. 엔드포인트는 실습 06 프로브 워커를 2.4.1 로 돌리는 CPU 엔드포인트입니다. 결과는 `sdk/results/client_2.4.0_vs_2.4.1.json`.
+**2026-12-10 실행** ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)): 2.4.0 과 2.4.1 클라이언트로 같은 호출을 했습니다. 엔드포인트는 실습 06 프로브 워커를 2.4.1 로 돌리는 CPU 엔드포인트입니다. 결과는 `sdk/results/client_2.4.0_vs_2.4.1.json`.
 
 | 호출 | 2.4.0 | 2.4.1 |
 |---|---|---|
@@ -424,7 +424,7 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 
 ### 2.4.1 에서 2.5.0 으로
 
-2.5.0 은 2026-12-11 에 PyPI 에 올라왔습니다. Python 3.11 이상이 필요하고 CLI 명령이 늘었습니다. `endpoint/runner.py` 는 2.4.1 과 타입 표기만 다릅니다. 2026-12-14 에 실행했습니다 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). 결과는 `sdk/results/client_2.5.0.json`.
+2.5.0 은 2026-12-11 에 PyPI 에 올라왔습니다. Python 3.11 이상이 필요하고 CLI 명령이 늘었습니다. `endpoint/runner.py` 는 2.4.1 과 타입 표기만 다릅니다. 2026-12-14 에 실행했습니다 ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)). 결과는 `sdk/results/client_2.5.0.json`.
 
 | | 2.5.0 |
 |---|---|
@@ -437,7 +437,7 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 
 ### REST v1 에서 v2 로
 
-REST API 를 직접 부르는 실습은 2026-11-24 에 REST v2 로 옮겼습니다 ([#101](https://github.com/litkhai/runpod-hols/issues/101)). `rest.runpod.io` 의 REST v1 은 2026-11-15 에 폐기됐고 호스트가 더는 조회되지 않습니다. 아래 필드 이름은 [v2 스펙](https://api.runpod.io/v2/openapi.json) (경로 75개, 2026-11-24 확인) 기준입니다.
+REST API 를 직접 부르는 실습은 2026-11-24 에 REST v2 로 옮겼습니다 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)). `rest.runpod.io` 의 REST v1 은 2026-11-15 에 폐기됐고 호스트가 더는 조회되지 않습니다. 아래 필드 이름은 [v2 스펙](https://api.runpod.io/v2/openapi.json) (경로 75개, 2026-11-24 확인) 기준입니다.
 
 | 항목 | REST v1 | REST v2 |
 |---|---|---|
@@ -504,7 +504,7 @@ runpod config    runpod pod    runpod exec    runpod ssh    runpod project
 
 2.x 에서는 `runpod` 명령이 새 `rp` CLI 로 바뀝니다. 위의 표를 보세요.
 
-[저장소에서 전체 레퍼런스 보기 →](https://github.com/litkhai/runpod-hols/blob/main/sdk/client.md)
+[저장소에서 전체 레퍼런스 보기 →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/client.md)
 
 </div>
 
@@ -611,16 +611,16 @@ is_completed(s) -> s in ["COMPLETED", "FAILED", "TIMED_OUT", "CANCELLED"]
 | User-Agent | `RunPod-Python-SDK/1.12.0 …` | 格式相同，版本为 `2.1.0`；agent 检测未变 |
 
 <div class="warn" markdown="1">
-**为 1.x 编写的代码在 2.x 上可能静默失败。** Pod 不再有 `desiredStatus`，所以像 `p.get("desiredStatus") == "RUNNING"` 这样的过滤条件什么也不返回——基于它构建的防护也就不再起作用。正因如此，Pod 实验在 2026-11-24 之前一直固定使用 `runpod~=1.12.0`，之后移植到 2.4.0 并重新运行（[#126](https://github.com/litkhai/runpod-hols/issues/126)）。
+**为 1.x 编写的代码在 2.x 上可能静默失败。** Pod 不再有 `desiredStatus`，所以像 `p.get("desiredStatus") == "RUNNING"` 这样的过滤条件什么也不返回——基于它构建的防护也就不再起作用。正因如此，Pod 实验在 2026-11-24 之前一直固定使用 `runpod~=1.12.0`，之后移植到 2.4.0 并重新运行（[#126](https://github.com/litkhai/notes-on-runpod/issues/126)）。
 </div>
 
-SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://api.runpod.io/v2/openapi.json)）。位于 `https://rest.runpod.io/v1` 的 REST v1 已于 2026-11-15 停用，该主机已无法解析（2026-11-24 检查，[#101](https://github.com/litkhai/runpod-hols/issues/101)）。
+SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://api.runpod.io/v2/openapi.json)）。位于 `https://rest.runpod.io/v1` 的 REST v1 已于 2026-11-15 停用，该主机已无法解析（2026-11-24 检查，[#101](https://github.com/litkhai/notes-on-runpod/issues/101)）。
 
 上游的 `CHANGELOG.md` 把 2.0.0 的说明标成了第二个 `2.1.0` 小节，日期为 2026-10-28。GitHub release `v2.0.0` 在 `2.0.0` 下记载了这些说明，PyPI 和 tag 也一致表明 2.0.0 发布于 2026-10-30。
 
 ### 从 2.1 到 2.4
 
-2.2.0 于 2026-11-09、2.3.0 于 2026-11-17、2.4.0 于 2026-11-20 发布到 PyPI。2026-11-25 读取 2.4.0 的 wheel 并与 2.1.0 对比（[#134](https://github.com/litkhai/runpod-hols/issues/134)）；`JobError` 两行用桩客户端实际运行过，其余没有调用。
+2.2.0 于 2026-11-09、2.3.0 于 2026-11-17、2.4.0 于 2026-11-20 发布到 PyPI。2026-11-25 读取 2.4.0 的 wheel 并与 2.1.0 对比（[#134](https://github.com/litkhai/notes-on-runpod/issues/134)）；`JobError` 两行用桩客户端实际运行过，其余没有调用。
 
 | | 2.4.0 |
 |---|---|
@@ -633,7 +633,7 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 
 ### 对照 2.4.0 复查
 
-本页其余内容读自 1.11.0 和 1.12.0。2026-11-27 把其中每条说法与当前版本 2.4.0 wheel 的源码逐一对照（[#166](https://github.com/litkhai/runpod-hols/issues/166)）。下表是不再成立或本来就不对的内容，其余仍然成立。只读了源码——表中内容均未实际运行。
+本页其余内容读自 1.11.0 和 1.12.0。2026-11-27 把其中每条说法与当前版本 2.4.0 wheel 的源码逐一对照（[#166](https://github.com/litkhai/notes-on-runpod/issues/166)）。下表是不再成立或本来就不对的内容，其余仍然成立。只读了源码——表中内容均未实际运行。
 
 | 正文中的说法 | 2.4.0 |
 |---|---|
@@ -649,7 +649,7 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 
 ### 从 2.4.0 到 2.4.1
 
-2.4.1 于 2026-12-01 发布到 PyPI。2026-12-07 读取 2.4.1 wheel 并与 2.4.0 对比（[#172](https://github.com/litkhai/runpod-hols/issues/172)）；当时只读源码，2026-12-10 已运行（见下）。`api/`、User-Agent 代码和主机设置没有变化。
+2.4.1 于 2026-12-01 发布到 PyPI。2026-12-07 读取 2.4.1 wheel 并与 2.4.0 对比（[#172](https://github.com/litkhai/notes-on-runpod/issues/172)）；当时只读源码，2026-12-10 已运行（见下）。`api/`、User-Agent 代码和主机设置没有变化。
 
 | | 2.4.1 |
 |---|---|
@@ -660,7 +660,7 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 | 重试 | 客户端的重试适配器（5 次，back-off 1，针对 408 和 429）现在也挂在 `https://` 上；2.4.0 只挂在 `http://`，所以生产调用从不重试 |
 | CLI SSH | `rp ssh` 把 Pod 主机密钥固定在 `~/.runpod/known_hosts`，拒绝变化的密钥，而不是全部接受 |
 
-**2026-12-10 运行**（[#196](https://github.com/litkhai/runpod-hols/issues/196)）：用 2.4.0 和 2.4.1 客户端发出相同调用，端点为以 2.4.1 运行实验 06 探针 worker 的 CPU 端点。结果见 `sdk/results/client_2.4.0_vs_2.4.1.json`。
+**2026-12-10 运行**（[#196](https://github.com/litkhai/notes-on-runpod/issues/196)）：用 2.4.0 和 2.4.1 客户端发出相同调用，端点为以 2.4.1 运行实验 06 探针 worker 的 CPU 端点。结果见 `sdk/results/client_2.4.0_vs_2.4.1.json`。
 
 | 调用 | 2.4.0 | 2.4.1 |
 |---|---|---|
@@ -675,7 +675,7 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 
 ### 从 2.4.1 到 2.5.0
 
-2.5.0 于 2026-12-11 发布到 PyPI。需要 Python 3.11 或更高版本，并新增 CLI 命令；`endpoint/runner.py` 与 2.4.1 仅类型注解不同。2026-12-14 运行（[#198](https://github.com/litkhai/runpod-hols/issues/198)）；结果见 `sdk/results/client_2.5.0.json`。
+2.5.0 于 2026-12-11 发布到 PyPI。需要 Python 3.11 或更高版本，并新增 CLI 命令；`endpoint/runner.py` 与 2.4.1 仅类型注解不同。2026-12-14 运行（[#198](https://github.com/litkhai/notes-on-runpod/issues/198)）；结果见 `sdk/results/client_2.5.0.json`。
 
 | | 2.5.0 |
 |---|---|
@@ -688,7 +688,7 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 
 ### 从 REST v1 到 v2
 
-直接调用 REST API 的实验已于 2026-11-24 迁移到 REST v2（[#101](https://github.com/litkhai/runpod-hols/issues/101)）。`rest.runpod.io` 上的 REST v1 已于 2026-11-15 停用，该主机已无法解析。下列字段名来自 [v2 规范](https://api.runpod.io/v2/openapi.json)（75 个路径，2026-11-24 读取）。
+直接调用 REST API 的实验已于 2026-11-24 迁移到 REST v2（[#101](https://github.com/litkhai/notes-on-runpod/issues/101)）。`rest.runpod.io` 上的 REST v1 已于 2026-11-15 停用，该主机已无法解析。下列字段名来自 [v2 规范](https://api.runpod.io/v2/openapi.json)（75 个路径，2026-11-24 读取）。
 
 | 项目 | REST v1 | REST v2 |
 |---|---|---|
@@ -755,7 +755,7 @@ runpod config    runpod pod    runpod exec    runpod ssh    runpod project
 
 在 2.x 中，`runpod` 命令改为新的 `rp` CLI——见上表。
 
-[仓库中的完整参考 →](https://github.com/litkhai/runpod-hols/blob/main/sdk/client.md)
+[仓库中的完整参考 →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/client.md)
 
 </div>
 
@@ -862,16 +862,16 @@ is_completed(s) -> s in ["COMPLETED", "FAILED", "TIMED_OUT", "CANCELLED"]
 | User-Agent | `RunPod-Python-SDK/1.12.0 …` | 同じ形式で `2.1.0`。agent の検出は変更なし |
 
 <div class="warn" markdown="1">
-**1.x 向けに書いたコードは 2.x で黙って失敗することがあります。** Pod にはもう `desiredStatus` がないため、`p.get("desiredStatus") == "RUNNING"` のようなフィルタは何も返さず、それに基づくガードは機能しなくなります。このため Pod のラボは 2026-11-24 まで `runpod~=1.12.0` に固定していましたが、その後 2.4.0 に移植して再実行しました（[#126](https://github.com/litkhai/runpod-hols/issues/126)）。
+**1.x 向けに書いたコードは 2.x で黙って失敗することがあります。** Pod にはもう `desiredStatus` がないため、`p.get("desiredStatus") == "RUNNING"` のようなフィルタは何も返さず、それに基づくガードは機能しなくなります。このため Pod のラボは 2026-11-24 まで `runpod~=1.12.0` に固定していましたが、その後 2.4.0 に移植して再実行しました（[#126](https://github.com/litkhai/notes-on-runpod/issues/126)）。
 </div>
 
-SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います（[仕様](https://api.runpod.io/v2/openapi.json)）。`https://rest.runpod.io/v1` の REST v1 は 2026-11-15 に廃止され、ホストはもう名前解決できません（2026-11-24 確認、[#101](https://github.com/litkhai/runpod-hols/issues/101)）。
+SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います（[仕様](https://api.runpod.io/v2/openapi.json)）。`https://rest.runpod.io/v1` の REST v1 は 2026-11-15 に廃止され、ホストはもう名前解決できません（2026-11-24 確認、[#101](https://github.com/litkhai/notes-on-runpod/issues/101)）。
 
 上流の `CHANGELOG.md` は 2.0.0 のノートを、日付 2026-10-28 の 2 つ目の `2.1.0` セクションとしてラベル付けしています。GitHub リリースの `v2.0.0` はそのノートを `2.0.0` として載せており、PyPI とタグも 2.0.0 が 2026-10-30 であることで一致しています。
 
 ### 2.1 から 2.4 へ
 
-2.2.0 は 2026-11-09、2.3.0 は 2026-11-17、2.4.0 は 2026-11-20 に PyPI に公開されました。2026-11-25 に 2.4.0 の wheel を読み、2.1.0 と比較しました（[#134](https://github.com/litkhai/runpod-hols/issues/134)）。`JobError` の 2 行はスタブのクライアントで実行して確認し、それ以外は呼び出していません。
+2.2.0 は 2026-11-09、2.3.0 は 2026-11-17、2.4.0 は 2026-11-20 に PyPI に公開されました。2026-11-25 に 2.4.0 の wheel を読み、2.1.0 と比較しました（[#134](https://github.com/litkhai/notes-on-runpod/issues/134)）。`JobError` の 2 行はスタブのクライアントで実行して確認し、それ以外は呼び出していません。
 
 | | 2.4.0 |
 |---|---|
@@ -884,7 +884,7 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 
 ### 2.4.0 で再確認
 
-このページの残りは 1.11.0 と 1.12.0 で読んだ内容です。2026-11-27 に、その一つひとつを現行リリース 2.4.0 の wheel のソースと照合しました（[#166](https://github.com/litkhai/runpod-hols/issues/166)）。下表は成り立たなくなった点、または最初から誤っていた点で、それ以外は今も成り立ちます。ソースを読んだだけで、この表の内容は実行していません。
+このページの残りは 1.11.0 と 1.12.0 で読んだ内容です。2026-11-27 に、その一つひとつを現行リリース 2.4.0 の wheel のソースと照合しました（[#166](https://github.com/litkhai/notes-on-runpod/issues/166)）。下表は成り立たなくなった点、または最初から誤っていた点で、それ以外は今も成り立ちます。ソースを読んだだけで、この表の内容は実行していません。
 
 | 本文の記述 | 2.4.0 |
 |---|---|
@@ -900,7 +900,7 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 
 ### 2.4.0 から 2.4.1 へ
 
-2.4.1 は 2026-12-01 に PyPI に公開されました。2026-12-07 に 2.4.1 の wheel を読み、2.4.0 と比較しました（[#172](https://github.com/litkhai/runpod-hols/issues/172)）。このときはソースを読んだだけで、2026-12-10 に実行しました（下記）。`api/`、User-Agent のコード、ホスト設定は変わっていません。
+2.4.1 は 2026-12-01 に PyPI に公開されました。2026-12-07 に 2.4.1 の wheel を読み、2.4.0 と比較しました（[#172](https://github.com/litkhai/notes-on-runpod/issues/172)）。このときはソースを読んだだけで、2026-12-10 に実行しました（下記）。`api/`、User-Agent のコード、ホスト設定は変わっていません。
 
 | | 2.4.1 |
 |---|---|
@@ -911,7 +911,7 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 | 再試行 | クライアントの再試行アダプター（5 回、back-off 1、408 と 429）が `https://` にも付くようになりました。2.4.0 では `http://` だけで、本番の呼び出しは再試行されませんでした |
 | CLI の SSH | `rp ssh` は Pod のホスト鍵を `~/.runpod/known_hosts` に固定し、変わった鍵を拒否します。以前は何でも受け入れていました |
 
-**2026-12-10 の実行**（[#196](https://github.com/litkhai/runpod-hols/issues/196)）：2.4.0 と 2.4.1 のクライアントから同じ呼び出しを行いました。エンドポイントはラボ 06 のプローブ worker を 2.4.1 で動かす CPU エンドポイントです。結果は `sdk/results/client_2.4.0_vs_2.4.1.json`。
+**2026-12-10 の実行**（[#196](https://github.com/litkhai/notes-on-runpod/issues/196)）：2.4.0 と 2.4.1 のクライアントから同じ呼び出しを行いました。エンドポイントはラボ 06 のプローブ worker を 2.4.1 で動かす CPU エンドポイントです。結果は `sdk/results/client_2.4.0_vs_2.4.1.json`。
 
 | 呼び出し | 2.4.0 | 2.4.1 |
 |---|---|---|
@@ -926,7 +926,7 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 
 ### 2.4.1 から 2.5.0 へ
 
-2.5.0 は 2026-12-11 に PyPI に公開されました。Python 3.11 以上が必要で、CLI コマンドが増えました。`endpoint/runner.py` は 2.4.1 と型注釈しか違いません。2026-12-14 に実行しました（[#198](https://github.com/litkhai/runpod-hols/issues/198)）。結果は `sdk/results/client_2.5.0.json`。
+2.5.0 は 2026-12-11 に PyPI に公開されました。Python 3.11 以上が必要で、CLI コマンドが増えました。`endpoint/runner.py` は 2.4.1 と型注釈しか違いません。2026-12-14 に実行しました（[#198](https://github.com/litkhai/notes-on-runpod/issues/198)）。結果は `sdk/results/client_2.5.0.json`。
 
 | | 2.5.0 |
 |---|---|
@@ -939,7 +939,7 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 
 ### REST v1 から v2 へ
 
-REST API を直接呼ぶラボは 2026-11-24 に REST v2 へ移行しました（[#101](https://github.com/litkhai/runpod-hols/issues/101)）。`rest.runpod.io` の REST v1 は 2026-11-15 に廃止され、ホストはもう名前解決できません。以下のフィールド名は [v2 仕様](https://api.runpod.io/v2/openapi.json)（75 パス、2026-11-24 確認）に基づきます。
+REST API を直接呼ぶラボは 2026-11-24 に REST v2 へ移行しました（[#101](https://github.com/litkhai/notes-on-runpod/issues/101)）。`rest.runpod.io` の REST v1 は 2026-11-15 に廃止され、ホストはもう名前解決できません。以下のフィールド名は [v2 仕様](https://api.runpod.io/v2/openapi.json)（75 パス、2026-11-24 確認）に基づきます。
 
 | 項目 | REST v1 | REST v2 |
 |---|---|---|
@@ -1006,6 +1006,6 @@ runpod config    runpod pod    runpod exec    runpod ssh    runpod project
 
 2.x では `runpod` コマンドは新しい `rp` CLI に置き換わっています。上の表を参照してください。
 
-[リポジトリのリファレンス全体 →](https://github.com/litkhai/runpod-hols/blob/main/sdk/client.md)
+[リポジトリのリファレンス全体 →](https://github.com/litkhai/notes-on-runpod/blob/main/sdk/client.md)
 
 </div>

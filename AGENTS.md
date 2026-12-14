@@ -26,6 +26,12 @@ repeats everything on the pull request.
 
 ## Not guessable
 
+- **Renamed from `runpod-hols` on 2026-12-14** (#201). GitHub redirects the old
+  repository URLs. Kept on purpose: User-Agent strings `runpod-hols-*` (they
+  match recorded runs), Docker images `litkhai/runpod-hols-*`, the site's
+  `localStorage` keys `runpod-hols-theme` / `-lang`, API key names, the Vercel
+  project name `runpod-hols`. The old Pages path `litkhai.github.io/runpod-hols`
+  is served by stubs in the `litkhai.github.io` repository (`redirect/runpod-hols/`).
 - **No local Jekyll.** Rendering is verified by pushing and fetching the
   deployed page.
 - **Page dates come from git at build time.** `docs/_bin/last-modified.sh` runs

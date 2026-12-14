@@ -1,5 +1,5 @@
 {
- "issue": "https://github.com/litkhai/runpod-hols/issues/155",
+ "issue": "https://github.com/litkhai/notes-on-runpod/issues/155",
  "date": "2026-11-26",
  "tool": "pod_sweep.py --cloud COMMUNITY --cases chat --rates 1",
  "attempts": [

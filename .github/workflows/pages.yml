@@ -1,9 +1,11 @@
 # The docs/ site is served by Vercel at https://runpod.litkhai.dev. This keeps
-# litkhai.github.io/runpod-hols alive: it builds the same pages and publishes
+# litkhai.github.io/notes-on-runpod alive (the repository was runpod-hols
+# until 2026-12-14; litkhai.github.io keeps stubs for that path): it builds the same pages and publishes
 # one redirect stub per page, each sending to the same path on the new host.
 # docs/ 사이트는 Vercel(https://runpod.litkhai.dev)에서 서비스한다. 이 워크플로는
 # 같은 페이지를 빌드한 뒤 페이지마다 새 주소의 같은 경로로 넘겨주는 안내 페이지를
-# 게시해 litkhai.github.io/runpod-hols 주소를 유지한다.
+# 게시해 litkhai.github.io/notes-on-runpod 주소를 유지한다 (옛 /runpod-hols 경로는
+# litkhai.github.io 저장소의 안내 페이지가 맡는다).
 #
 # Pages source must be set to "GitHub Actions" in Settings → Pages.
 # Settings → Pages 에서 소스를 "GitHub Actions" 로 설정해야 한다.
@@ -46,7 +48,7 @@ jobs:
           destination: ./_site
 
       - name: Generate redirect stubs
-        run: python3 scripts/pages-redirect.py _site _redirect https://runpod.litkhai.dev /runpod-hols
+        run: python3 scripts/pages-redirect.py _site _redirect https://runpod.litkhai.dev /notes-on-runpod
 
       - uses: actions/upload-pages-artifact@v3
         with:

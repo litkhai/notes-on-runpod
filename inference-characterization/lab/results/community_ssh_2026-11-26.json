@@ -1,5 +1,5 @@
 {
- "issue": "https://github.com/litkhai/runpod-hols/issues/153",
+ "issue": "https://github.com/litkhai/notes-on-runpod/issues/153",
  "date": "2026-11-26",
  "api": "REST v2 POST /v2/pods",
  "request": {

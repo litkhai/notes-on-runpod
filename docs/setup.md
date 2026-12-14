@@ -50,11 +50,11 @@ What the labs need:
 | Deploying Lab 01 through the console | No key needed |
 | Calling a deployed endpoint | Serverless endpoints Read and Write, or only that endpoint |
 | Pod, Serverless, storage and cluster labs on REST | REST Write on Pods, Serverless, Instant clusters, Volumes, Templates, Secrets; Read on Audit logs, Billing, Catalog, Tags, Account; Serverless endpoints Read and Write — the key above |
-| `terraform/` | The key above; checked 2026-11-24 [#115](https://github.com/litkhai/runpod-hols/issues/115). The provider's GraphQL reads of a few deprecated attributes answer 401, shown as warnings |
+| `terraform/` | The key above; checked 2026-11-24 [#115](https://github.com/litkhai/notes-on-runpod/issues/115). The provider's GraphQL reads of a few deprecated attributes answer 401, shown as warnings |
 
 The lab key leaves GraphQL at None on purpose: a GraphQL grant has no per-resource split. Two 403s are not about the key — `GET /v2/tags` answered *Resource tagging is not enabled for this user* with Tags Read granted, and `GET /v2/organization` needs `membership:read`, which this personal account's dialog does not list.
 
-**Exec and logs need GraphQL.** `POST /v2/pods/{id}/exec` needs GraphQL Read / Write on the key; Pod and worker logs need GraphQL Read only ([#112](https://github.com/litkhai/runpod-hols/issues/112), [#104](https://github.com/litkhai/runpod-hols/issues/104)). The lab key keeps GraphQL at None: create a short-lived key for those calls and delete it after.
+**Exec and logs need GraphQL.** `POST /v2/pods/{id}/exec` needs GraphQL Read / Write on the key; Pod and worker logs need GraphQL Read only ([#112](https://github.com/litkhai/notes-on-runpod/issues/112), [#104](https://github.com/litkhai/notes-on-runpod/issues/104)). The lab key keeps GraphQL at None: create a short-lived key for those calls and delete it after.
 
 **Keys now expire.** Since about 2026-11-24 the dialog has an **Expires** date, 30 days ahead by default, and a *Never expire* box; the lab key above stops working on 2026-12-24. Keys made earlier show *Never*.
 
@@ -72,7 +72,7 @@ Read-only REST v2 calls: `/account`, `/catalog/gpus`, `/pods`, `/serverless`. No
 
 ### Checking the account from the API
 
-These REST v2 reads answer "is anything billing, and what is the account allowed to do" without the console or GraphQL. Read on 2026-11-24 with the lab key ([#105](https://github.com/litkhai/runpod-hols/issues/105)).
+These REST v2 reads answer "is anything billing, and what is the account allowed to do" without the console or GraphQL. Read on 2026-11-24 with the lab key ([#105](https://github.com/litkhai/notes-on-runpod/issues/105)).
 
 | Call | Scope | Returns |
 |---|---|---|
@@ -121,13 +121,13 @@ The official [MCP server](https://github.com/runpod/runpod-mcp) is the most acti
 claude mcp add --transport http runpod -s user https://mcp.runpod.io/
 ```
 
-Version 5.0.0 (2026-11-23) has 138 tools, read from its source on 2026-11-24 ([#106](https://github.com/litkhai/runpod-hols/issues/106)): Pods including `exec-pod`, `stream-pod-logs` and queued Pods; Serverless endpoints, jobs, workers, builds, releases and metrics; network and global volumes; templates, registries and secrets; clusters; organizations; account, billing, tags and the audit log; the GPU/CPU catalog and Hub; a knowledge base (`search-docs`, `list-guides`, `read-guide`); and `report_feedback`, which sends an observation to Runpod. Every list now returns one page (`limit` up to 100, `cursor`), and the hosted server accepts a scoped key whose GraphQL access is None. The address moved from `mcp.getrunpod.io` to `mcp.runpod.io`; both answer.
+Version 5.0.0 (2026-11-23) has 138 tools, read from its source on 2026-11-24 ([#106](https://github.com/litkhai/notes-on-runpod/issues/106)): Pods including `exec-pod`, `stream-pod-logs` and queued Pods; Serverless endpoints, jobs, workers, builds, releases and metrics; network and global volumes; templates, registries and secrets; clusters; organizations; account, billing, tags and the audit log; the GPU/CPU catalog and Hub; a knowledge base (`search-docs`, `list-guides`, `read-guide`); and `report_feedback`, which sends an observation to Runpod. Every list now returns one page (`limit` up to 100, `cursor`), and the hosted server accepts a scoped key whose GraphQL access is None. The address moved from `mcp.getrunpod.io` to `mcp.runpod.io`; both answer.
 
 <div class="warn" markdown="1">
 An agent with a read/write MCP connection can create Pods, and a Pod bills from the moment it starts. Use a read-only key unless the task genuinely needs to provision something.
 </div>
 
-[Full details in the repo →](https://github.com/litkhai/runpod-hols/tree/main/setup)
+[Full details in the repo →](https://github.com/litkhai/notes-on-runpod/tree/main/setup)
 
 </div>
 
@@ -175,11 +175,11 @@ python setup/verify-auth.py     # 3. 키가 실제로 동작하는가
 | 콘솔에서 Lab 01 배포 | 키 불필요 |
 | 배포한 엔드포인트 호출 | Serverless endpoints Read·Write, 또는 그 엔드포인트만 |
 | REST 를 쓰는 Pod·Serverless·스토리지·클러스터 실습 | REST 의 Pods, Serverless, Instant clusters, Volumes, Templates, Secrets 에 Write, Audit logs, Billing, Catalog, Tags, Account 에 Read, Serverless endpoints Read·Write — 위 화면의 키 |
-| `terraform/` | 위의 키. 2026-11-24 확인 [#115](https://github.com/litkhai/runpod-hols/issues/115). 프로바이더가 일부 폐기 예정 속성을 GraphQL 로 읽다가 401 을 받고 경고로만 표시 |
+| `terraform/` | 위의 키. 2026-11-24 확인 [#115](https://github.com/litkhai/notes-on-runpod/issues/115). 프로바이더가 일부 폐기 예정 속성을 GraphQL 로 읽다가 401 을 받고 경고로만 표시 |
 
 실습용 키는 GraphQL 을 일부러 None 으로 둡니다. GraphQL 권한은 리소스별로 나뉘지 않습니다. 키와 무관한 403 이 두 가지 있었습니다. `GET /v2/tags` 는 Tags Read 가 있어도 *Resource tagging is not enabled for this user* 였고, `GET /v2/organization` 은 `membership:read` 가 필요한데 이 개인 계정의 대화상자에는 그 항목이 없습니다.
 
-**exec 와 로그에는 GraphQL 이 필요합니다.** `POST /v2/pods/{id}/exec` 는 키에 GraphQL Read / Write 가, Pod·워커 로그는 GraphQL Read only 가 있어야 합니다 ([#112](https://github.com/litkhai/runpod-hols/issues/112), [#104](https://github.com/litkhai/runpod-hols/issues/104)). 실습용 키는 GraphQL 을 None 으로 유지하고, 이 호출이 필요할 때만 단기 키를 만들어 쓰고 지웁니다.
+**exec 와 로그에는 GraphQL 이 필요합니다.** `POST /v2/pods/{id}/exec` 는 키에 GraphQL Read / Write 가, Pod·워커 로그는 GraphQL Read only 가 있어야 합니다 ([#112](https://github.com/litkhai/notes-on-runpod/issues/112), [#104](https://github.com/litkhai/notes-on-runpod/issues/104)). 실습용 키는 GraphQL 을 None 으로 유지하고, 이 호출이 필요할 때만 단기 키를 만들어 쓰고 지웁니다.
 
 **키에 만료가 생겼습니다.** 2026-11-24 무렵부터 대화상자에 **Expires** 날짜 (기본 30일 뒤) 와 *Never expire* 체크박스가 있습니다. 위의 실습용 키는 2026-12-24 에 만료됩니다. 그 전에 만든 키는 *Never* 로 표시됩니다.
 
@@ -197,7 +197,7 @@ REST v2 읽기 호출입니다: `/account`, `/catalog/gpus`, `/pods`, `/serverle
 
 ### API 로 계정 상태 확인하기
 
-"지금 과금되는 것이 있는가, 계정이 무엇을 할 수 있는가" 를 콘솔이나 GraphQL 없이 REST v2 조회로 확인합니다. 2026-11-24 에 실습용 키로 조회했습니다 ([#105](https://github.com/litkhai/runpod-hols/issues/105)).
+"지금 과금되는 것이 있는가, 계정이 무엇을 할 수 있는가" 를 콘솔이나 GraphQL 없이 REST v2 조회로 확인합니다. 2026-11-24 에 실습용 키로 조회했습니다 ([#105](https://github.com/litkhai/notes-on-runpod/issues/105)).
 
 | 호출 | 범위 | 돌려주는 것 |
 |---|---|---|
@@ -246,13 +246,13 @@ REST v2 읽기 호출입니다: `/account`, `/catalog/gpus`, `/pods`, `/serverle
 claude mcp add --transport http runpod -s user https://mcp.runpod.io/
 ```
 
-5.0.0 (2026-11-23) 의 도구는 138개이며 2026-11-24 에 소스에서 읽었습니다 ([#106](https://github.com/litkhai/runpod-hols/issues/106)). `exec-pod`, `stream-pod-logs`, 대기 Pod 를 포함한 Pod, Serverless 엔드포인트·작업·워커·빌드·릴리스·지표, 네트워크·글로벌 볼륨, 템플릿·레지스트리·시크릿, 클러스터, 조직, 계정·과금·태그·감사 로그, GPU/CPU 카탈로그와 Hub, 지식 베이스 (`search-docs`, `list-guides`, `read-guide`), 그리고 관찰을 Runpod 에 보내는 `report_feedback` 이 있습니다. 모든 목록은 이제 한 페이지씩 돌려주고 (`limit` 최대 100, `cursor`), hosted 서버는 GraphQL 을 None 으로 둔 scoped 키도 받습니다. 주소는 `mcp.getrunpod.io` 에서 `mcp.runpod.io` 로 바뀌었고 둘 다 응답합니다.
+5.0.0 (2026-11-23) 의 도구는 138개이며 2026-11-24 에 소스에서 읽었습니다 ([#106](https://github.com/litkhai/notes-on-runpod/issues/106)). `exec-pod`, `stream-pod-logs`, 대기 Pod 를 포함한 Pod, Serverless 엔드포인트·작업·워커·빌드·릴리스·지표, 네트워크·글로벌 볼륨, 템플릿·레지스트리·시크릿, 클러스터, 조직, 계정·과금·태그·감사 로그, GPU/CPU 카탈로그와 Hub, 지식 베이스 (`search-docs`, `list-guides`, `read-guide`), 그리고 관찰을 Runpod 에 보내는 `report_feedback` 이 있습니다. 모든 목록은 이제 한 페이지씩 돌려주고 (`limit` 최대 100, `cursor`), hosted 서버는 GraphQL 을 None 으로 둔 scoped 키도 받습니다. 주소는 `mcp.getrunpod.io` 에서 `mcp.runpod.io` 로 바뀌었고 둘 다 응답합니다.
 
 <div class="warn" markdown="1">
 읽기/쓰기 권한으로 MCP 가 연결된 에이전트는 Pod 를 생성할 수 있고, Pod 는 기동 시점부터 과금됩니다. 실제로 리소스를 만들어야 하는 작업이 아니라면 읽기 전용 키를 사용하세요.
 </div>
 
-[저장소에서 전체 내용 보기 →](https://github.com/litkhai/runpod-hols/tree/main/setup)
+[저장소에서 전체 내용 보기 →](https://github.com/litkhai/notes-on-runpod/tree/main/setup)
 
 </div>
 
@@ -300,11 +300,11 @@ python setup/verify-auth.py     # 3. does the key actually work?
 | 通过控制台部署 Lab 01 | 不需要密钥 |
 | 调用已部署的 endpoint | Serverless endpoints Read 和 Write，或仅限该 endpoint |
 | 使用 REST 的 Pod、Serverless、存储和集群实验 | REST 的 Pods、Serverless、Instant clusters、Volumes、Templates、Secrets 授予 Write；Audit logs、Billing、Catalog、Tags、Account 授予 Read；Serverless endpoints Read 和 Write——即上图中的密钥 |
-| `terraform/` | 上面的密钥；2026-11-24 已检查 [#115](https://github.com/litkhai/runpod-hols/issues/115)。提供程序用 GraphQL 读取几个已弃用属性时返回 401，仅显示为警告 |
+| `terraform/` | 上面的密钥；2026-11-24 已检查 [#115](https://github.com/litkhai/notes-on-runpod/issues/115)。提供程序用 GraphQL 读取几个已弃用属性时返回 401，仅显示为警告 |
 
 实验密钥有意把 GraphQL 设为 None：GraphQL 权限不按资源细分。有两个 403 与密钥无关——即使授予了 Tags Read，`GET /v2/tags` 仍返回 *Resource tagging is not enabled for this user*；`GET /v2/organization` 需要 `membership:read`，而这个个人账号的对话框中没有该项。
 
-**exec 和日志需要 GraphQL。** `POST /v2/pods/{id}/exec` 要求密钥具有 GraphQL Read / Write；Pod 和 worker 日志需要 GraphQL Read only（[#112](https://github.com/litkhai/runpod-hols/issues/112)、[#104](https://github.com/litkhai/runpod-hols/issues/104)）。实验密钥保持 GraphQL 为 None：需要这些调用时创建一个短期密钥，用完删除。
+**exec 和日志需要 GraphQL。** `POST /v2/pods/{id}/exec` 要求密钥具有 GraphQL Read / Write；Pod 和 worker 日志需要 GraphQL Read only（[#112](https://github.com/litkhai/notes-on-runpod/issues/112)、[#104](https://github.com/litkhai/notes-on-runpod/issues/104)）。实验密钥保持 GraphQL 为 None：需要这些调用时创建一个短期密钥，用完删除。
 
 **密钥现在会过期。** 大约从 2026-11-24 起，对话框中有 **Expires** 日期（默认 30 天后）和 *Never expire* 复选框；上面的实验密钥将于 2026-12-24 失效。此前创建的密钥显示为 *Never*。
 
@@ -322,7 +322,7 @@ REST v2 只读调用：`/account`、`/catalog/gpus`、`/pods`、`/serverless`。
 
 ### 通过 API 检查账号
 
-这些 REST v2 读取无需控制台或 GraphQL，就能回答“有没有东西在计费、账号能做什么”。2026-11-24 用实验密钥读取（[#105](https://github.com/litkhai/runpod-hols/issues/105)）。
+这些 REST v2 读取无需控制台或 GraphQL，就能回答“有没有东西在计费、账号能做什么”。2026-11-24 用实验密钥读取（[#105](https://github.com/litkhai/notes-on-runpod/issues/105)）。
 
 | 调用 | 范围 | 返回内容 |
 |---|---|---|
@@ -371,13 +371,13 @@ REST v2 只读调用：`/account`、`/catalog/gpus`、`/pods`、`/serverless`。
 claude mcp add --transport http runpod -s user https://mcp.runpod.io/
 ```
 
-5.0.0 版（2026-11-23）共有 138 个工具，于 2026-11-24 从源码读取（[#106](https://github.com/litkhai/runpod-hols/issues/106)）：Pod（含 `exec-pod`、`stream-pod-logs` 和排队 Pod）；Serverless endpoint、任务、worker、构建、发布和指标；network volume 与 global volume；模板、镜像仓库和 secret；集群；组织；账号、计费、标签和审计日志；GPU/CPU 目录与 Hub；知识库（`search-docs`、`list-guides`、`read-guide`）；以及向 Runpod 发送观察的 `report_feedback`。所有列表现在每次返回一页（`limit` 最多 100，`cursor`），托管服务器也接受 GraphQL 权限为 None 的 scoped 密钥。地址从 `mcp.getrunpod.io` 改为 `mcp.runpod.io`，两者都可响应。
+5.0.0 版（2026-11-23）共有 138 个工具，于 2026-11-24 从源码读取（[#106](https://github.com/litkhai/notes-on-runpod/issues/106)）：Pod（含 `exec-pod`、`stream-pod-logs` 和排队 Pod）；Serverless endpoint、任务、worker、构建、发布和指标；network volume 与 global volume；模板、镜像仓库和 secret；集群；组织；账号、计费、标签和审计日志；GPU/CPU 目录与 Hub；知识库（`search-docs`、`list-guides`、`read-guide`）；以及向 Runpod 发送观察的 `report_feedback`。所有列表现在每次返回一页（`limit` 最多 100，`cursor`），托管服务器也接受 GraphQL 权限为 None 的 scoped 密钥。地址从 `mcp.getrunpod.io` 改为 `mcp.runpod.io`，两者都可响应。
 
 <div class="warn" markdown="1">
 拥有读写 MCP 连接的智能体可以创建 Pod，而 Pod 从启动那一刻起就开始计费。除非任务确实需要创建资源，否则请使用只读密钥。
 </div>
 
-[在仓库中查看完整内容 →](https://github.com/litkhai/runpod-hols/tree/main/setup)
+[在仓库中查看完整内容 →](https://github.com/litkhai/notes-on-runpod/tree/main/setup)
 
 </div>
 
@@ -425,11 +425,11 @@ python setup/verify-auth.py     # 3. does the key actually work?
 | コンソールから Lab 01 をデプロイ | キー不要 |
 | デプロイした endpoint の呼び出し | Serverless endpoints の Read と Write、またはその endpoint のみ |
 | REST を使う Pod・Serverless・ストレージ・クラスターのラボ | REST の Pods、Serverless、Instant clusters、Volumes、Templates、Secrets に Write、Audit logs、Billing、Catalog、Tags、Account に Read、Serverless endpoints の Read と Write——上の画面のキー |
-| `terraform/` | 上のキー。2026-11-24 に確認 [#115](https://github.com/litkhai/runpod-hols/issues/115)。プロバイダーが一部の非推奨属性を GraphQL で読むと 401 になり、警告として表示されるだけです |
+| `terraform/` | 上のキー。2026-11-24 に確認 [#115](https://github.com/litkhai/notes-on-runpod/issues/115)。プロバイダーが一部の非推奨属性を GraphQL で読むと 401 になり、警告として表示されるだけです |
 
 ラボ用キーは GraphQL を意図的に None にしています。GraphQL の権限はリソースごとに分かれません。キーとは関係のない 403 が 2 つありました。`GET /v2/tags` は Tags Read を付けても *Resource tagging is not enabled for this user* で、`GET /v2/organization` には `membership:read` が必要ですが、この個人アカウントのダイアログにはその項目がありません。
 
-**exec とログには GraphQL が必要です。** `POST /v2/pods/{id}/exec` にはキーの GraphQL Read / Write が、Pod とワーカーのログには GraphQL Read only が必要です（[#112](https://github.com/litkhai/runpod-hols/issues/112)、[#104](https://github.com/litkhai/runpod-hols/issues/104)）。ラボ用キーは GraphQL を None のままにし、これらの呼び出しが必要なときだけ短期キーを作り、使い終わったら削除します。
+**exec とログには GraphQL が必要です。** `POST /v2/pods/{id}/exec` にはキーの GraphQL Read / Write が、Pod とワーカーのログには GraphQL Read only が必要です（[#112](https://github.com/litkhai/notes-on-runpod/issues/112)、[#104](https://github.com/litkhai/notes-on-runpod/issues/104)）。ラボ用キーは GraphQL を None のままにし、これらの呼び出しが必要なときだけ短期キーを作り、使い終わったら削除します。
 
 **キーに有効期限ができました。** 2026-11-24 ごろから、ダイアログに **Expires** の日付（既定は 30 日後）と *Never expire* のチェックボックスがあります。上のラボ用キーは 2026-12-24 に失効します。それ以前に作ったキーは *Never* と表示されます。
 
@@ -447,7 +447,7 @@ REST v2 の読み取り専用呼び出し：`/account`、`/catalog/gpus`、`/pod
 
 ### API でアカウントを確認する
 
-これらの REST v2 の読み取りで、コンソールや GraphQL なしに「何か課金されているか、アカウントに何ができるか」を確認できます。2026-11-24 にラボ用キーで読み取りました（[#105](https://github.com/litkhai/runpod-hols/issues/105)）。
+これらの REST v2 の読み取りで、コンソールや GraphQL なしに「何か課金されているか、アカウントに何ができるか」を確認できます。2026-11-24 にラボ用キーで読み取りました（[#105](https://github.com/litkhai/notes-on-runpod/issues/105)）。
 
 | 呼び出し | スコープ | 返すもの |
 |---|---|---|
@@ -496,12 +496,12 @@ REST v2 の読み取り専用呼び出し：`/account`、`/catalog/gpus`、`/pod
 claude mcp add --transport http runpod -s user https://mcp.runpod.io/
 ```
 
-5.0.0（2026-11-23）のツールは 138 個で、2026-11-24 にソースから読み取りました（[#106](https://github.com/litkhai/runpod-hols/issues/106)）。`exec-pod`、`stream-pod-logs`、待機中の Pod を含む Pod、Serverless の endpoint・ジョブ・ワーカー・ビルド・リリース・指標、network volume とグローバルボリューム、テンプレート・レジストリ・シークレット、クラスター、組織、アカウント・課金・タグ・監査ログ、GPU/CPU カタログと Hub、ナレッジベース（`search-docs`、`list-guides`、`read-guide`）、そして観察を Runpod に送る `report_feedback` があります。すべての一覧は 1 ページずつ返すようになり（`limit` は最大 100、`cursor`）、ホスト版サーバーは GraphQL を None にした scoped キーも受け付けます。アドレスは `mcp.getrunpod.io` から `mcp.runpod.io` に変わり、どちらも応答します。
+5.0.0（2026-11-23）のツールは 138 個で、2026-11-24 にソースから読み取りました（[#106](https://github.com/litkhai/notes-on-runpod/issues/106)）。`exec-pod`、`stream-pod-logs`、待機中の Pod を含む Pod、Serverless の endpoint・ジョブ・ワーカー・ビルド・リリース・指標、network volume とグローバルボリューム、テンプレート・レジストリ・シークレット、クラスター、組織、アカウント・課金・タグ・監査ログ、GPU/CPU カタログと Hub、ナレッジベース（`search-docs`、`list-guides`、`read-guide`）、そして観察を Runpod に送る `report_feedback` があります。すべての一覧は 1 ページずつ返すようになり（`limit` は最大 100、`cursor`）、ホスト版サーバーは GraphQL を None にした scoped キーも受け付けます。アドレスは `mcp.getrunpod.io` から `mcp.runpod.io` に変わり、どちらも応答します。
 
 <div class="warn" markdown="1">
 読み書き可能な MCP 接続を持つエージェントは Pod を作成でき、Pod は起動した瞬間から課金されます。タスクが本当に何かをプロビジョニングする必要がない限り、読み取り専用のキーを使ってください。
 </div>
 
-[リポジトリで詳細を見る →](https://github.com/litkhai/runpod-hols/tree/main/setup)
+[リポジトリで詳細を見る →](https://github.com/litkhai/notes-on-runpod/tree/main/setup)
 
 </div>

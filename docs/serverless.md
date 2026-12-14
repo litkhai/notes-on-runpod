@@ -16,17 +16,17 @@ Runpod Serverless runs your code as an autoscaling HTTP endpoint. Workers start 
 
 | Lab | Status | Contents |
 |---|---|---|
-| [01-hello-worker](https://github.com/litkhai/runpod-hols/tree/main/serverless/01-hello-worker) | Ready | handler → local test → Docker image → deploy |
-| [02-llm-chat](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat) | Ready | Small instruct model from GitHub, weights from Runpod's cached-model store |
-| [03-vllm-endpoint](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint) | Run 2026-11-05 | Prebuilt `worker-vllm` image deployed from a script, OpenAI SDK client |
-| [04-load-balancer](https://github.com/litkhai/runpod-hols/tree/main/serverless/04-load-balancer) | Run 2026-11-07; created over REST v2 2026-11-26 | HTTP-server worker on a load-balancing endpoint, latency against a queue endpoint |
-| [05-bulk-requests](https://github.com/litkhai/runpod-hols/tree/main/serverless/05-bulk-requests) | Run 2026-11-07 | Bulk Requests: batches on a dedicated worker, checked against billing |
-| [06-autoscaling](https://github.com/litkhai/runpod-hols/tree/main/serverless/06-autoscaling) | Run 2026-11-07 | Queue delay vs request count scalers, per-worker concurrency |
-| [07-streaming](https://github.com/litkhai/runpod-hols/tree/main/serverless/07-streaming) | Run 2026-11-07 | `/stream` chunk latency, the cost of each `yield`, `/runsync` with a generator |
-| [08-job-lifecycle](https://github.com/litkhai/runpod-hols/tree/main/serverless/08-job-lifecycle) | Run 2026-11-07 | Every way a job ends: failed, cancelled, timed out, expired, purged, retried |
-| [09-active-workers](https://github.com/litkhai/runpod-hols/tree/main/serverless/09-active-workers) | Run 2026-11-07 | One active worker for an hour: cold starts and billing |
-| [10-flash](https://github.com/litkhai/runpod-hols/tree/main/serverless/10-flash) | Run 2026-11-07 | Flash (`runpod` 2.x, `rp flash`): a decorated function deployed without a Dockerfile |
-| [11-hub](https://github.com/litkhai/runpod-hols/tree/main/serverless/11-hub) | Run 2026-11-07 | One-click Faster Whisper from the Hub: what the console creates, cold and warm calls |
+| [01-hello-worker](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/01-hello-worker) | Ready | handler → local test → Docker image → deploy |
+| [02-llm-chat](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat) | Ready | Small instruct model from GitHub, weights from Runpod's cached-model store |
+| [03-vllm-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint) | Run 2026-11-05 | Prebuilt `worker-vllm` image deployed from a script, OpenAI SDK client |
+| [04-load-balancer](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/04-load-balancer) | Run 2026-11-07; created over REST v2 2026-11-26 | HTTP-server worker on a load-balancing endpoint, latency against a queue endpoint |
+| [05-bulk-requests](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/05-bulk-requests) | Run 2026-11-07 | Bulk Requests: batches on a dedicated worker, checked against billing |
+| [06-autoscaling](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/06-autoscaling) | Run 2026-11-07 | Queue delay vs request count scalers, per-worker concurrency |
+| [07-streaming](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/07-streaming) | Run 2026-11-07 | `/stream` chunk latency, the cost of each `yield`, `/runsync` with a generator |
+| [08-job-lifecycle](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/08-job-lifecycle) | Run 2026-11-07 | Every way a job ends: failed, cancelled, timed out, expired, purged, retried |
+| [09-active-workers](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/09-active-workers) | Run 2026-11-07 | One active worker for an hour: cold starts and billing |
+| [10-flash](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/10-flash) | Run 2026-11-07 | Flash (`runpod` 2.x, `rp flash`): a decorated function deployed without a Dockerfile |
+| [11-hub](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/11-hub) | Run 2026-11-07 | One-click Faster Whisper from the Hub: what the console creates, cold and warm calls |
 
 ### Where the model lives
 
@@ -45,7 +45,7 @@ Why weights are the cold-start problem, and the general levers behind these four
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}" alt="Edit endpoint form: the Model field with a Hugging Face URL pinned to a revision" loading="lazy" width="1400" height="998"></a><figcaption>Edit endpoint → <strong>Model</strong> (02-llm-chat): a Hugging Face link, pinned to a revision after the colon. The field has no API equivalent. Below it, the form now warns when no Hugging Face token is set.</figcaption></figure>
 
-**Measured with the 7B vLLM endpoint (C32, 2026-11-07).** With the Model field set, four cold starts had no weight-download step at all — the shards loaded from the host cache in 5–46 s, where every earlier cold start of the same image had downloaded them first (9.6–55.9 s). A container is still created and vLLM still restarts on every cold start, so `delayTime` fell to 86–130 s rather than to zero ([FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)).
+**Measured with the 7B vLLM endpoint (C32, 2026-11-07).** With the Model field set, four cold starts had no weight-download step at all — the shards loaded from the host cache in 5–46 s, where every earlier cold start of the same image had downloaded them first (9.6–55.9 s). A container is still created and vLLM still restarts on every cold start, so `delayTime` fell to 86–130 s rather than to zero ([FINDINGS](https://github.com/litkhai/notes-on-runpod/blob/main/inference-characterization/FINDINGS.md)).
 
 A network volume did not help: with the weights on `/runpod-volume`, cold starts took 138–195 s, longer than downloading every time ([Storage → model weights]({{ '/readings/storage/#model-weights' | relative_url }}), C35).
 
@@ -59,7 +59,7 @@ The handler has to be written for it. `HF_HUB_OFFLINE` is read when `huggingface
 
 **Cold start** — a request arriving with no warm worker must pull the image and start the container first. This is why model loading belongs at module scope, not inside the handler: module scope runs once per worker, the handler runs once per request.
 
-**FlashBoot** — in REST v2 a mode, not a switch: `OFF` (the spec default), `FLASHBOOT`, which resumes a paused worker when one is free, or `PRIORITY_FLASHBOOT`, which the console describes as loading workers onto idle GPUs ahead of time. `PRIORITY_FLASHBOOT` is refused on create and on update for GPU and CPU endpoints alike — `400 Priority FlashBoot is enabled by Runpod sales` (2026-11-24, [#119](https://github.com/litkhai/runpod-hols/issues/119)) — so it was not measured.
+**FlashBoot** — in REST v2 a mode, not a switch: `OFF` (the spec default), `FLASHBOOT`, which resumes a paused worker when one is free, or `PRIORITY_FLASHBOOT`, which the console describes as loading workers onto idle GPUs ahead of time. `PRIORITY_FLASHBOOT` is refused on create and on update for GPU and CPU endpoints alike — `400 Priority FlashBoot is enabled by Runpod sales` (2026-11-24, [#119](https://github.com/litkhai/notes-on-runpod/issues/119)) — so it was not measured.
 
 **Endpoint API**
 
@@ -155,7 +155,7 @@ Lab 01 deployed from GitHub, CPU workers, `workers_min = 0`:
 
 ### Endpoint metrics over the API
 
-REST v2 returns the series behind the console's **Metrics** tab, and each endpoint's workers, builds and releases. Every call needs only `serverless:read`. Read on 2026-11-24 for `01-hello-world` and `02-llm-chat` ([#104](https://github.com/litkhai/runpod-hols/issues/104)).
+REST v2 returns the series behind the console's **Metrics** tab, and each endpoint's workers, builds and releases. Every call needs only `serverless:read`. Read on 2026-11-24 for `01-hello-world` and `02-llm-chat` ([#104](https://github.com/litkhai/notes-on-runpod/issues/104)).
 
 | Call | Returns |
 |---|---|
@@ -180,7 +180,7 @@ What did not work:
 
 ### Lab 02 — LLM chat deployed from GitHub
 
-Lab 02 deploys `Qwen/Qwen2.5-1.5B-Instruct` from GitHub, with the weights in the endpoint's **Model** field. Everything below was run on 2026-10-11; [the lab README](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat#what-was-run) has the full record.
+Lab 02 deploys `Qwen/Qwen2.5-1.5B-Instruct` from GitHub, with the weights in the endpoint's **Model** field. Everything below was run on 2026-10-11; [the lab README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat#what-was-run) has the full record.
 
 **The cache is at the docs path.** The docs and the SDK name different locations, so the handler probes both and logs a `cache_probe` line. The docs path was populated: `/runpod-volume/huggingface-cache/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa79…`. `/runpod/cache` did not exist.
 
@@ -193,7 +193,7 @@ Lab 02 deploys `Qwen/Qwen2.5-1.5B-Instruct` from GitHub, with the weights in the
 The 12 s is container start, imports, a 2.37 s model load and the SDK's fitness checks. The image was already on the host — that pull happens right after a build.
 
 <div class="warn" markdown="1">
-**A 16 GB or 24 GB pool can hand you a Blackwell GPU.** The pools include `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` slices (sm_120). A CUDA 12.6 torch stops at sm_90, so the worker logged `no kernel image is available for execution on the device`, then `Worker is unhealthy, exiting.` The same image had served fine on an RTX A5000. The fix is a CUDA 12.8 base, `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime`, plus a minimum CUDA version of 12.8 on the endpoint so older drivers are not picked. With that base the model loaded from cache in 1.49 s on the MIG slice. Since 2026-11-26 the lab uses `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime` and CUDA 13.2 on the endpoint: that day every GPU with Serverless capacity in these pools reported CUDA 13.2 only, and the image ran on an RTX A4500 ([#143](https://github.com/litkhai/runpod-hols/issues/143)).
+**A 16 GB or 24 GB pool can hand you a Blackwell GPU.** The pools include `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` slices (sm_120). A CUDA 12.6 torch stops at sm_90, so the worker logged `no kernel image is available for execution on the device`, then `Worker is unhealthy, exiting.` The same image had served fine on an RTX A5000. The fix is a CUDA 12.8 base, `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime`, plus a minimum CUDA version of 12.8 on the endpoint so older drivers are not picked. With that base the model loaded from cache in 1.49 s on the MIG slice. Since 2026-11-26 the lab uses `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime` and CUDA 13.2 on the endpoint: that day every GPU with Serverless capacity in these pools reported CUDA 13.2 only, and the image ran on an RTX A4500 ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)).
 </div>
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}" alt="GPU configuration split into Previous generation and Latest generation tabs" loading="lazy" width="1400" height="998"></a><figcaption>The console now separates the pools into <strong>Previous generation</strong> and <strong>Latest generation</strong> ("require a CUDA 12.8+ image"). 02-llm-chat has 16 GB and 24 GB ticked here and a 24 GB pool on the Latest tab, so the form warns "You selected GPUs from both generations" — the situation above.</figcaption></figure>
@@ -208,7 +208,7 @@ The 12 s is container start, imports, a 2.37 s model load and the SDK's fitness 
 
 ### Lab 03 — vLLM endpoint
 
-Lab 03 deploys Runpod's prebuilt `runpod/worker-v1-vllm:v2.33.0` with `Qwen/Qwen2.5-1.5B-Instruct` from a script, and calls it with the OpenAI SDK at `https://api.runpod.ai/v2/<endpoint>/openai/v1`. Run once on 2026-11-05 on an RTX 4090 with v2.30.2, FlashBoot on, and again on 2026-11-26 with v2.32.0 (vLLM 0.34.0): models listed after 129 s including the cold start, chat 1.0 s, first streamed token 0.65 s. On 2026-11-27 the Responses (`/openai/v1/responses`) and Anthropic Messages (`/openai/v1/messages`) routes both answered, plain and streamed, about 1 s each ([#162](https://github.com/litkhai/runpod-hols/issues/162)); [the lab README](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint) has the full record. On 2026-12-07 with v2.32.2: three cold starts of 114, 108 and 78 s on one RTX 4090 worker — the last with FlashBoot off — and about 60 ms once warm ([#174](https://github.com/litkhai/runpod-hols/issues/174)). On 2026-12-14 with v2.33.0 (vLLM 0.35.0): models after 253 s including the cold start, chat 1.1 s, and the Responses and Anthropic Messages routes answered again, plain and streamed ([#199](https://github.com/litkhai/runpod-hols/issues/199)).
+Lab 03 deploys Runpod's prebuilt `runpod/worker-v1-vllm:v2.33.0` with `Qwen/Qwen2.5-1.5B-Instruct` from a script, and calls it with the OpenAI SDK at `https://api.runpod.ai/v2/<endpoint>/openai/v1`. Run once on 2026-11-05 on an RTX 4090 with v2.30.2, FlashBoot on, and again on 2026-11-26 with v2.32.0 (vLLM 0.34.0): models listed after 129 s including the cold start, chat 1.0 s, first streamed token 0.65 s. On 2026-11-27 the Responses (`/openai/v1/responses`) and Anthropic Messages (`/openai/v1/messages`) routes both answered, plain and streamed, about 1 s each ([#162](https://github.com/litkhai/notes-on-runpod/issues/162)); [the lab README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint) has the full record. On 2026-12-07 with v2.32.2: three cold starts of 114, 108 and 78 s on one RTX 4090 worker — the last with FlashBoot off — and about 60 ms once warm ([#174](https://github.com/litkhai/notes-on-runpod/issues/174)). On 2026-12-14 with v2.33.0 (vLLM 0.35.0): models after 253 s including the cold start, chat 1.1 s, and the Responses and Anthropic Messages routes answered again, plain and streamed ([#199](https://github.com/litkhai/notes-on-runpod/issues/199)).
 
 | Once a worker was up | Result |
 |---|---|
@@ -224,7 +224,7 @@ Lab 03 deploys Runpod's prebuilt `runpod/worker-v1-vllm:v2.33.0` with `Qwen/Qwen
 **Deleting the template can wait an hour and a half or more.** After the endpoint delete, `DELETE /templates/{id}` answered *"Template is still held by deleted endpoint …, which is pending cleanup"*. The message says *"within about 90 minutes"*; on 2026-11-05 one template was still refused at 86 minutes and deleted at 116, another deleted at 92. The lab's `teardown.py` keeps the id and asks you to rerun it.
 </div>
 
-**Re-run on REST v2, 2026-11-24** ([#123](https://github.com/litkhai/runpod-hols/issues/123)): the models list came back after 114 s including the cold start (479.8 s in November), chat in 1.6 s, first streamed token 0.77 s, and the template deleted together with the endpoint.
+**Re-run on REST v2, 2026-11-24** ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)): the models list came back after 114 s including the cold start (479.8 s in November), chat in 1.6 s, first streamed token 0.77 s, and the template deleted together with the endpoint.
 
 ### Lab 04 — load-balancing endpoints
 
@@ -270,7 +270,7 @@ Fifty 2-second jobs sent at once to a CPU endpoint with at most five workers, un
 
 - **Queue delay** jumps to the cap as soon as requests wait; **request count** keeps one worker per N queued requests on the way down as well as up, so a long tail runs on one worker.
 - **Concurrency is the cheaper scale-out** for I/O-bound handlers: the same two workers did the work almost four times faster.
-- A one-job-at-a-time worker lost about 1.3 s fetching each next job, and every worker's first job paid about 3 s of start-up even when `/health` called it *idle*. `/health` itself trailed by about 20 s. On SDK 2.4.0 the gap between jobs fell to about 0.3 s (2.33 s per 2 s job against 3.34 s for a 1.12.0 control, 2026-11-25, [#138](https://github.com/litkhai/runpod-hols/issues/138)).
+- A one-job-at-a-time worker lost about 1.3 s fetching each next job, and every worker's first job paid about 3 s of start-up even when `/health` called it *idle*. `/health` itself trailed by about 20 s. On SDK 2.4.0 the gap between jobs fell to about 0.3 s (2.33 s per 2 s job against 3.34 s for a 1.12.0 control, 2026-11-25, [#138](https://github.com/litkhai/notes-on-runpod/issues/138)).
 
 ### Lab 07 — streaming
 
@@ -285,7 +285,7 @@ A generator handler with `return_aggregate_stream: True`, read through `/stream/
 | `/runsync` | All at once, 12.2 s | All at once, 14.9 s |
 
 - `/stream` is a long poll: each call returns as soon as new chunks exist.
-- **Each `yield` held the generator for about 45–55 ms** on 2026-11-07 and 11-25, and **25–110 ms depending on the host** across five CPU workers on 2026-12-10, the same on SDK 2.4.0 and 2.4.1 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). A model yielding single tokens at 50 per second would be slowed to 15 or fewer at 45 ms — yield groups of tokens.
+- **Each `yield` held the generator for about 45–55 ms** on 2026-11-07 and 11-25, and **25–110 ms depending on the host** across five CPU workers on 2026-12-10, the same on SDK 2.4.0 and 2.4.1 ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)). A model yielding single tokens at 50 per second would be slowed to 15 or fewer at 45 ms — yield groups of tokens.
 - `/runsync` and the final `/status` return the whole list only at the end; only `/stream` streams.
 
 ### Lab 08 — how jobs end
@@ -349,7 +349,7 @@ Flash now ships inside the main SDK (`runpod` 2.x, CLI `rp`); the standalone `ru
 
 Untick the preselected PRO pool unless you need it. The worker keeps one model loaded and swaps on every change of `model`, so pin one model per endpoint.
 
-[Full lab in the repo →](https://github.com/litkhai/runpod-hols/tree/main/serverless)
+[Full lab in the repo →](https://github.com/litkhai/notes-on-runpod/tree/main/serverless)
 
 </div>
 
@@ -363,17 +363,17 @@ Runpod Serverless 는 코드를 오토스케일 HTTP 엔드포인트로 실행�
 
 | 실습 | 상태 | 내용 |
 |---|---|---|
-| [01-hello-worker](https://github.com/litkhai/runpod-hols/tree/main/serverless/01-hello-worker) | 준비됨 | handler → 로컬 테스트 → Docker 이미지 → 배포 |
-| [02-llm-chat](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat) | 준비됨 | GitHub 연동으로 소형 instruct 모델 배포, 가중치는 Runpod 모델 캐시 |
-| [03-vllm-endpoint](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint) | 2026-11-05 실행 | 미리 빌드된 `worker-vllm` 이미지를 스크립트로 배포, OpenAI SDK 클라이언트 |
-| [04-load-balancer](https://github.com/litkhai/runpod-hols/tree/main/serverless/04-load-balancer) | 2026-11-07 실행, 2026-11-26 REST v2 로 생성 | 로드밸런싱 엔드포인트의 HTTP 서버 워커, 큐 엔드포인트와 지연 비교 |
-| [05-bulk-requests](https://github.com/litkhai/runpod-hols/tree/main/serverless/05-bulk-requests) | 2026-11-07 실행 | Bulk Requests: 전용 워커의 배치, 청구 내역으로 확인 |
-| [06-autoscaling](https://github.com/litkhai/runpod-hols/tree/main/serverless/06-autoscaling) | 2026-11-07 실행 | Queue delay 와 Request count 스케일러, 워커당 동시성 |
-| [07-streaming](https://github.com/litkhai/runpod-hols/tree/main/serverless/07-streaming) | 2026-11-07 실행 | `/stream` 청크 지연, `yield` 한 번의 비용, 제너레이터와 `/runsync` |
-| [08-job-lifecycle](https://github.com/litkhai/runpod-hols/tree/main/serverless/08-job-lifecycle) | 2026-11-07 실행 | 작업이 끝나는 모든 방식: 실패, 취소, 시간 초과, 만료, purge, 재시도 |
-| [09-active-workers](https://github.com/litkhai/runpod-hols/tree/main/serverless/09-active-workers) | 2026-11-07 실행 | 활성 워커 하나를 한 시간: 콜드 스타트와 청구 |
-| [10-flash](https://github.com/litkhai/runpod-hols/tree/main/serverless/10-flash) | 2026-11-07 실행 | Flash (`runpod` 2.x, `rp flash`): Dockerfile 없이 데코레이터 함수를 배포 |
-| [11-hub](https://github.com/litkhai/runpod-hols/tree/main/serverless/11-hub) | 2026-11-07 실행 | Hub 에서 Faster Whisper 원클릭 배포: 콘솔이 만드는 것, 콜드·웜 호출 |
+| [01-hello-worker](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/01-hello-worker) | 준비됨 | handler → 로컬 테스트 → Docker 이미지 → 배포 |
+| [02-llm-chat](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat) | 준비됨 | GitHub 연동으로 소형 instruct 모델 배포, 가중치는 Runpod 모델 캐시 |
+| [03-vllm-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint) | 2026-11-05 실행 | 미리 빌드된 `worker-vllm` 이미지를 스크립트로 배포, OpenAI SDK 클라이언트 |
+| [04-load-balancer](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/04-load-balancer) | 2026-11-07 실행, 2026-11-26 REST v2 로 생성 | 로드밸런싱 엔드포인트의 HTTP 서버 워커, 큐 엔드포인트와 지연 비교 |
+| [05-bulk-requests](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/05-bulk-requests) | 2026-11-07 실행 | Bulk Requests: 전용 워커의 배치, 청구 내역으로 확인 |
+| [06-autoscaling](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/06-autoscaling) | 2026-11-07 실행 | Queue delay 와 Request count 스케일러, 워커당 동시성 |
+| [07-streaming](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/07-streaming) | 2026-11-07 실행 | `/stream` 청크 지연, `yield` 한 번의 비용, 제너레이터와 `/runsync` |
+| [08-job-lifecycle](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/08-job-lifecycle) | 2026-11-07 실행 | 작업이 끝나는 모든 방식: 실패, 취소, 시간 초과, 만료, purge, 재시도 |
+| [09-active-workers](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/09-active-workers) | 2026-11-07 실행 | 활성 워커 하나를 한 시간: 콜드 스타트와 청구 |
+| [10-flash](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/10-flash) | 2026-11-07 실행 | Flash (`runpod` 2.x, `rp flash`): Dockerfile 없이 데코레이터 함수를 배포 |
+| [11-hub](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/11-hub) | 2026-11-07 실행 | Hub 에서 Faster Whisper 원클릭 배포: 콘솔이 만드는 것, 콜드·웜 호출 |
 
 ### 모델은 어디에 두는가
 
@@ -392,7 +392,7 @@ Runpod Serverless 는 코드를 오토스케일 HTTP 엔드포인트로 실행�
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}" alt="Edit endpoint 화면: 리비전까지 고정한 Hugging Face URL 이 들어간 Model 칸" loading="lazy" width="1400" height="998"></a><figcaption>Edit endpoint → <strong>Model</strong> (02-llm-chat): 콜론 뒤에 리비전을 고정한 Hugging Face 링크. 이 칸에 해당하는 API 는 없다. 그 아래에는 Hugging Face 토큰이 없을 때 경고가 새로 뜬다.</figcaption></figure>
 
-**7B vLLM 엔드포인트로 잰 결과 (C32, 2026-11-07).** Model 칸을 채우자 콜드 스타트 네 번 모두 가중치 다운로드 단계가 아예 없었습니다. 샤드는 호스트 캐시에서 5–46 초 만에 읽혔고, 같은 이미지의 이전 콜드 스타트는 매번 먼저 내려받았습니다(9.6–55.9 초). 다만 콜드 스타트마다 컨테이너는 새로 만들어지고 vLLM 도 다시 시작하므로 `delayTime` 은 0 이 아니라 86–130 초로 줄었습니다 ([FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)).
+**7B vLLM 엔드포인트로 잰 결과 (C32, 2026-11-07).** Model 칸을 채우자 콜드 스타트 네 번 모두 가중치 다운로드 단계가 아예 없었습니다. 샤드는 호스트 캐시에서 5–46 초 만에 읽혔고, 같은 이미지의 이전 콜드 스타트는 매번 먼저 내려받았습니다(9.6–55.9 초). 다만 콜드 스타트마다 컨테이너는 새로 만들어지고 vLLM 도 다시 시작하므로 `delayTime` 은 0 이 아니라 86–130 초로 줄었습니다 ([FINDINGS](https://github.com/litkhai/notes-on-runpod/blob/main/inference-characterization/FINDINGS.md)).
 
 네트워크 볼륨은 도움이 되지 않았습니다. 가중치를 `/runpod-volume` 에 두자 콜드 스타트가 138–195 초로, 매번 내려받을 때보다 길었습니다 ([Storage → 모델 가중치]({{ '/readings/storage/#model-weights-ko' | relative_url }}), C35).
 
@@ -406,7 +406,7 @@ Runpod Serverless 는 코드를 오토스케일 HTTP 엔드포인트로 실행�
 
 **콜드 스타트** — 워밍된 워커가 없을 때 들어온 요청은 이미지를 받고 컨테이너를 띄우는 시간을 먼저 거칩니다. 모델 로딩을 handler 안이 아니라 모듈 스코프에 둬야 하는 이유입니다. 모듈 스코프는 워커당 1회, handler 는 요청당 1회 실행됩니다.
 
-**FlashBoot** — REST v2 에서는 켜고 끄는 값이 아니라 모드입니다. `OFF` (스펙 기본값), 여유 워커가 있으면 멈춰 둔 워커를 되살리는 `FLASHBOOT`, 콘솔 설명상 유휴 GPU 에 워커를 미리 올려 두는 `PRIORITY_FLASHBOOT`. `PRIORITY_FLASHBOOT` 는 GPU·CPU 엔드포인트 모두 생성과 변경에서 `400 Priority FlashBoot is enabled by Runpod sales` 로 거부되어 (2026-11-24, [#119](https://github.com/litkhai/runpod-hols/issues/119)) 측정하지 못했습니다.
+**FlashBoot** — REST v2 에서는 켜고 끄는 값이 아니라 모드입니다. `OFF` (스펙 기본값), 여유 워커가 있으면 멈춰 둔 워커를 되살리는 `FLASHBOOT`, 콘솔 설명상 유휴 GPU 에 워커를 미리 올려 두는 `PRIORITY_FLASHBOOT`. `PRIORITY_FLASHBOOT` 는 GPU·CPU 엔드포인트 모두 생성과 변경에서 `400 Priority FlashBoot is enabled by Runpod sales` 로 거부되어 (2026-11-24, [#119](https://github.com/litkhai/notes-on-runpod/issues/119)) 측정하지 못했습니다.
 
 **엔드포인트 API**
 
@@ -502,7 +502,7 @@ GitHub 연동으로 배포한 실습 01, CPU 워커, `workers_min = 0` 기준입
 
 ### API 로 보는 엔드포인트 지표
 
-REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·빌드·릴리스를 돌려줍니다. 모두 `serverless:read` 만 있으면 됩니다. 2026-11-24 에 `01-hello-world` 와 `02-llm-chat` 으로 조회했습니다 ([#104](https://github.com/litkhai/runpod-hols/issues/104)).
+REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·빌드·릴리스를 돌려줍니다. 모두 `serverless:read` 만 있으면 됩니다. 2026-11-24 에 `01-hello-world` 와 `02-llm-chat` 으로 조회했습니다 ([#104](https://github.com/litkhai/notes-on-runpod/issues/104)).
 
 | 호출 | 돌려주는 것 |
 |---|---|
@@ -527,7 +527,7 @@ REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·�
 
 ### 실습 02 — GitHub 로 배포한 LLM 채팅
 
-실습 02 는 `Qwen/Qwen2.5-1.5B-Instruct` 를 GitHub 연동으로 배포하고, 가중치는 엔드포인트의 **Model** 필드로 공급합니다. 아래는 모두 2026-10-11 에 실행한 결과이며, 전체 기록은 [실습 README](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat#한국어) 에 있습니다.
+실습 02 는 `Qwen/Qwen2.5-1.5B-Instruct` 를 GitHub 연동으로 배포하고, 가중치는 엔드포인트의 **Model** 필드로 공급합니다. 아래는 모두 2026-10-11 에 실행한 결과이며, 전체 기록은 [실습 README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat#한국어) 에 있습니다.
 
 **캐시는 문서에 적힌 경로에 있습니다.** 문서와 SDK 가 서로 다른 위치를 말하므로 핸들러가 둘 다 확인하고 `cache_probe` 한 줄을 로그에 남깁니다. 채워진 쪽은 문서 경로 `/runpod-volume/huggingface-cache/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa79…` 였고, `/runpod/cache` 는 존재하지 않았습니다.
 
@@ -540,7 +540,7 @@ REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·�
 12초는 컨테이너 기동, import, 모델 로드 2.37초, SDK fitness check 를 합친 시간입니다. 이미지는 이미 호스트에 있었습니다. 빌드 직후에 pull 이 일어나기 때문입니다.
 
 <div class="warn" markdown="1">
-**16 GB, 24 GB 풀에서 Blackwell GPU 가 배정될 수 있습니다.** 이 풀에는 `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` 조각(sm_120)이 섞여 있습니다. CUDA 12.6 torch 는 sm_90 까지만 지원하므로 워커가 `no kernel image is available for execution on the device` 를 남기고 `Worker is unhealthy, exiting.` 으로 종료했습니다. 같은 이미지가 RTX A5000 에서는 정상 동작했습니다. 해결책은 CUDA 12.8 베이스 `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime` 로 바꾸고, 엔드포인트의 최소 CUDA 버전을 12.8 로 지정해 오래된 드라이버가 선택되지 않게 하는 것입니다. 이 베이스로 MIG 조각에서 캐시로부터 1.49초 만에 모델을 올렸습니다. 2026-11-26 부터 실습은 `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime` 과 엔드포인트 CUDA 13.2 를 씁니다. 그날 이 풀들에서 Serverless 여유가 있는 GPU 는 모두 CUDA 13.2 만 보고했고, 이미지는 RTX A4500 에서 돌았습니다 ([#143](https://github.com/litkhai/runpod-hols/issues/143)).
+**16 GB, 24 GB 풀에서 Blackwell GPU 가 배정될 수 있습니다.** 이 풀에는 `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` 조각(sm_120)이 섞여 있습니다. CUDA 12.6 torch 는 sm_90 까지만 지원하므로 워커가 `no kernel image is available for execution on the device` 를 남기고 `Worker is unhealthy, exiting.` 으로 종료했습니다. 같은 이미지가 RTX A5000 에서는 정상 동작했습니다. 해결책은 CUDA 12.8 베이스 `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime` 로 바꾸고, 엔드포인트의 최소 CUDA 버전을 12.8 로 지정해 오래된 드라이버가 선택되지 않게 하는 것입니다. 이 베이스로 MIG 조각에서 캐시로부터 1.49초 만에 모델을 올렸습니다. 2026-11-26 부터 실습은 `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime` 과 엔드포인트 CUDA 13.2 를 씁니다. 그날 이 풀들에서 Serverless 여유가 있는 GPU 는 모두 CUDA 13.2 만 보고했고, 이미지는 RTX A4500 에서 돌았습니다 ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)).
 </div>
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}" alt="Previous generation 과 Latest generation 탭으로 나뉜 GPU configuration" loading="lazy" width="1400" height="998"></a><figcaption>콘솔은 이제 풀을 <strong>Previous generation</strong> 과 <strong>Latest generation</strong> ("CUDA 12.8+ 이미지 필요") 으로 나눈다. 02-llm-chat 은 여기서 16 GB 와 24 GB 를, Latest 탭에서 24 GB 풀을 골라 두어서 "You selected GPUs from both generations" 경고가 뜬다. 위에서 설명한 바로 그 상황이다.</figcaption></figure>
@@ -555,7 +555,7 @@ REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·�
 
 ### 실습 03 — vLLM 엔드포인트
 
-실습 03 은 Runpod 이 미리 빌드한 `runpod/worker-v1-vllm:v2.33.0` 에 `Qwen/Qwen2.5-1.5B-Instruct` 를 스크립트로 배포하고, OpenAI SDK 로 `https://api.runpod.ai/v2/<endpoint>/openai/v1` 를 호출합니다. 2026-11-05 RTX 4090, FlashBoot 켬, v2.30.2 로 실행했고, 2026-11-26 v2.32.0 (vLLM 0.34.0) 으로 다시 실행했습니다. 콜드 스타트를 포함해 129초 뒤 모델 목록이 나왔고, 채팅 1.0초, 스트림 첫 토큰 0.65초였습니다. 2026-11-27 에는 Responses (`/openai/v1/responses`) 와 Anthropic Messages (`/openai/v1/messages`) 경로도 일반·스트리밍 모두 각각 약 1초에 응답했습니다 ([#162](https://github.com/litkhai/runpod-hols/issues/162)). 전체 기록은 [실습 README](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint) 에 있습니다. 2026-12-07 에 v2.32.2 로: RTX 4090 워커 하나에서 콜드 스타트 114, 108, 78초 (마지막은 FlashBoot 끔), 따뜻할 때 약 60 ms ([#174](https://github.com/litkhai/runpod-hols/issues/174)). 2026-12-14 에 v2.33.0 (vLLM 0.35.0) 으로: 콜드 스타트 포함 253초 뒤 모델 목록, 채팅 1.1초, Responses 와 Anthropic Messages 경로도 일반·스트리밍 모두 다시 응답했습니다 ([#199](https://github.com/litkhai/runpod-hols/issues/199)).
+실습 03 은 Runpod 이 미리 빌드한 `runpod/worker-v1-vllm:v2.33.0` 에 `Qwen/Qwen2.5-1.5B-Instruct` 를 스크립트로 배포하고, OpenAI SDK 로 `https://api.runpod.ai/v2/<endpoint>/openai/v1` 를 호출합니다. 2026-11-05 RTX 4090, FlashBoot 켬, v2.30.2 로 실행했고, 2026-11-26 v2.32.0 (vLLM 0.34.0) 으로 다시 실행했습니다. 콜드 스타트를 포함해 129초 뒤 모델 목록이 나왔고, 채팅 1.0초, 스트림 첫 토큰 0.65초였습니다. 2026-11-27 에는 Responses (`/openai/v1/responses`) 와 Anthropic Messages (`/openai/v1/messages`) 경로도 일반·스트리밍 모두 각각 약 1초에 응답했습니다 ([#162](https://github.com/litkhai/notes-on-runpod/issues/162)). 전체 기록은 [실습 README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint) 에 있습니다. 2026-12-07 에 v2.32.2 로: RTX 4090 워커 하나에서 콜드 스타트 114, 108, 78초 (마지막은 FlashBoot 끔), 따뜻할 때 약 60 ms ([#174](https://github.com/litkhai/notes-on-runpod/issues/174)). 2026-12-14 에 v2.33.0 (vLLM 0.35.0) 으로: 콜드 스타트 포함 253초 뒤 모델 목록, 채팅 1.1초, Responses 와 Anthropic Messages 경로도 일반·스트리밍 모두 다시 응답했습니다 ([#199](https://github.com/litkhai/notes-on-runpod/issues/199)).
 
 | 워커가 뜬 뒤 | 결과 |
 |---|---|
@@ -571,7 +571,7 @@ REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·�
 **템플릿 삭제는 1시간 반 이상 기다려야 할 수 있습니다.** 엔드포인트를 지운 뒤 `DELETE /templates/{id}` 가 *"Template is still held by deleted endpoint …, which is pending cleanup"* 으로 응답했습니다. 메시지는 *"within about 90 minutes"* 라고 하지만, 2026-11-05 에는 한 템플릿이 86분에도 거부되다 116분에 지워졌고, 다른 하나는 92분에 지워졌습니다. 실습의 `teardown.py` 는 id 를 남기고 다시 실행하라고 안내합니다.
 </div>
 
-**REST v2 로 재실행, 2026-11-24** ([#123](https://github.com/litkhai/runpod-hols/issues/123)): 콜드 스타트를 포함해 114초 만에 모델 목록이 돌아왔고 (11월에는 479.8초), 채팅 1.6초, 스트림 첫 토큰 0.77초였으며, 템플릿은 엔드포인트와 함께 바로 삭제됐습니다.
+**REST v2 로 재실행, 2026-11-24** ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)): 콜드 스타트를 포함해 114초 만에 모델 목록이 돌아왔고 (11월에는 479.8초), 채팅 1.6초, 스트림 첫 토큰 0.77초였으며, 템플릿은 엔드포인트와 함께 바로 삭제됐습니다.
 
 ### 실습 04 — 로드밸런싱 엔드포인트
 
@@ -617,7 +617,7 @@ REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·�
 
 - **Queue delay** 는 요청이 기다리기 시작하면 곧바로 상한까지 늘립니다. **Request count** 는 대기 요청 N 개마다 워커 하나를 늘릴 때뿐 아니라 줄일 때도 지켜서, 긴 꼬리를 워커 하나가 처리합니다.
 - I/O 위주 핸들러라면 **동시성이 더 싼 확장**입니다. 같은 워커 둘이 거의 네 배 빨리 끝냈습니다.
-- 한 번에 하나씩 처리하는 워커는 다음 작업을 가져올 때마다 약 1.3초를 잃었고, 모든 워커의 첫 작업은 `/health` 가 *idle* 이라고 보여 줄 때도 약 3초의 기동 시간을 냈습니다. `/health` 자체도 약 20초 늦었습니다. SDK 2.4.0 에서는 작업 사이 간격이 약 0.3초로 줄었습니다 (2초 작업마다 2.33초, 같은 날 1.12.0 대조군은 3.34초, 2026-11-25, [#138](https://github.com/litkhai/runpod-hols/issues/138)).
+- 한 번에 하나씩 처리하는 워커는 다음 작업을 가져올 때마다 약 1.3초를 잃었고, 모든 워커의 첫 작업은 `/health` 가 *idle* 이라고 보여 줄 때도 약 3초의 기동 시간을 냈습니다. `/health` 자체도 약 20초 늦었습니다. SDK 2.4.0 에서는 작업 사이 간격이 약 0.3초로 줄었습니다 (2초 작업마다 2.33초, 같은 날 1.12.0 대조군은 3.34초, 2026-11-25, [#138](https://github.com/litkhai/notes-on-runpod/issues/138)).
 
 ### 실습 07 — 스트리밍
 
@@ -632,7 +632,7 @@ REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·�
 | `/runsync` | 12.2초 뒤 한꺼번에 | 14.9초 뒤 한꺼번에 |
 
 - `/stream` 은 롱 폴링입니다. 호출마다 새 청크가 생기는 즉시 돌아옵니다.
-- **`yield` 한 번마다 제너레이터가 멈췄습니다.** 2026-11-07 과 11-25 에는 약 45–55 ms, 2026-12-10 에 CPU 워커 다섯 개에서는 **호스트에 따라 25–110 ms** 였고, SDK 2.4.0 과 2.4.1 이 같았습니다 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). 초당 50 토큰을 하나씩 yield 하는 모델은 45 ms 에서도 초당 15 토큰 이하로 느려집니다 — 토큰을 묶어서 yield 하세요.
+- **`yield` 한 번마다 제너레이터가 멈췄습니다.** 2026-11-07 과 11-25 에는 약 45–55 ms, 2026-12-10 에 CPU 워커 다섯 개에서는 **호스트에 따라 25–110 ms** 였고, SDK 2.4.0 과 2.4.1 이 같았습니다 ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)). 초당 50 토큰을 하나씩 yield 하는 모델은 45 ms 에서도 초당 15 토큰 이하로 느려집니다 — 토큰을 묶어서 yield 하세요.
 - `/runsync` 와 최종 `/status` 는 끝난 뒤 전체 목록을 한꺼번에 돌려줍니다. 스트리밍은 `/stream` 뿐입니다.
 
 ### 실습 08 — 작업이 끝나는 방식
@@ -696,7 +696,7 @@ Flash 는 이제 메인 SDK (`runpod` 2.x, CLI `rp`) 안에 있습니다. 별도
 
 필요하지 않다면 미리 선택된 PRO 풀을 해제하세요. 워커는 모델 하나만 올려 두고 `model` 이 바뀔 때마다 갈아 끼우므로, 엔드포인트마다 모델 하나로 고정하세요.
 
-[저장소에서 전체 실습 보기 →](https://github.com/litkhai/runpod-hols/tree/main/serverless)
+[저장소에서 전체 실습 보기 →](https://github.com/litkhai/notes-on-runpod/tree/main/serverless)
 
 </div>
 
@@ -710,17 +710,17 @@ Runpod Serverless 将你的代码作为自动扩缩的 HTTP 端点运行。请�
 
 | 实验 | 状态 | 内容 |
 |---|---|---|
-| [01-hello-worker](https://github.com/litkhai/runpod-hols/tree/main/serverless/01-hello-worker) | 就绪 | handler → 本地测试 → Docker 镜像 → 部署 |
-| [02-llm-chat](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat) | 就绪 | 从 GitHub 部署小型 instruct 模型，权重来自 Runpod 的缓存模型存储 |
-| [03-vllm-endpoint](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint) | 2026-11-05 已运行 | 用脚本部署预构建的 `worker-vllm` 镜像，OpenAI SDK 客户端 |
-| [04-load-balancer](https://github.com/litkhai/runpod-hols/tree/main/serverless/04-load-balancer) | 2026-11-07 已运行；2026-11-26 通过 REST v2 创建 | 负载均衡端点上的 HTTP 服务器 worker，与队列端点比较延迟 |
-| [05-bulk-requests](https://github.com/litkhai/runpod-hols/tree/main/serverless/05-bulk-requests) | 2026-11-07 已运行 | Bulk Requests：专用 worker 上的批处理，用账单核对 |
-| [06-autoscaling](https://github.com/litkhai/runpod-hols/tree/main/serverless/06-autoscaling) | 2026-11-07 已运行 | Queue delay 与 Request count 扩缩器、每个 worker 的并发 |
-| [07-streaming](https://github.com/litkhai/runpod-hols/tree/main/serverless/07-streaming) | 2026-11-07 已运行 | `/stream` 分块延迟、每次 `yield` 的开销、生成器下的 `/runsync` |
-| [08-job-lifecycle](https://github.com/litkhai/runpod-hols/tree/main/serverless/08-job-lifecycle) | 2026-11-07 已运行 | 任务结束的所有方式：失败、取消、超时、过期、清空、重试 |
-| [09-active-workers](https://github.com/litkhai/runpod-hols/tree/main/serverless/09-active-workers) | 2026-11-07 已运行 | 一个 active worker 运行一小时：冷启动与账单 |
-| [10-flash](https://github.com/litkhai/runpod-hols/tree/main/serverless/10-flash) | 2026-11-07 已运行 | Flash（`runpod` 2.x，`rp flash`）：不写 Dockerfile 部署一个装饰过的函数 |
-| [11-hub](https://github.com/litkhai/runpod-hols/tree/main/serverless/11-hub) | 2026-11-07 已运行 | 从 Hub 一键部署 Faster Whisper：控制台创建了什么，冷/热调用 |
+| [01-hello-worker](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/01-hello-worker) | 就绪 | handler → 本地测试 → Docker 镜像 → 部署 |
+| [02-llm-chat](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat) | 就绪 | 从 GitHub 部署小型 instruct 模型，权重来自 Runpod 的缓存模型存储 |
+| [03-vllm-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint) | 2026-11-05 已运行 | 用脚本部署预构建的 `worker-vllm` 镜像，OpenAI SDK 客户端 |
+| [04-load-balancer](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/04-load-balancer) | 2026-11-07 已运行；2026-11-26 通过 REST v2 创建 | 负载均衡端点上的 HTTP 服务器 worker，与队列端点比较延迟 |
+| [05-bulk-requests](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/05-bulk-requests) | 2026-11-07 已运行 | Bulk Requests：专用 worker 上的批处理，用账单核对 |
+| [06-autoscaling](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/06-autoscaling) | 2026-11-07 已运行 | Queue delay 与 Request count 扩缩器、每个 worker 的并发 |
+| [07-streaming](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/07-streaming) | 2026-11-07 已运行 | `/stream` 分块延迟、每次 `yield` 的开销、生成器下的 `/runsync` |
+| [08-job-lifecycle](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/08-job-lifecycle) | 2026-11-07 已运行 | 任务结束的所有方式：失败、取消、超时、过期、清空、重试 |
+| [09-active-workers](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/09-active-workers) | 2026-11-07 已运行 | 一个 active worker 运行一小时：冷启动与账单 |
+| [10-flash](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/10-flash) | 2026-11-07 已运行 | Flash（`runpod` 2.x，`rp flash`）：不写 Dockerfile 部署一个装饰过的函数 |
+| [11-hub](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/11-hub) | 2026-11-07 已运行 | 从 Hub 一键部署 Faster Whisper：控制台创建了什么，冷/热调用 |
 
 ### 模型放在哪里
 
@@ -739,7 +739,7 @@ Runpod Serverless 将你的代码作为自动扩缩的 HTTP 端点运行。请�
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}" alt="Edit endpoint 表单：Model 字段中填有固定到某个 revision 的 Hugging Face URL" loading="lazy" width="1400" height="998"></a><figcaption>Edit endpoint → <strong>Model</strong>（02-llm-chat）：一个 Hugging Face 链接，冒号后固定了 revision。这个字段没有对应的 API。下方现在会在未设置 Hugging Face token 时给出警告。</figcaption></figure>
 
-**用 7B vLLM 端点实测（C32，2026-11-07）。** 填写 Model 字段后，四次冷启动都完全没有权重下载步骤——分片从主机缓存加载，用时 5–46 秒；而同一镜像此前的每次冷启动都要先下载权重（9.6–55.9 秒）。每次冷启动仍会创建新容器并重启 vLLM，因此 `delayTime` 降到 86–130 秒，而不是降到零（[FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)）。
+**用 7B vLLM 端点实测（C32，2026-11-07）。** 填写 Model 字段后，四次冷启动都完全没有权重下载步骤——分片从主机缓存加载，用时 5–46 秒；而同一镜像此前的每次冷启动都要先下载权重（9.6–55.9 秒）。每次冷启动仍会创建新容器并重启 vLLM，因此 `delayTime` 降到 86–130 秒，而不是降到零（[FINDINGS](https://github.com/litkhai/notes-on-runpod/blob/main/inference-characterization/FINDINGS.md)）。
 
 network volume 没有帮助：把权重放在 `/runpod-volume` 上，冷启动需要 138–195 秒，比每次都下载还慢（[Storage → 模型权重]({{ '/readings/storage/#model-weights-zh' | relative_url }})，C35）。
 
@@ -753,7 +753,7 @@ handler 必须为此专门编写。`HF_HUB_OFFLINE` 在 `huggingface_hub` 被导
 
 **冷启动**——在没有热 worker 时到达的请求，必须先拉取镜像并启动容器。这就是模型加载应放在模块作用域、而不是 handler 内部的原因：模块作用域每个 worker 运行一次，handler 每个请求运行一次。
 
-**FlashBoot**——在 REST v2 中是一种模式而不是开关：`OFF`（规范默认值）、在有空闲时恢复已暂停 worker 的 `FLASHBOOT`，以及控制台描述为预先把 worker 加载到空闲 GPU 上的 `PRIORITY_FLASHBOOT`。无论 GPU 还是 CPU endpoint，`PRIORITY_FLASHBOOT` 在创建和更新时都被拒绝——`400 Priority FlashBoot is enabled by Runpod sales`（2026-11-24，[#119](https://github.com/litkhai/runpod-hols/issues/119)）——因此没有测量。
+**FlashBoot**——在 REST v2 中是一种模式而不是开关：`OFF`（规范默认值）、在有空闲时恢复已暂停 worker 的 `FLASHBOOT`，以及控制台描述为预先把 worker 加载到空闲 GPU 上的 `PRIORITY_FLASHBOOT`。无论 GPU 还是 CPU endpoint，`PRIORITY_FLASHBOOT` 在创建和更新时都被拒绝——`400 Priority FlashBoot is enabled by Runpod sales`（2026-11-24，[#119](https://github.com/litkhai/notes-on-runpod/issues/119)）——因此没有测量。
 
 **端点 API**
 
@@ -849,7 +849,7 @@ docker buildx build --file /app/<id>/temp/serverless/01-hello-worker/Dockerfile 
 
 ### 通过 API 查看 endpoint 指标
 
-REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每个 endpoint 的 worker、构建和发布。所有调用只需要 `serverless:read`。2026-11-24 对 `01-hello-world` 和 `02-llm-chat` 读取（[#104](https://github.com/litkhai/runpod-hols/issues/104)）。
+REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每个 endpoint 的 worker、构建和发布。所有调用只需要 `serverless:read`。2026-11-24 对 `01-hello-world` 和 `02-llm-chat` 读取（[#104](https://github.com/litkhai/notes-on-runpod/issues/104)）。
 
 | 调用 | 返回内容 |
 |---|---|
@@ -874,7 +874,7 @@ REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每�
 
 ### 实验 02 — 从 GitHub 部署的 LLM 聊天
 
-实验 02 从 GitHub 部署 `Qwen/Qwen2.5-1.5B-Instruct`，权重通过端点的 **Model** 字段提供。以下全部在 2026-10-11 运行；完整记录见[实验 README](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat#what-was-run)。
+实验 02 从 GitHub 部署 `Qwen/Qwen2.5-1.5B-Instruct`，权重通过端点的 **Model** 字段提供。以下全部在 2026-10-11 运行；完整记录见[实验 README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat#what-was-run)。
 
 **缓存位于文档所写的路径。** 文档和 SDK 给出的位置不同，所以 handler 会探测两者并记录一行 `cache_probe`。被填充的是文档路径：`/runpod-volume/huggingface-cache/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa79…`。`/runpod/cache` 不存在。
 
@@ -887,7 +887,7 @@ REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每�
 这 12 s 包括容器启动、导入、2.37 s 的模型加载以及 SDK 的 fitness check。镜像已经在主机上——拉取发生在构建之后不久。
 
 <div class="warn" markdown="1">
-**16 GB 或 24 GB 的池可能分配给你一块 Blackwell GPU。** 这些池中包括 `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` 切片（sm_120）。CUDA 12.6 的 torch 只支持到 sm_90，因此 worker 记录了 `no kernel image is available for execution on the device`，随后 `Worker is unhealthy, exiting.`。同一镜像在 RTX A5000 上运行正常。解决方法是换成 CUDA 12.8 基础镜像 `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime`，并在端点上把最低 CUDA 版本设为 12.8，以免选中较旧的驱动。使用该基础镜像后，模型在 MIG 切片上从缓存加载仅用 1.49 s。自 2026-11-26 起，实验使用 `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime`，端点 CUDA 设为 13.2：当天这些池中有 Serverless 容量的 GPU 都只报告 CUDA 13.2，镜像在 RTX A4500 上运行（[#143](https://github.com/litkhai/runpod-hols/issues/143)）。
+**16 GB 或 24 GB 的池可能分配给你一块 Blackwell GPU。** 这些池中包括 `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` 切片（sm_120）。CUDA 12.6 的 torch 只支持到 sm_90，因此 worker 记录了 `no kernel image is available for execution on the device`，随后 `Worker is unhealthy, exiting.`。同一镜像在 RTX A5000 上运行正常。解决方法是换成 CUDA 12.8 基础镜像 `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime`，并在端点上把最低 CUDA 版本设为 12.8，以免选中较旧的驱动。使用该基础镜像后，模型在 MIG 切片上从缓存加载仅用 1.49 s。自 2026-11-26 起，实验使用 `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime`，端点 CUDA 设为 13.2：当天这些池中有 Serverless 容量的 GPU 都只报告 CUDA 13.2，镜像在 RTX A4500 上运行（[#143](https://github.com/litkhai/notes-on-runpod/issues/143)）。
 </div>
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}" alt="GPU configuration 分为 Previous generation 和 Latest generation 两个标签页" loading="lazy" width="1400" height="998"></a><figcaption>控制台现在把 GPU 池分成 <strong>Previous generation</strong> 和 <strong>Latest generation</strong>（"需要 CUDA 12.8+ 镜像"）。02-llm-chat 在这里勾选了 16 GB 和 24 GB，在 Latest 标签页又勾选了一个 24 GB 池，因此表单提示 "You selected GPUs from both generations"——正是上面描述的情况。</figcaption></figure>
@@ -902,7 +902,7 @@ REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每�
 
 ### 实验 03 — vLLM 端点
 
-实验 03 用脚本部署 Runpod 预构建的 `runpod/worker-v1-vllm:v2.33.0` 和 `Qwen/Qwen2.5-1.5B-Instruct`，并用 OpenAI SDK 通过 `https://api.runpod.ai/v2/<endpoint>/openai/v1` 调用。于 2026-11-05 在 RTX 4090 上用 v2.30.2 运行，FlashBoot 开启；2026-11-26 用 v2.32.0（vLLM 0.34.0）再次运行：含冷启动 129 秒后列出模型，聊天 1.0 秒，流式首个 token 0.65 秒；2026-11-27 Responses（`/openai/v1/responses`）和 Anthropic Messages（`/openai/v1/messages`）路由在普通和流式两种方式下都在约 1 秒内响应（[#162](https://github.com/litkhai/runpod-hols/issues/162)）；完整记录见[实验 README](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint)。2026-12-07 使用 v2.32.2：同一个 RTX 4090 worker 上三次冷启动分别为 114、108 和 78 秒（最后一次关闭 FlashBoot），热状态约 60 ms（[#174](https://github.com/litkhai/runpod-hols/issues/174)）。2026-12-14 使用 v2.33.0（vLLM 0.35.0）：含冷启动 253 秒后列出模型，聊天 1.1 秒，Responses 和 Anthropic Messages 路由在普通和流式下再次响应（[#199](https://github.com/litkhai/runpod-hols/issues/199)）。
+实验 03 用脚本部署 Runpod 预构建的 `runpod/worker-v1-vllm:v2.33.0` 和 `Qwen/Qwen2.5-1.5B-Instruct`，并用 OpenAI SDK 通过 `https://api.runpod.ai/v2/<endpoint>/openai/v1` 调用。于 2026-11-05 在 RTX 4090 上用 v2.30.2 运行，FlashBoot 开启；2026-11-26 用 v2.32.0（vLLM 0.34.0）再次运行：含冷启动 129 秒后列出模型，聊天 1.0 秒，流式首个 token 0.65 秒；2026-11-27 Responses（`/openai/v1/responses`）和 Anthropic Messages（`/openai/v1/messages`）路由在普通和流式两种方式下都在约 1 秒内响应（[#162](https://github.com/litkhai/notes-on-runpod/issues/162)）；完整记录见[实验 README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint)。2026-12-07 使用 v2.32.2：同一个 RTX 4090 worker 上三次冷启动分别为 114、108 和 78 秒（最后一次关闭 FlashBoot），热状态约 60 ms（[#174](https://github.com/litkhai/notes-on-runpod/issues/174)）。2026-12-14 使用 v2.33.0（vLLM 0.35.0）：含冷启动 253 秒后列出模型，聊天 1.1 秒，Responses 和 Anthropic Messages 路由在普通和流式下再次响应（[#199](https://github.com/litkhai/notes-on-runpod/issues/199)）。
 
 | worker 启动之后 | 结果 |
 |---|---|
@@ -918,7 +918,7 @@ REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每�
 **删除模板可能要等一个半小时甚至更久。** 删除端点后，`DELETE /templates/{id}` 返回 *"Template is still held by deleted endpoint …, which is pending cleanup"*。消息称 *"within about 90 minutes"*；2026-11-05 当天，一个模板在 86 分钟时仍被拒绝，到 116 分钟才删除，另一个在 92 分钟删除。实验的 `teardown.py` 会保留 id 并提示你重新运行。
 </div>
 
-**在 REST v2 上重跑，2026-11-24**（[#123](https://github.com/litkhai/runpod-hols/issues/123)）：包括冷启动在内 114 秒返回模型列表（11 月为 479.8 秒），聊天 1.6 秒，流式首个 token 0.77 秒，模板随 endpoint 一起立即删除。
+**在 REST v2 上重跑，2026-11-24**（[#123](https://github.com/litkhai/notes-on-runpod/issues/123)）：包括冷启动在内 114 秒返回模型列表（11 月为 479.8 秒），聊天 1.6 秒，流式首个 token 0.77 秒，模板随 endpoint 一起立即删除。
 
 ### 实验 04 — 负载均衡端点
 
@@ -964,7 +964,7 @@ REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每�
 
 - **Queue delay** 一旦有请求等待就直接扩到上限；**Request count** 在扩和缩两个方向上都按每 N 个排队请求一个 worker，因此长尾由一个 worker 处理。
 - 对 I/O 密集的 handler，**并发是更便宜的扩展方式**：同样两个 worker 快了将近四倍。
-- 每次只处理一个任务的 worker 每取一个新任务约损失 1.3 秒；即使 `/health` 显示为 *idle*，每个 worker 的第一个任务仍要付出约 3 秒的启动时间。`/health` 本身约滞后 20 秒。在 SDK 2.4.0 上，任务之间的间隔降到约 0.3 秒（每个 2 秒任务 2.33 秒，同日 1.12.0 对照组为 3.34 秒，2026-11-25，[#138](https://github.com/litkhai/runpod-hols/issues/138)）。
+- 每次只处理一个任务的 worker 每取一个新任务约损失 1.3 秒；即使 `/health` 显示为 *idle*，每个 worker 的第一个任务仍要付出约 3 秒的启动时间。`/health` 本身约滞后 20 秒。在 SDK 2.4.0 上，任务之间的间隔降到约 0.3 秒（每个 2 秒任务 2.33 秒，同日 1.12.0 对照组为 3.34 秒，2026-11-25，[#138](https://github.com/litkhai/notes-on-runpod/issues/138)）。
 
 ### 实验 07 — 流式输出
 
@@ -979,7 +979,7 @@ REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每�
 | `/runsync` | 12.2 秒后一次性返回 | 14.9 秒后一次性返回 |
 
 - `/stream` 是长轮询：每次调用在有新块时立即返回。
-- **每次 `yield` 都会让生成器停顿。** 2026-11-07 和 11-25 约 45–55 ms；2026-12-10 在五个 CPU worker 上**随主机不同为 25–110 ms**，SDK 2.4.0 与 2.4.1 相同（[#196](https://github.com/litkhai/runpod-hols/issues/196)）。每秒 50 个 token、逐个 yield 的模型即使在 45 ms 时也会被拖慢到每秒 15 个以下——请成组 yield。
+- **每次 `yield` 都会让生成器停顿。** 2026-11-07 和 11-25 约 45–55 ms；2026-12-10 在五个 CPU worker 上**随主机不同为 25–110 ms**，SDK 2.4.0 与 2.4.1 相同（[#196](https://github.com/litkhai/notes-on-runpod/issues/196)）。每秒 50 个 token、逐个 yield 的模型即使在 45 ms 时也会被拖慢到每秒 15 个以下——请成组 yield。
 - `/runsync` 和最终的 `/status` 只在结束后一次性返回全部列表；只有 `/stream` 是流式的。
 
 ### 实验 08 — 任务如何结束
@@ -1043,7 +1043,7 @@ Flash 现在包含在主 SDK（`runpod` 2.x，CLI `rp`）中；独立包 `runpod
 
 除非需要，请取消预选的 PRO 池。worker 只保留一个已加载的模型，每次 `model` 变化都会换载，因此每个端点固定一个模型。
 
-[在仓库中查看完整实验 →](https://github.com/litkhai/runpod-hols/tree/main/serverless)
+[在仓库中查看完整实验 →](https://github.com/litkhai/notes-on-runpod/tree/main/serverless)
 
 </div>
 
@@ -1057,17 +1057,17 @@ Runpod Serverless は、コードをオートスケールする HTTP エンド�
 
 | ラボ | 状態 | 内容 |
 |---|---|---|
-| [01-hello-worker](https://github.com/litkhai/runpod-hols/tree/main/serverless/01-hello-worker) | 準備済み | handler → ローカルテスト → Docker イメージ → デプロイ |
-| [02-llm-chat](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat) | 準備済み | GitHub から小型の instruct モデル、重みは Runpod のキャッシュモデルストアから |
-| [03-vllm-endpoint](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint) | 2026-11-05 実行 | ビルド済みの `worker-vllm` イメージをスクリプトでデプロイ、OpenAI SDK クライアント |
-| [04-load-balancer](https://github.com/litkhai/runpod-hols/tree/main/serverless/04-load-balancer) | 2026-11-07 実行、2026-11-26 に REST v2 で作成 | ロードバランシング・エンドポイント上の HTTP サーバーワーカー、キュー型エンドポイントと遅延を比較 |
-| [05-bulk-requests](https://github.com/litkhai/runpod-hols/tree/main/serverless/05-bulk-requests) | 2026-11-07 実行 | Bulk Requests：専用ワーカー上のバッチを請求で確認 |
-| [06-autoscaling](https://github.com/litkhai/runpod-hols/tree/main/serverless/06-autoscaling) | 2026-11-07 実行 | Queue delay と Request count のスケーラー、ワーカーあたりの同時実行数 |
-| [07-streaming](https://github.com/litkhai/runpod-hols/tree/main/serverless/07-streaming) | 2026-11-07 実行 | `/stream` のチャンク遅延、`yield` 1 回のコスト、ジェネレーターと `/runsync` |
-| [08-job-lifecycle](https://github.com/litkhai/runpod-hols/tree/main/serverless/08-job-lifecycle) | 2026-11-07 実行 | ジョブの終わり方すべて：失敗、キャンセル、タイムアウト、期限切れ、パージ、リトライ |
-| [09-active-workers](https://github.com/litkhai/runpod-hols/tree/main/serverless/09-active-workers) | 2026-11-07 実行 | アクティブワーカー 1 つを 1 時間：コールドスタートと請求 |
-| [10-flash](https://github.com/litkhai/runpod-hols/tree/main/serverless/10-flash) | 2026-11-07 実行 | Flash（`runpod` 2.x、`rp flash`）：Dockerfile なしでデコレーター付き関数をデプロイ |
-| [11-hub](https://github.com/litkhai/runpod-hols/tree/main/serverless/11-hub) | 2026-11-07 実行 | Hub から Faster Whisper をワンクリックデプロイ：コンソールが作るもの、コールド・ウォーム呼び出し |
+| [01-hello-worker](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/01-hello-worker) | 準備済み | handler → ローカルテスト → Docker イメージ → デプロイ |
+| [02-llm-chat](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat) | 準備済み | GitHub から小型の instruct モデル、重みは Runpod のキャッシュモデルストアから |
+| [03-vllm-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint) | 2026-11-05 実行 | ビルド済みの `worker-vllm` イメージをスクリプトでデプロイ、OpenAI SDK クライアント |
+| [04-load-balancer](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/04-load-balancer) | 2026-11-07 実行、2026-11-26 に REST v2 で作成 | ロードバランシング・エンドポイント上の HTTP サーバーワーカー、キュー型エンドポイントと遅延を比較 |
+| [05-bulk-requests](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/05-bulk-requests) | 2026-11-07 実行 | Bulk Requests：専用ワーカー上のバッチを請求で確認 |
+| [06-autoscaling](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/06-autoscaling) | 2026-11-07 実行 | Queue delay と Request count のスケーラー、ワーカーあたりの同時実行数 |
+| [07-streaming](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/07-streaming) | 2026-11-07 実行 | `/stream` のチャンク遅延、`yield` 1 回のコスト、ジェネレーターと `/runsync` |
+| [08-job-lifecycle](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/08-job-lifecycle) | 2026-11-07 実行 | ジョブの終わり方すべて：失敗、キャンセル、タイムアウト、期限切れ、パージ、リトライ |
+| [09-active-workers](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/09-active-workers) | 2026-11-07 実行 | アクティブワーカー 1 つを 1 時間：コールドスタートと請求 |
+| [10-flash](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/10-flash) | 2026-11-07 実行 | Flash（`runpod` 2.x、`rp flash`）：Dockerfile なしでデコレーター付き関数をデプロイ |
+| [11-hub](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/11-hub) | 2026-11-07 実行 | Hub から Faster Whisper をワンクリックデプロイ：コンソールが作るもの、コールド・ウォーム呼び出し |
 
 ### モデルをどこに置くか
 
@@ -1086,7 +1086,7 @@ Runpod Serverless は、コードをオートスケールする HTTP エンド�
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-model-field.webp' | relative_url }}" alt="Edit endpoint フォーム：リビジョンまで固定した Hugging Face URL が入った Model 欄" loading="lazy" width="1400" height="998"></a><figcaption>Edit endpoint → <strong>Model</strong>（02-llm-chat）：コロンの後ろでリビジョンを固定した Hugging Face のリンク。この欄に相当する API はありません。その下には、Hugging Face トークン未設定時の警告が新たに出ます。</figcaption></figure>
 
-**7B vLLM エンドポイントで測定（C32、2026-11-07）。** Model 欄を設定すると、4 回のコールドスタートすべてで重みのダウンロード工程がなくなりました。シャードはホストのキャッシュから 5–46 秒で読み込まれ、同じイメージの以前のコールドスタートは毎回まずダウンロードしていました（9.6–55.9 秒）。ただしコールドスタートのたびにコンテナは新しく作られ vLLM も再起動するため、`delayTime` はゼロではなく 86–130 秒に縮みました（[FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)）。
+**7B vLLM エンドポイントで測定（C32、2026-11-07）。** Model 欄を設定すると、4 回のコールドスタートすべてで重みのダウンロード工程がなくなりました。シャードはホストのキャッシュから 5–46 秒で読み込まれ、同じイメージの以前のコールドスタートは毎回まずダウンロードしていました（9.6–55.9 秒）。ただしコールドスタートのたびにコンテナは新しく作られ vLLM も再起動するため、`delayTime` はゼロではなく 86–130 秒に縮みました（[FINDINGS](https://github.com/litkhai/notes-on-runpod/blob/main/inference-characterization/FINDINGS.md)）。
 
 network volume は役に立ちませんでした。重みを `/runpod-volume` に置くとコールドスタートは 138〜195 秒で、毎回ダウンロードするより長くかかりました（[Storage → モデルの重み]({{ '/readings/storage/#model-weights-ja' | relative_url }})、C35）。
 
@@ -1100,7 +1100,7 @@ handler はこれに合わせて書く必要があります。`HF_HUB_OFFLINE` �
 
 **コールドスタート**：ウォームな worker がないときに届いたリクエストは、まずイメージを pull してコンテナを起動しなければなりません。モデルのロードを handler の中ではなくモジュールスコープに置くべき理由がこれです。モジュールスコープは worker ごとに 1 回、handler はリクエストごとに 1 回実行されます。
 
-**FlashBoot**：REST v2 ではオン・オフではなくモードです。`OFF`（仕様の既定値）、空きがあれば一時停止したワーカーを再開する `FLASHBOOT`、コンソールの説明ではアイドル GPU にワーカーを先に載せておく `PRIORITY_FLASHBOOT` があります。`PRIORITY_FLASHBOOT` は GPU・CPU の endpoint とも作成と更新で `400 Priority FlashBoot is enabled by Runpod sales` により拒否され（2026-11-24、[#119](https://github.com/litkhai/runpod-hols/issues/119)）、測定はしていません。
+**FlashBoot**：REST v2 ではオン・オフではなくモードです。`OFF`（仕様の既定値）、空きがあれば一時停止したワーカーを再開する `FLASHBOOT`、コンソールの説明ではアイドル GPU にワーカーを先に載せておく `PRIORITY_FLASHBOOT` があります。`PRIORITY_FLASHBOOT` は GPU・CPU の endpoint とも作成と更新で `400 Priority FlashBoot is enabled by Runpod sales` により拒否され（2026-11-24、[#119](https://github.com/litkhai/notes-on-runpod/issues/119)）、測定はしていません。
 
 **エンドポイント API**
 
@@ -1196,7 +1196,7 @@ GitHub からデプロイした ラボ 01、CPU worker、`workers_min = 0`：
 
 ### API で見る endpoint の指標
 
-REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint ごとのワーカー・ビルド・リリースを返します。どの呼び出しも `serverless:read` だけで足ります。2026-11-24 に `01-hello-world` と `02-llm-chat` で読み取りました（[#104](https://github.com/litkhai/runpod-hols/issues/104)）。
+REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint ごとのワーカー・ビルド・リリースを返します。どの呼び出しも `serverless:read` だけで足ります。2026-11-24 に `01-hello-world` と `02-llm-chat` で読み取りました（[#104](https://github.com/litkhai/notes-on-runpod/issues/104)）。
 
 | 呼び出し | 返すもの |
 |---|---|
@@ -1221,7 +1221,7 @@ REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint �
 
 ### ラボ 02 — GitHub からデプロイした LLM チャット
 
-ラボ 02 は `Qwen/Qwen2.5-1.5B-Instruct` を GitHub からデプロイし、重みはエンドポイントの **Model** フィールドで渡します。以下はすべて 2026-10-11 に実行したもので、完全な記録は[ラボの README](https://github.com/litkhai/runpod-hols/tree/main/serverless/02-llm-chat#what-was-run) にあります。
+ラボ 02 は `Qwen/Qwen2.5-1.5B-Instruct` を GitHub からデプロイし、重みはエンドポイントの **Model** フィールドで渡します。以下はすべて 2026-10-11 に実行したもので、完全な記録は[ラボの README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/02-llm-chat#what-was-run) にあります。
 
 **キャッシュはドキュメントに書かれたパスにあります。** ドキュメントと SDK が別の場所を挙げているため、handler は両方を調べて `cache_probe` の行をログに出します。中身があったのはドキュメントのパス `/runpod-volume/huggingface-cache/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa79…` でした。`/runpod/cache` は存在しませんでした。
 
@@ -1234,7 +1234,7 @@ REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint �
 12 s はコンテナの起動、import、2.37 s のモデルロード、SDK の fitness check を合わせたものです。イメージはすでにホスト上にありました。pull はビルドの直後に行われます。
 
 <div class="warn" markdown="1">
-**16 GB や 24 GB のプールで Blackwell GPU が割り当てられることがあります。** これらのプールには `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` のスライス（sm_120）が含まれます。CUDA 12.6 の torch は sm_90 までなので、worker は `no kernel image is available for execution on the device` を出し、続いて `Worker is unhealthy, exiting.` となりました。同じイメージは RTX A5000 では問題なく動いていました。対処は CUDA 12.8 ベースの `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime` にし、さらにエンドポイントの最小 CUDA バージョンを 12.8 にして古いドライバが選ばれないようにすることです。このベースで、MIG スライス上でモデルがキャッシュから 1.49 s でロードされました。2026-11-26 からラボは `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime` とエンドポイントの CUDA 13.2 を使います。その日、これらのプールで Serverless の空きがある GPU はすべて CUDA 13.2 のみを報告し、イメージは RTX A4500 で動きました（[#143](https://github.com/litkhai/runpod-hols/issues/143)）。
+**16 GB や 24 GB のプールで Blackwell GPU が割り当てられることがあります。** これらのプールには `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` のスライス（sm_120）が含まれます。CUDA 12.6 の torch は sm_90 までなので、worker は `no kernel image is available for execution on the device` を出し、続いて `Worker is unhealthy, exiting.` となりました。同じイメージは RTX A5000 では問題なく動いていました。対処は CUDA 12.8 ベースの `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime` にし、さらにエンドポイントの最小 CUDA バージョンを 12.8 にして古いドライバが選ばれないようにすることです。このベースで、MIG スライス上でモデルがキャッシュから 1.49 s でロードされました。2026-11-26 からラボは `pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime` とエンドポイントの CUDA 13.2 を使います。その日、これらのプールで Serverless の空きがある GPU はすべて CUDA 13.2 のみを報告し、イメージは RTX A4500 で動きました（[#143](https://github.com/litkhai/notes-on-runpod/issues/143)）。
 </div>
 
 <figure class="shot"><a href="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}"><img src="{{ '/assets/img/serverless/edit-gpu-generations.webp' | relative_url }}" alt="Previous generation と Latest generation のタブに分かれた GPU configuration" loading="lazy" width="1400" height="998"></a><figcaption>コンソールはプールを <strong>Previous generation</strong> と <strong>Latest generation</strong>（「CUDA 12.8+ のイメージが必要」）に分けるようになりました。02-llm-chat はここで 16 GB と 24 GB を、Latest タブで 24 GB のプールを選んでいるため、"You selected GPUs from both generations" と警告が出ます。上で説明した状況そのものです。</figcaption></figure>
@@ -1249,7 +1249,7 @@ REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint �
 
 ### ラボ 03 — vLLM エンドポイント
 
-ラボ 03 は Runpod のビルド済み `runpod/worker-v1-vllm:v2.33.0` と `Qwen/Qwen2.5-1.5B-Instruct` をスクリプトでデプロイし、OpenAI SDK で `https://api.runpod.ai/v2/<endpoint>/openai/v1` を呼び出します。2026-11-05 に RTX 4090、FlashBoot オン、v2.30.2 で実行し、2026-11-26 に v2.32.0（vLLM 0.34.0）で再実行しました。コールドスタート込みで 129 秒後にモデル一覧、チャット 1.0 秒、ストリームの最初のトークン 0.65 秒でした。2026-11-27 には Responses（`/openai/v1/responses`）と Anthropic Messages（`/openai/v1/messages`）のルートも、通常・ストリーミングともにそれぞれ約 1 秒で応答しました（[#162](https://github.com/litkhai/runpod-hols/issues/162)）。完全な記録は[ラボの README](https://github.com/litkhai/runpod-hols/tree/main/serverless/03-vllm-endpoint) にあります。2026-12-07 に v2.32.2 で：1 台の RTX 4090 worker でコールドスタートは 114、108、78 秒（最後は FlashBoot オフ）、ウォーム時は約 60 ms でした（[#174](https://github.com/litkhai/runpod-hols/issues/174)）。2026-12-14 に v2.33.0（vLLM 0.35.0）で：コールドスタート込みで 253 秒後にモデル一覧、チャット 1.1 秒、Responses と Anthropic Messages のルートも通常・ストリーミングともに再び応答しました（[#199](https://github.com/litkhai/runpod-hols/issues/199)）。
+ラボ 03 は Runpod のビルド済み `runpod/worker-v1-vllm:v2.33.0` と `Qwen/Qwen2.5-1.5B-Instruct` をスクリプトでデプロイし、OpenAI SDK で `https://api.runpod.ai/v2/<endpoint>/openai/v1` を呼び出します。2026-11-05 に RTX 4090、FlashBoot オン、v2.30.2 で実行し、2026-11-26 に v2.32.0（vLLM 0.34.0）で再実行しました。コールドスタート込みで 129 秒後にモデル一覧、チャット 1.0 秒、ストリームの最初のトークン 0.65 秒でした。2026-11-27 には Responses（`/openai/v1/responses`）と Anthropic Messages（`/openai/v1/messages`）のルートも、通常・ストリーミングともにそれぞれ約 1 秒で応答しました（[#162](https://github.com/litkhai/notes-on-runpod/issues/162)）。完全な記録は[ラボの README](https://github.com/litkhai/notes-on-runpod/tree/main/serverless/03-vllm-endpoint) にあります。2026-12-07 に v2.32.2 で：1 台の RTX 4090 worker でコールドスタートは 114、108、78 秒（最後は FlashBoot オフ）、ウォーム時は約 60 ms でした（[#174](https://github.com/litkhai/notes-on-runpod/issues/174)）。2026-12-14 に v2.33.0（vLLM 0.35.0）で：コールドスタート込みで 253 秒後にモデル一覧、チャット 1.1 秒、Responses と Anthropic Messages のルートも通常・ストリーミングともに再び応答しました（[#199](https://github.com/litkhai/notes-on-runpod/issues/199)）。
 
 | worker が起動した後 | 結果 |
 |---|---|
@@ -1265,7 +1265,7 @@ REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint �
 **テンプレートの削除は 1 時間半以上待つことがあります。** エンドポイントを削除した後、`DELETE /templates/{id}` は *"Template is still held by deleted endpoint …, which is pending cleanup"* と応答しました。メッセージには *"within about 90 minutes"* とありますが、2026-11-05 には、あるテンプレートは 86 分の時点でまだ拒否され 116 分で削除でき、別のものは 92 分で削除できました。ラボの `teardown.py` は id を保持し、再実行するよう案内します。
 </div>
 
-**REST v2 で再実行、2026-11-24**（[#123](https://github.com/litkhai/runpod-hols/issues/123)）：コールドスタート込みで 114 秒でモデル一覧が返り（11 月は 479.8 秒）、チャット 1.6 秒、ストリームの最初のトークン 0.77 秒で、テンプレートは endpoint と一緒にすぐ削除されました。
+**REST v2 で再実行、2026-11-24**（[#123](https://github.com/litkhai/notes-on-runpod/issues/123)）：コールドスタート込みで 114 秒でモデル一覧が返り（11 月は 479.8 秒）、チャット 1.6 秒、ストリームの最初のトークン 0.77 秒で、テンプレートは endpoint と一緒にすぐ削除されました。
 
 ### ラボ 04 — ロードバランシング・エンドポイント
 
@@ -1311,7 +1311,7 @@ REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint �
 
 - **Queue delay** はリクエストが待ち始めるとすぐ上限まで増やします。**Request count** は待機リクエスト N 件ごとにワーカー 1 つを、増やすときだけでなく減らすときも守るため、長い裾野を 1 つのワーカーが処理します。
 - I/O 中心のハンドラーなら **同時実行の方が安い拡張** です。同じ 2 つのワーカーがほぼ 4 倍速く終えました。
-- 1 件ずつ処理するワーカーは次のジョブを取るたびに約 1.3 秒を失い、`/health` が *idle* と表示していても、各ワーカーの最初のジョブは約 3 秒の起動時間を払いました。`/health` 自体も約 20 秒遅れていました。SDK 2.4.0 ではジョブ間の間隔が約 0.3 秒に縮みました（2 秒のジョブごとに 2.33 秒、同日の 1.12.0 の対照は 3.34 秒、2026-11-25、[#138](https://github.com/litkhai/runpod-hols/issues/138)）。
+- 1 件ずつ処理するワーカーは次のジョブを取るたびに約 1.3 秒を失い、`/health` が *idle* と表示していても、各ワーカーの最初のジョブは約 3 秒の起動時間を払いました。`/health` 自体も約 20 秒遅れていました。SDK 2.4.0 ではジョブ間の間隔が約 0.3 秒に縮みました（2 秒のジョブごとに 2.33 秒、同日の 1.12.0 の対照は 3.34 秒、2026-11-25、[#138](https://github.com/litkhai/notes-on-runpod/issues/138)）。
 
 ### ラボ 07 — ストリーミング
 
@@ -1326,7 +1326,7 @@ REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint �
 | `/runsync` | 12.2 秒後にまとめて | 14.9 秒後にまとめて |
 
 - `/stream` はロングポーリングです。呼び出しごとに新しいチャンクができ次第返ります。
-- **`yield` のたびにジェネレーターが止まりました。** 2026-11-07 と 11-25 は約 45〜55 ms、2026-12-10 に CPU worker 5 台では**ホストによって 25〜110 ms** で、SDK 2.4.0 と 2.4.1 で同じでした（[#196](https://github.com/litkhai/runpod-hols/issues/196)）。毎秒 50 トークンを 1 つずつ yield するモデルは 45 ms でも毎秒 15 トークン以下に落ちます—トークンをまとめて yield してください。
+- **`yield` のたびにジェネレーターが止まりました。** 2026-11-07 と 11-25 は約 45〜55 ms、2026-12-10 に CPU worker 5 台では**ホストによって 25〜110 ms** で、SDK 2.4.0 と 2.4.1 で同じでした（[#196](https://github.com/litkhai/notes-on-runpod/issues/196)）。毎秒 50 トークンを 1 つずつ yield するモデルは 45 ms でも毎秒 15 トークン以下に落ちます—トークンをまとめて yield してください。
 - `/runsync` と最終の `/status` は終了後に全リストをまとめて返します。ストリーミングするのは `/stream` だけです。
 
 ### ラボ 08 — ジョブの終わり方
@@ -1390,6 +1390,6 @@ Flash は今やメイン SDK（`runpod` 2.x、CLI `rp`）に含まれていま�
 
 必要でなければ、事前選択された PRO プールを外してください。ワーカーはモデルを 1 つだけ載せ、`model` が変わるたびに入れ替えるので、エンドポイントごとにモデルを 1 つに固定してください。
 
-[リポジトリでラボ全体を見る →](https://github.com/litkhai/runpod-hols/tree/main/serverless)
+[リポジトリでラボ全体を見る →](https://github.com/litkhai/notes-on-runpod/tree/main/serverless)
 
 </div>

@@ -101,7 +101,7 @@ Two options.
 **Option A — GitHub integration (recommended).** Runpod clones the repo, builds the image itself, stores it in **Runpod's own registry**, and deploys it. No local build, no Docker Hub account, and no slow emulated builds on Apple Silicon.
 
 1. Console → [Settings](https://console.runpod.io/user/settings) → **Connections** → **GitHub** → **Connect**, and grant access to this repository.
-2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → select `runpod-hols`.
+2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → select `notes-on-runpod`.
 3. **Branch:** `main`. **Dockerfile Path:** `/serverless/01-hello-worker/Dockerfile`.
 4. **Advanced settings → Build context:** `/serverless/01-hello-worker`. **This is the step that is easy to miss.**
 5. Configure the endpoint (see the settings table below) and **Deploy Endpoint**.
@@ -312,7 +312,7 @@ docker run --rm --platform linux/amd64 <도커허브_사용자명>/hello-worker:
 **방법 A — GitHub 연동 (권장).** Runpod 이 저장소를 클론해 직접 이미지를 빌드하고, **Runpod 자체 레지스트리**에 저장한 뒤 배포합니다. 로컬 빌드도 Docker Hub 계정도 필요 없고, Apple Silicon 의 느린 에뮬레이션 빌드도 피할 수 있습니다.
 
 1. 콘솔 → [Settings](https://console.runpod.io/user/settings) → **Connections** → **GitHub** → **Connect**, 이 저장소에 접근 권한 부여.
-2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → `runpod-hols` 선택.
+2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → `notes-on-runpod` 선택.
 3. **Branch:** `main`. **Dockerfile Path:** `/serverless/01-hello-worker/Dockerfile`.
 4. **Advanced settings → Build context:** `/serverless/01-hello-worker`. **이 단계를 빠뜨리기 쉽습니다.**
 5. 엔드포인트 설정(아래 표 참조) 후 **Deploy Endpoint**.

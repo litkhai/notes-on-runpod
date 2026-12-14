@@ -110,7 +110,7 @@ The volume ties the endpoint to its data center, every cold start imports over t
 
 ### Re-run on REST v2 (2026-11-24)
 
-The same steps through REST v2 ([#123](https://github.com/litkhai/runpod-hols/issues/123)), EU-RO-1:
+The same steps through REST v2 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)), EU-RO-1:
 
 | Step | Result |
 |---|---|
@@ -122,7 +122,7 @@ The same steps through REST v2 ([#123](https://github.com/litkhai/runpod-hols/is
 
 ### Re-run on `runpod/pytorch` 2.2.0 and `runpod` 2.4.0 (2026-11-26)
 
-The same steps after the image bump ([#148](https://github.com/litkhai/runpod-hols/issues/148)), EU-RO-1, RTX 4090:
+The same steps after the image bump ([#148](https://github.com/litkhai/notes-on-runpod/issues/148)), EU-RO-1, RTX 4090:
 
 | Step | Result |
 |---|---|
@@ -134,7 +134,7 @@ The same steps after the image bump ([#148](https://github.com/litkhai/runpod-ho
 
 ### Editing on the Pod while the endpoint is live (2026-12-07)
 
-The lab's steps through REST v2 with the Pod kept running while the endpoint served ([#177](https://github.com/litkhai/runpod-hols/issues/177)): volume in EU-RO-1, Pod on an RTX 2000 Ada (`runpod/pytorch` 2.2.0), `runpod` 2.4.0 into `/workspace/app/deps`, the lab's `handler.py` with two additions — a `REV` constant and a read of `data.txt` next to it on each job. Endpoint `idleTimeout` 60 s; the worker was an RTX 4090. About USD 0.25.
+The lab's steps through REST v2 with the Pod kept running while the endpoint served ([#177](https://github.com/litkhai/notes-on-runpod/issues/177)): volume in EU-RO-1, Pod on an RTX 2000 Ada (`runpod/pytorch` 2.2.0), `runpod` 2.4.0 into `/workspace/app/deps`, the lab's `handler.py` with two additions — a `REV` constant and a read of `data.txt` next to it on each job. Endpoint `idleTimeout` 60 s; the worker was an RTX 4090. About USD 0.25.
 
 | Step | Result |
 |---|---|
@@ -271,7 +271,7 @@ python3 lab.py status
 
 ### REST v2 로 재실행 (2026-11-24)
 
-같은 단계를 REST v2 로, EU-RO-1 에서 실행했습니다 ([#123](https://github.com/litkhai/runpod-hols/issues/123)).
+같은 단계를 REST v2 로, EU-RO-1 에서 실행했습니다 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)).
 
 | 단계 | 결과 |
 |---|---|
@@ -283,7 +283,7 @@ python3 lab.py status
 
 ### `runpod/pytorch` 2.2.0, `runpod` 2.4.0 재실행 (2026-11-26)
 
-이미지를 올린 뒤 같은 단계로 다시 실행했다 ([#148](https://github.com/litkhai/runpod-hols/issues/148)). EU-RO-1, RTX 4090:
+이미지를 올린 뒤 같은 단계로 다시 실행했다 ([#148](https://github.com/litkhai/notes-on-runpod/issues/148)). EU-RO-1, RTX 4090:
 
 | 단계 | 결과 |
 |---|---|
@@ -295,7 +295,7 @@ python3 lab.py status
 
 ### 엔드포인트가 살아 있는 동안 Pod 에서 수정하기 (2026-12-07)
 
-엔드포인트가 서빙하는 동안 Pod 을 켜 둔 채로 실습 단계를 REST v2 로 실행했습니다 ([#177](https://github.com/litkhai/runpod-hols/issues/177)). EU-RO-1 볼륨, RTX 2000 Ada Pod (`runpod/pytorch` 2.2.0), `/workspace/app/deps` 에 `runpod` 2.4.0, 실습의 `handler.py` 에 두 가지를 더함 — `REV` 상수와, 작업마다 옆의 `data.txt` 를 읽는 코드. 엔드포인트 `idleTimeout` 60초, 워커는 RTX 4090. 약 USD 0.25.
+엔드포인트가 서빙하는 동안 Pod 을 켜 둔 채로 실습 단계를 REST v2 로 실행했습니다 ([#177](https://github.com/litkhai/notes-on-runpod/issues/177)). EU-RO-1 볼륨, RTX 2000 Ada Pod (`runpod/pytorch` 2.2.0), `/workspace/app/deps` 에 `runpod` 2.4.0, 실습의 `handler.py` 에 두 가지를 더함 — `REV` 상수와, 작업마다 옆의 `data.txt` 를 읽는 코드. 엔드포인트 `idleTimeout` 60초, 워커는 RTX 4090. 약 USD 0.25.
 
 | 단계 | 결과 |
 |---|---|

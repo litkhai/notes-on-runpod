@@ -34,7 +34,7 @@
 
 ### Deploy
 
-REST v1, current when this lab ran, could not create one: `POST /endpoints` had no endpoint-type field. REST v2's `POST /v2/serverless` takes `type: LOAD_BALANCER` (spec read 2026-11-24, [#101](https://github.com/litkhai/runpod-hols/issues/101)); it was run on 2026-11-26 — see [Re-run on REST v2](#re-run-on-rest-v2-with-fastapi-0165-2026-11-26). The lab was built in the console:
+REST v1, current when this lab ran, could not create one: `POST /endpoints` had no endpoint-type field. REST v2's `POST /v2/serverless` takes `type: LOAD_BALANCER` (spec read 2026-11-24, [#101](https://github.com/litkhai/notes-on-runpod/issues/101)); it was run on 2026-11-26 — see [Re-run on REST v2](#re-run-on-rest-v2-with-fastapi-0165-2026-11-26). The lab was built in the console:
 
 1. **Serverless → New endpoint → Deploy from a GitHub repository**, pick this repository.
 2. **Branch** `main`, **Dockerfile path** `/serverless/04-load-balancer/Dockerfile`, **Advanced settings → Build context** `/serverless/04-load-balancer`.
@@ -70,7 +70,7 @@ The two endpoints ran on different CPU instances, and the load-balancing form ca
 
 ### Re-run on REST v2 with FastAPI 0.165 (2026-11-26)
 
-After the bump to `fastapi==0.165.0` and `uvicorn==0.54.0` ([#143](https://github.com/litkhai/runpod-hols/issues/143)), the image was built locally and pushed to Docker Hub (`litkhai/runpod-hols-lb:fastapi0.165`), and the endpoint was created over REST v2 instead of the console:
+After the bump to `fastapi==0.165.0` and `uvicorn==0.54.0` ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)), the image was built locally and pushed to Docker Hub (`litkhai/runpod-hols-lb:fastapi0.165`), and the endpoint was created over REST v2 instead of the console:
 
 ```json
 {"name": "hol-143-lb", "type": "LOAD_BALANCER", "image": "docker.io/litkhai/runpod-hols-lb:fastapi0.165",
@@ -121,7 +121,7 @@ After the bump to `fastapi==0.165.0` and `uvicorn==0.54.0` ([#143](https://githu
 
 ### 배포
 
-이 실습 당시의 REST v1 로는 만들 수 없었다. `POST /endpoints` 에 엔드포인트 유형 필드가 없었다. REST v2 의 `POST /v2/serverless` 는 `type: LOAD_BALANCER` 를 받는다 (2026-11-24 스펙 확인, [#101](https://github.com/litkhai/runpod-hols/issues/101)). 2026-11-26 에 실제로 만들어 봤다. 아래 [REST v2 재실행](#rest-v2-재실행-fastapi-0165-2026-11-26) 참고. 실습은 콘솔에서 만들었다:
+이 실습 당시의 REST v1 로는 만들 수 없었다. `POST /endpoints` 에 엔드포인트 유형 필드가 없었다. REST v2 의 `POST /v2/serverless` 는 `type: LOAD_BALANCER` 를 받는다 (2026-11-24 스펙 확인, [#101](https://github.com/litkhai/notes-on-runpod/issues/101)). 2026-11-26 에 실제로 만들어 봤다. 아래 [REST v2 재실행](#rest-v2-재실행-fastapi-0165-2026-11-26) 참고. 실습은 콘솔에서 만들었다:
 
 1. **Serverless → New endpoint → Deploy from a GitHub repository**, 이 저장소 선택.
 2. **Branch** `main`, **Dockerfile path** `/serverless/04-load-balancer/Dockerfile`, **Advanced settings → Build context** `/serverless/04-load-balancer`.
@@ -157,7 +157,7 @@ python3 bench.py <로드밸런서_엔드포인트_id> <큐_엔드포인트_id> -
 
 ### REST v2 재실행, FastAPI 0.165 (2026-11-26)
 
-`fastapi==0.165.0`, `uvicorn==0.54.0` 으로 올린 뒤 ([#143](https://github.com/litkhai/runpod-hols/issues/143)), 이미지를 로컬에서 빌드해 Docker Hub 에 올리고 (`litkhai/runpod-hols-lb:fastapi0.165`), 콘솔 대신 REST v2 로 엔드포인트를 만들었다. 본문은 위 영어 절과 같다.
+`fastapi==0.165.0`, `uvicorn==0.54.0` 으로 올린 뒤 ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)), 이미지를 로컬에서 빌드해 Docker Hub 에 올리고 (`litkhai/runpod-hols-lb:fastapi0.165`), 콘솔 대신 REST v2 로 엔드포인트를 만들었다. 본문은 위 영어 절과 같다.
 
 생성 35.5초 뒤 `GET /ping` 이 200 을 돌려줬고 `POST /hello` 도 됐다. 이어서 이 엔드포인트와 `01-hello-world` 에 `bench.py` 를 돌렸다 (`--gap 60 --warm 5`):
 

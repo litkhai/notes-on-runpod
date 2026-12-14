@@ -1,13 +1,14 @@
-title: Runpod Hands-On Labs
+title: Notes on Runpod
 description: Serverless, Pods, Terraform — 실습 중심 Runpod 랩 모음 (EN/KO/中文/日本語)
 lang: en
 
-# Served at https://runpod.litkhai.dev (Vercel). litkhai.github.io/runpod-hols
+# Served at https://runpod.litkhai.dev (Vercel). litkhai.github.io/runpod-hols and
+# litkhai.github.io/notes-on-runpod
 # publishes redirect stubs built from the same pages (.github/workflows/pages.yml).
 baseurl: ""
 url: "https://runpod.litkhai.dev"
 
-repo_url: https://github.com/litkhai/runpod-hols
+repo_url: https://github.com/litkhai/notes-on-runpod
 
 markdown: kramdown
 kramdown:

@@ -44,7 +44,7 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 
 ### Re-run on SDK 2.4.0 (2026-11-25)
 
-Same runs with the probe built on `runpod==2.4.0`, on a REST-created CPU endpoint with `HANDLER_KIND=stream` set at create ([#138](https://github.com/litkhai/runpod-hols/issues/138)); results in `results/sdk2.4_*.json`.
+Same runs with the probe built on `runpod==2.4.0`, on a REST-created CPU endpoint with `HANDLER_KIND=stream` set at create ([#138](https://github.com/litkhai/notes-on-runpod/issues/138)); results in `results/sdk2.4_*.json`.
 
 | | 20 chunks × 0.5 s | 200 chunks × 20 ms |
 |---|---|---|
@@ -58,7 +58,7 @@ The first chunk came about 0.6 s sooner because a warm worker picked the job up 
 
 ### Re-run on SDK 2.4.1 (2026-12-10)
 
-Same runs, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/runpod-hols/issues/196)); `HANDLER_KIND=stream`, one worker. Results in `results/sdk2.4.1_*.json`.
+Same runs, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)); `HANDLER_KIND=stream`, one worker. Results in `results/sdk2.4.1_*.json`.
 
 | | 20 chunks × 0.5 s | 200 chunks × 20 ms |
 |---|---|---|
@@ -80,7 +80,7 @@ Each `yield` cost 25–110 ms depending on the worker's host; 45–55 ms on 2026
 
 ### Re-run on SDK 2.5.0 (2026-12-14)
 
-Same runs, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/runpod-hols/issues/198)); `results/sdk2.5.0_*.json`. Warm first chunk 1.08–1.15 s and 0.72–0.85 s. Handler time 13.3–13.6 s for 20 × 0.5 s and **39.0–39.5 s for 200 × 20 ms** — about 175 ms per `yield`, above the 25–110 ms of 2026-12-10. One worker, no control run, so this is not separated from the host.
+Same runs, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)); `results/sdk2.5.0_*.json`. Warm first chunk 1.08–1.15 s and 0.72–0.85 s. Handler time 13.3–13.6 s for 20 × 0.5 s and **39.0–39.5 s for 200 × 20 ms** — about 175 ms per `yield`, above the 25–110 ms of 2026-12-10. One worker, no control run, so this is not separated from the host.
 
 ---
 
@@ -124,7 +124,7 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 
 ### SDK 2.4.0 재실행 (2026-11-25)
 
-`runpod==2.4.0` 으로 빌드한 프로브로 같은 실행을 했다. 엔드포인트는 REST 로 만든 CPU 엔드포인트이고 `HANDLER_KIND=stream` 을 생성 시 지정했다 ([#138](https://github.com/litkhai/runpod-hols/issues/138)). 결과는 `results/sdk2.4_*.json`.
+`runpod==2.4.0` 으로 빌드한 프로브로 같은 실행을 했다. 엔드포인트는 REST 로 만든 CPU 엔드포인트이고 `HANDLER_KIND=stream` 을 생성 시 지정했다 ([#138](https://github.com/litkhai/notes-on-runpod/issues/138)). 결과는 `results/sdk2.4_*.json`.
 
 | | 청크 20개 × 0.5초 | 청크 200개 × 20 ms |
 |---|---|---|
@@ -138,7 +138,7 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 
 ### SDK 2.4.1 재실행 (2026-12-10)
 
-같은 실행. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). `HANDLER_KIND=stream`, 워커 1개. 결과는 `results/sdk2.4.1_*.json`.
+같은 실행. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)). `HANDLER_KIND=stream`, 워커 1개. 결과는 `results/sdk2.4.1_*.json`.
 
 | | 20 청크 × 0.5초 | 200 청크 × 20 ms |
 |---|---|---|
@@ -160,4 +160,4 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 
 ### SDK 2.5.0 재실행 (2026-12-14)
 
-같은 실행, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). `results/sdk2.5.0_*.json`. 웜 상태 첫 청크 1.08–1.15초, 0.72–0.85초. 핸들러 시간은 20 × 0.5초에 13.3–13.6초, **200 × 20 ms 에 39.0–39.5초** — `yield` 한 번에 약 175 ms 로 2026-12-10 의 25–110 ms 보다 크다. 워커 하나, 대조 실행 없음이라 호스트 영향과 구분하지 못했다.
+같은 실행, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)). `results/sdk2.5.0_*.json`. 웜 상태 첫 청크 1.08–1.15초, 0.72–0.85초. 핸들러 시간은 20 × 0.5초에 13.3–13.6초, **200 × 20 ms 에 39.0–39.5초** — `yield` 한 번에 약 175 ms 로 2026-12-10 의 25–110 ms 보다 크다. 워커 하나, 대조 실행 없음이라 호스트 영향과 구분하지 못했다.

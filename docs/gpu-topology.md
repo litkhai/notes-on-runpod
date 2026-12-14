@@ -192,7 +192,7 @@ The legend, [from NVIDIA](https://docs.nvidia.com/deploy/nvidia-smi/index.html):
 
 `NV#` between every GPU pair is what you want. Anything from `PIX` downwards means your all-reduce traffic is crossing PCIe, and `SYS` means it is also crossing sockets.
 
-Run on a Runpod Secure Cloud Pod, 2× `NVIDIA A100-SXM4-80GB`, driver 595.91.07, 2026-11-05 ([#14](https://github.com/litkhai/runpod-hols/issues/14)):
+Run on a Runpod Secure Cloud Pod, 2× `NVIDIA A100-SXM4-80GB`, driver 595.91.07, 2026-11-05 ([#14](https://github.com/litkhai/notes-on-runpod/issues/14)):
 
 ```
 	GPU0	GPU1	NIC0 … NIC9	CPU Affinity	NUMA Affinity
@@ -331,7 +331,7 @@ Runpod's cluster documentation never names the interconnect technology. It quote
 | Bare Metal permitting MIG | **Not run** — vendor positioning only |
 | MPS inside a Runpod container | Run 2026-11-05 — `M+C` clients, per-client cap enforced |
 
-[Full reference in the repo →](https://github.com/litkhai/runpod-hols/blob/main/gpu-topology/README.md)
+[Full reference in the repo →](https://github.com/litkhai/notes-on-runpod/blob/main/gpu-topology/README.md)
 
 </div>
 
@@ -521,7 +521,7 @@ nvidia-smi topo -m
 
 모든 GPU 쌍이 `NV#` 인 것이 목표입니다. `PIX` 이하라면 all-reduce 트래픽이 PCIe 를 건너고 있다는 뜻이고, `SYS` 라면 소켓까지 넘고 있다는 뜻입니다.
 
-Runpod Secure Cloud Pod, `NVIDIA A100-SXM4-80GB` 2장, 드라이버 595.91.07, 2026-11-05 에 실행했습니다 ([#14](https://github.com/litkhai/runpod-hols/issues/14)).
+Runpod Secure Cloud Pod, `NVIDIA A100-SXM4-80GB` 2장, 드라이버 595.91.07, 2026-11-05 에 실행했습니다 ([#14](https://github.com/litkhai/notes-on-runpod/issues/14)).
 
 ```
 	GPU0	GPU1	NIC0 … NIC9	CPU Affinity	NUMA Affinity
@@ -660,7 +660,7 @@ Runpod 의 클러스터 문서는 인터커넥트 기술 이름을 한 번도 �
 | Bare Metal 에서 MIG 가능 여부 | **미실행** — 벤더 소개 문구에만 근거 |
 | Runpod 컨테이너 안에서의 MPS | 2026-11-05 실행 — `M+C` 클라이언트, 클라이언트별 상한 적용됨 |
 
-[저장소에서 전체 레퍼런스 보기 →](https://github.com/litkhai/runpod-hols/blob/main/gpu-topology/README.md)
+[저장소에서 전체 레퍼런스 보기 →](https://github.com/litkhai/notes-on-runpod/blob/main/gpu-topology/README.md)
 
 </div>
 
@@ -850,7 +850,7 @@ nvidia-smi topo -m
 
 每对 GPU 之间都是 `NV#` 才是你想要的。从 `PIX` 往下的任何一项都意味着你的 all-reduce 流量在走 PCIe，而 `SYS` 意味着它还要跨越 CPU 插槽。
 
-在 Runpod Secure Cloud Pod 上运行，2× `NVIDIA A100-SXM4-80GB`，驱动 595.91.07，2026-11-05（[#14](https://github.com/litkhai/runpod-hols/issues/14)）：
+在 Runpod Secure Cloud Pod 上运行，2× `NVIDIA A100-SXM4-80GB`，驱动 595.91.07，2026-11-05（[#14](https://github.com/litkhai/notes-on-runpod/issues/14)）：
 
 ```
 	GPU0	GPU1	NIC0 … NIC9	CPU Affinity	NUMA Affinity
@@ -989,7 +989,7 @@ Runpod 的集群文档从未说明互连技术的名称。它给出的带宽数�
 | Bare Metal 允许 MIG | **未运行**——仅为厂商定位说明 |
 | Runpod 容器内的 MPS | 2026-11-05 运行——`M+C` 客户端，每客户端上限生效 |
 
-[仓库中的完整参考 →](https://github.com/litkhai/runpod-hols/blob/main/gpu-topology/README.md)
+[仓库中的完整参考 →](https://github.com/litkhai/notes-on-runpod/blob/main/gpu-topology/README.md)
 
 </div>
 
@@ -1179,7 +1179,7 @@ nvidia-smi topo -m
 
 すべての GPU ペアの間が `NV#` であることが望ましい状態です。`PIX` 以下のどれかであれば all-reduce のトラフィックが PCIe を通っており、`SYS` ならソケットもまたいでいます。
 
-Runpod Secure Cloud の Pod、2× `NVIDIA A100-SXM4-80GB`、ドライバ 595.91.07、2026-11-05 に実行（[#14](https://github.com/litkhai/runpod-hols/issues/14)）：
+Runpod Secure Cloud の Pod、2× `NVIDIA A100-SXM4-80GB`、ドライバ 595.91.07、2026-11-05 に実行（[#14](https://github.com/litkhai/notes-on-runpod/issues/14)）：
 
 ```
 	GPU0	GPU1	NIC0 … NIC9	CPU Affinity	NUMA Affinity
@@ -1318,6 +1318,6 @@ Runpod のクラスタのドキュメントは、インターコネクト技術�
 | Bare Metal で MIG が可能 | **未実行**（ベンダーの位置づけのみ） |
 | Runpod コンテナ内での MPS | 2026-11-05 に実行（`M+C` クライアント、クライアントごとの上限が有効） |
 
-[リポジトリの完全なリファレンス →](https://github.com/litkhai/runpod-hols/blob/main/gpu-topology/README.md)
+[リポジトリの完全なリファレンス →](https://github.com/litkhai/notes-on-runpod/blob/main/gpu-topology/README.md)
 
 </div>
