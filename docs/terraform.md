@@ -43,6 +43,21 @@ What changed against the 1.0.8 notes below:
 
 The rest of this page describes provider 1.0.8 and stays as the record of the October runs.
 
+### Provider 2.2.0 (2026-12-14)
+
+2.1.0 (2026-12-10) and 2.2.0 (2026-12-11) are GitHub releases of `runpod/terraform-provider-runpod`, but the Terraform Registry still served 2.0.0 as the newest on 2026-12-14, so `init -upgrade` with `= 2.2.0` fails. The labs stay on `= 2.0.0`. The run used the `darwin_arm64` zip from the 2.2.0 release (checksum matched its `SHA256SUMS`) through a `filesystem_mirror` in a CLI config; Terraform 1.17.2, the lab key without GraphQL ([#200](https://github.com/litkhai/runpod-hols/issues/200)). Record: [`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json).
+
+| Step | Result |
+|---|---|
+| 2.0.0 configuration planned on 2.2.0 | `02-pod` and `01-endpoint`: exit code 0, no change |
+| Rename an existing Pod (created on 2.0.0) | Applied in 2.6 s, but the plan also showed `env` changing and **the container restarted**: PID 1 was 21 s old before and 23 s old about 25 s later, and the SSH address changed. The changelog says a rename no longer restarts; a rename on a Pod created by 2.2.0 was not tried |
+| `wait_for_ready = true` added to that Pod | In-place, no restart (PID 1 26 s → 44 s) |
+| New Pod with `wait_for_ready = true` | `apply` took 110.9 s (2.1 s without it) and SSH answered 3 s later, `nvidia-smi` included |
+| `01-endpoint` on 2.2.0 | One `/runsync`: `Hello, Terraform!` in 32.4 s (cold start); `destroy` 5.8 s |
+| Warning on every plan | `API returned status 401` from "the GraphQL shim": the provider reads the deprecated `machine_id` and `volume_encrypted` (Pod) and `users` (endpoint) from GraphQL and reports them as null with a key without GraphQL. Same warning as on 2.0.0; not an error |
+
+The JupyterLab check after the new Pod got 403 for 5 minutes. The probe used Python's default User-Agent, which the proxy may refuse, so this says nothing about Jupyter.
+
 ### Read this first — two blocking issues
 
 <div class="danger" markdown="1">
@@ -214,6 +229,21 @@ Serverless 와 Pod 트랙에서 콘솔로 직접 하던 작업을 선언적으�
 **`apply` 후 SSH 로그인, 2026-11-26** ([#156](https://github.com/litkhai/runpod-hols/issues/156)). EU-RO-1 의 RTX 4090, 시간당 $0.89, 기본 이미지 2.2.0 (18초 전 시도에서는 GPU 4종 모두 재고 없음). `apply` 시작 102초 뒤 `ssh.direct` 가 생겼고, 이 머신의 `~/.ssh/id_ed25519` 로 첫 로그인이 됐다. `nvidia-smi` 는 드라이버 595.112.07 의 RTX 4090 을 보여줬고, torch 2.9.1+cu128 로 CUDA 행렬곱이 돌았다. 이 구성은 키를 보내지 않는다. 컨테이너 PID 1 에 `PUBLIC_KEY` 가 있었고 `authorized_keys` 에 키가 두 개 있었으므로, 계정의 키가 Pod 에 들어간다. 2026-11-24 의 '키가 등록돼 있지 않다'는 기록은 틀렸다. `destroy` 로 Pod 을 지웠고, 전체 109초, 약 USD 0.03.
 
 이 페이지의 나머지는 프로바이더 1.0.8 에 관한 것이며, 10월 실행 기록으로 남겨 둡니다.
+
+### 프로바이더 2.2.0 (2026-12-14)
+
+2.1.0 (2026-12-10) 과 2.2.0 (2026-12-11) 은 `runpod/terraform-provider-runpod` 의 GitHub 릴리스로 나왔지만, 2026-12-14 Terraform Registry 의 최신은 여전히 2.0.0 이라 `= 2.2.0` 으로 `init -upgrade` 하면 실패합니다. 실습은 `= 2.0.0` 을 유지합니다. 실행은 2.2.0 릴리스의 `darwin_arm64` zip (`SHA256SUMS` 와 체크섬 일치) 을 CLI 설정의 `filesystem_mirror` 로 썼고, Terraform 1.17.2, GraphQL 권한 없는 실습 키 ([#200](https://github.com/litkhai/runpod-hols/issues/200)). 기록: [`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json).
+
+| 단계 | 결과 |
+|---|---|
+| 2.0.0 설정을 2.2.0 으로 plan | `02-pod`, `01-endpoint` 모두 종료 코드 0, 변경 없음 |
+| 기존 Pod (2.0.0 으로 생성) 이름 변경 | 2.6초에 적용됐지만 plan 에 `env` 변경도 있었고 **컨테이너가 재시작됐습니다**: PID 1 이 21초였다가 약 25초 뒤 23초, SSH 주소도 바뀜. 변경 기록은 이름 변경이 더 이상 재시작하지 않는다고 합니다. 2.2.0 으로 만든 Pod 의 이름 변경은 해보지 않았습니다 |
+| 그 Pod 에 `wait_for_ready = true` 추가 | 제자리 변경, 재시작 없음 (PID 1 26초 → 44초) |
+| `wait_for_ready = true` 로 새 Pod | `apply` 110.9초 (없을 때 2.1초), 3초 뒤 SSH 와 `nvidia-smi` 응답 |
+| 2.2.0 의 `01-endpoint` | `/runsync` 한 번: 32.4초에 `Hello, Terraform!` (콜드 스타트). `destroy` 5.8초 |
+| 모든 plan 의 경고 | "GraphQL shim" 의 `API returned status 401`: 프로바이더가 폐기 예정인 `machine_id`, `volume_encrypted` (Pod) 와 `users` (엔드포인트) 를 GraphQL 로 읽고, GraphQL 권한 없는 키에서는 null 로 둡니다. 2.0.0 과 같은 경고이며 오류가 아닙니다 |
+
+새 Pod 의 JupyterLab 확인은 5분 동안 403 이었습니다. 확인에 Python 기본 User-Agent 를 써서 프록시가 거절했을 수 있으므로, Jupyter 에 대해서는 아무것도 말해주지 않습니다.
 
 ### 먼저 읽을 것 — 두 가지 차단 이슈
 
@@ -387,6 +417,21 @@ Provider 1.0.8 调用的是 REST v1，Runpod 已于 2026-11-15 停用。两个�
 
 本页其余部分描述的是 provider 1.0.8，作为 10 月运行的记录保留。
 
+### Provider 2.2.0（2026-12-14）
+
+2.1.0（2026-12-10）和 2.2.0（2026-12-11）已作为 `runpod/terraform-provider-runpod` 的 GitHub release 发布，但 2026-12-14 时 Terraform Registry 上最新的仍是 2.0.0，因此用 `= 2.2.0` 执行 `init -upgrade` 会失败。实验继续固定 `= 2.0.0`。本次运行通过 CLI 配置中的 `filesystem_mirror` 使用 2.2.0 release 的 `darwin_arm64` zip（校验和与 `SHA256SUMS` 一致），Terraform 1.17.2，无 GraphQL 权限的实验密钥（[#200](https://github.com/litkhai/runpod-hols/issues/200)）。记录：[`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json)。
+
+| 步骤 | 结果 |
+|---|---|
+| 用 2.2.0 plan 2.0.0 配置 | `02-pod` 和 `01-endpoint`：退出码 0，无变更 |
+| 重命名已有 Pod（由 2.0.0 创建） | 2.6 秒完成，但 plan 中 `env` 也有变化，**容器重启了**：PID 1 运行 21 秒，约 25 秒后变成 23 秒，SSH 地址也变了。变更日志说重命名不再重启；未测试由 2.2.0 创建的 Pod 的重命名 |
+| 给该 Pod 加上 `wait_for_ready = true` | 原地更新，没有重启（PID 1 26 秒 → 44 秒） |
+| 用 `wait_for_ready = true` 新建 Pod | `apply` 用时 110.9 秒（不加时 2.1 秒），3 秒后 SSH 和 `nvidia-smi` 可用 |
+| 2.2.0 上的 `01-endpoint` | 一次 `/runsync`：32.4 秒返回 `Hello, Terraform!`（冷启动）；`destroy` 5.8 秒 |
+| 每次 plan 的警告 | 来自 "GraphQL shim" 的 `API returned status 401`：provider 通过 GraphQL 读取已弃用的 `machine_id`、`volume_encrypted`（Pod）和 `users`（endpoint），密钥无 GraphQL 权限时置为 null。与 2.0.0 相同，不是错误 |
+
+新 Pod 的 JupyterLab 检查 5 分钟内都是 403。探测使用了 Python 默认 User-Agent，可能被代理拒绝，因此不能说明 Jupyter 的状态。
+
 ### 请先阅读——两个阻断性问题
 
 <div class="danger" markdown="1">
@@ -558,6 +603,21 @@ Serverless と Pod のトラックでコンソールから手作業で行うこ�
 **`apply` 後の SSH ログイン、2026-11-26**（[#156](https://github.com/litkhai/runpod-hols/issues/156)）。EU-RO-1 の RTX 4090、$0.89/hr、デフォルトイメージ 2.2.0（18 秒前の試行では 4 種類の GPU すべてで容量なし）。`apply` 開始から 102 秒後に `ssh.direct` が現れ、このマシンの `~/.ssh/id_ed25519` で初回からログインできました。`nvidia-smi` はドライバ 595.112.07 の RTX 4090 を表示し、torch 2.9.1+cu128 で CUDA の行列積が動きました。この構成はキーを送りません。コンテナの PID 1 に `PUBLIC_KEY` があり、`authorized_keys` には 2 本のキーがあったので、アカウントのキーが Pod に入っています。2026-11-24 の「キーが登録されていない」という記録は誤りでした。`destroy` で Pod を削除し、全体で 109 秒、約 USD 0.03。
 
 このページの残りはプロバイダー 1.0.8 についての記述で、10 月の実行の記録として残しています。
+
+### プロバイダー 2.2.0（2026-12-14）
+
+2.1.0（2026-12-10）と 2.2.0（2026-12-11）は `runpod/terraform-provider-runpod` の GitHub リリースとして出ましたが、2026-12-14 時点で Terraform Registry の最新はまだ 2.0.0 で、`= 2.2.0` で `init -upgrade` すると失敗します。ラボは `= 2.0.0` のままです。実行は 2.2.0 リリースの `darwin_arm64` zip（`SHA256SUMS` とチェックサム一致）を CLI 設定の `filesystem_mirror` で使い、Terraform 1.17.2、GraphQL 権限のないラボ用キーで行いました（[#200](https://github.com/litkhai/runpod-hols/issues/200)）。記録：[`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json)。
+
+| 手順 | 結果 |
+|---|---|
+| 2.0.0 の設定を 2.2.0 で plan | `02-pod`、`01-endpoint` ともに終了コード 0、変更なし |
+| 既存 Pod（2.0.0 で作成）の名前変更 | 2.6 秒で適用されましたが、plan に `env` の変更もあり、**コンテナが再起動しました**：PID 1 は 21 秒から約 25 秒後に 23 秒、SSH アドレスも変わりました。変更履歴は名前変更でもう再起動しないとしています。2.2.0 で作った Pod の名前変更は試していません |
+| その Pod に `wait_for_ready = true` を追加 | インプレース更新、再起動なし（PID 1 26 秒 → 44 秒） |
+| `wait_for_ready = true` で新しい Pod | `apply` 110.9 秒（なしでは 2.1 秒）、3 秒後に SSH と `nvidia-smi` が応答 |
+| 2.2.0 での `01-endpoint` | `/runsync` 1 回：32.4 秒で `Hello, Terraform!`（コールドスタート）。`destroy` 5.8 秒 |
+| すべての plan での警告 | "GraphQL shim" からの `API returned status 401`：プロバイダーは非推奨の `machine_id`、`volume_encrypted`（Pod）と `users`（endpoint）を GraphQL で読み、GraphQL 権限のないキーでは null にします。2.0.0 と同じ警告で、エラーではありません |
+
+新しい Pod の JupyterLab 確認は 5 分間 403 でした。確認に Python の既定 User-Agent を使ったためプロキシが拒否した可能性があり、Jupyter については何も言えません。
 
 ### 最初に読んでください：2 つのブロッキング問題
 
