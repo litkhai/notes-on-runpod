@@ -1,0 +1,142 @@
+{
+ "issue": 199,
+ "image": "runpod/worker-v1-vllm:v2.33.0",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "responses": {
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "s": 0.96,
+  "json": {
+   "background": false,
+   "created_at": 1797254397,
+   "ec_transfer_params": null,
+   "frequency_penalty": 0,
+   "id": "resp_b2e2d84e835cb8d0",
+   "incomplete_details": null,
+   "input_messages": null,
+   "instructions": null,
+   "kv_transfer_params": null,
+   "max_output_tokens": 60,
+   "max_tool_calls": null,
+   "metadata": null,
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "object": "response",
+   "output": [
+    {
+     "content": [
+      {
+       "annotations": [],
+       "logprobs": null,
+       "text": "RunPod Serverless is an AI-powered model serving platform that allows developers to quickly deploy and scale machine learning models at edge devices for real-time applications.",
+       "type": "output_text"
+      }
+     ],
+     "id": "msg_a1c19fc985c79cfc",
+     "phase": null,
+     "role": "assistant",
+     "status": "completed",
+     "type": "message"
+    }
+   ],
+   "output_messages": null,
+   "parallel_tool_calls": true,
+   "presence_penalty": 0,
+   "previous_response_id": null,
+   "prompt": null,
+   "prompt_cache_key": null,
+   "prompt_cache_options": null,
+   "prompt_cache_retention": null,
+   "reasoning": null,
+   "safety_identifier": null,
+   "service_tier": "auto",
+   "status": "completed",
+   "temperature": 0.7,
+   "text": null,
+   "tool_choice": "none",
+   "tools": [],
+   "top_logprobs": null,
+   "top_p": 0.8,
+   "truncation": "disabled",
+   "usage": {
+    "input_tokens": 40,
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_per_turn": [],
+     "input_tokens_per_turn": []
+    },
+    "output_tokens": 31,
+    "output_tokens_details": {
+     "output_tokens_per_turn": [],
+     "reasoning_tokens": 0,
+     "tool_output_tokens": 0,
+     "tool_output_tokens_per_turn": []
+    },
+    "total_tokens": 71
+   },
+   "user": null
+  }
+ },
+ "responses_stream": {
+  "status": 200,
+  "content_type": "text/event-stream",
+  "s": 1.16,
+  "first_line_s": 0.57,
+  "lines": 76,
+  "head": "event: response.created\ndata: {\"response\":{\"id\":\"resp_85040a81fbd6a655\",\"created_at\":1797254398,\"incomplete_details\":null,\"instructions\":null,\"metadata\":null,\"model\":\"Qwen/Qwen2.5-1.5B-Instruct\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"temperature\":0.7,\"tool_choice\":\"none\",\"tools\":[],\"top_p\":0.8,\"background\":false,\"max_output_tokens\":60,\"max_tool_calls\":null,\"previous_response_i",
+  "tail": "data: {\"response\":{\"id\":\"resp_85040a81fbd6a655\",\"created_at\":1797254398,\"incomplete_details\":null,\"instructions\":null,\"metadata\":null,\"model\":\"Qwen/Qwen2.5-1.5B-Instruct\",\"object\":\"response\",\"output\":"
+ },
+ "messages": {
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "s": 1.0,
+  "json": {
+   "content": [
+    {
+     "text": "RunPod Serverless is an AI-powered model serving platform that allows developers to easily deploy and use state-of-the-art machine learning models without the need for complex infrastructure management.",
+     "type": "text"
+    }
+   ],
+   "id": "chatcmpl-a50e91209296b310",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "role": "assistant",
+   "stop_reason": "end_turn",
+   "type": "message",
+   "usage": {
+    "input_tokens": 40,
+    "output_tokens": 35
+   }
+  }
+ },
+ "messages_system": {
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "s": 0.86,
+  "json": {
+   "content": [
+    {
+     "text": "blue",
+     "type": "text"
+    }
+   ],
+   "id": "chatcmpl-b02c5e2ed3b0a2c5",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "role": "assistant",
+   "stop_reason": "end_turn",
+   "type": "message",
+   "usage": {
+    "input_tokens": 29,
+    "output_tokens": 2
+   }
+  }
+ },
+ "messages_stream": {
+  "status": 200,
+  "content_type": "text/event-stream",
+  "s": 1.03,
+  "first_line_s": 0.68,
+  "lines": 68,
+  "head": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-81905fbb1b99fa74\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"Qwen/Qwen2.5-1.5B-Instruct\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":40,\"output_tokens\":0}}}\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":0}",
+  "tail": "data: {\"type\":\"message_stop\"}"
+ }
+}
