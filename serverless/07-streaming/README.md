@@ -78,6 +78,10 @@ Same runs, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, in
 
 Each `yield` cost 25–110 ms depending on the worker's host; 45–55 ms on 2026-11-07 and 11-25 was one point in that range.
 
+### Re-run on SDK 2.5.0 (2026-12-14)
+
+Same runs, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/runpod-hols/issues/198)); `results/sdk2.5.0_*.json`. Warm first chunk 1.08–1.15 s and 0.72–0.85 s. Handler time 13.3–13.6 s for 20 × 0.5 s and **39.0–39.5 s for 200 × 20 ms** — about 175 ms per `yield`, above the 25–110 ms of 2026-12-10. One worker, no control run, so this is not separated from the host.
+
 ---
 
 ## 한국어
@@ -153,3 +157,7 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 | 2.4.1 | `cpu3c` | 24.1–25.8초 |
 
 `yield` 한 번의 비용은 워커 호스트에 따라 25–110 ms 였다. 2026-11-07 과 11-25 의 45–55 ms 는 그 범위의 한 점이었다.
+
+### SDK 2.5.0 재실행 (2026-12-14)
+
+같은 실행, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). `results/sdk2.5.0_*.json`. 웜 상태 첫 청크 1.08–1.15초, 0.72–0.85초. 핸들러 시간은 20 × 0.5초에 13.3–13.6초, **200 × 20 ms 에 39.0–39.5초** — `yield` 한 번에 약 175 ms 로 2026-12-10 의 25–110 ms 보다 크다. 워커 하나, 대조 실행 없음이라 호스트 영향과 구분하지 못했다.

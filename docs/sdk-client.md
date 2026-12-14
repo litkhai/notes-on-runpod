@@ -171,6 +171,19 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 - **`run_sync` still raises `requests.exceptions.ReadTimeout`** when the job outlasts the timeout: the POST to `/runsync` waits for the result, so the HTTP read times out before the polling budget does. Catch both.
 - Not exercised: `{"input": {}}` with an empty dict (the probe cannot tell it from `{}`), and `AsyncioEndpoint`. The cancelled job had produced no chunk yet when it was cancelled.
 
+### From 2.4.1 to 2.5.0
+
+2.5.0 reached PyPI on 2026-12-11. It needs Python 3.11 or newer and adds CLI commands; `endpoint/runner.py` differs from 2.4.1 only in type annotations. Run on 2026-12-14 ([#198](https://github.com/litkhai/runpod-hols/issues/198)); results in `sdk/results/client_2.5.0.json`.
+
+| | 2.5.0 |
+|---|---|
+| Client calls of 2026-12-10 | Same results as 2.4.1: retries on `https://`, `stream()` ends on `CANCELLED`, `{"input": …}` sent as is, `run_sync(timeout=5)` raises `requests` `ReadTimeout` |
+| `job.output(timeout=4)` on a 20 s job | `ConnectionError` after about 35 s, six times out of six, **with 2.4.1 too** on the same day; 2.4.1 raised `TimeoutError` after 4.5 s on 2026-12-10. Not a 2.5.0 change; the cause was not found |
+| `rp template list` | Works with a key without GraphQL |
+| `rp datacenter list`, `rp account` | `Unauthorized` with a key without GraphQL: both call GraphQL (`run_graphql_query` in `rp_cli/datacenter.py` and `rp_cli/user.py`) |
+
+The labs keep `runpod~=2.4.0`, which does not select 2.5.0.
+
 ### REST v1 to v2
 
 The labs that call the REST API directly moved to REST v2 on 2026-11-24 ([#101](https://github.com/litkhai/runpod-hols/issues/101)). REST v1 at `rest.runpod.io` was retired on 2026-11-15; its host no longer resolves. Field names below are from the [v2 spec](https://api.runpod.io/v2/openapi.json) (75 paths, read 2026-11-24).
@@ -408,6 +421,19 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 
 - **`run_sync` 는 작업이 제한 시간을 넘기면 여전히 `requests.exceptions.ReadTimeout` 을 냅니다.** `/runsync` POST 가 결과를 기다리므로 폴링 예산보다 HTTP 읽기 제한이 먼저 끝납니다. 둘 다 잡으세요.
 - 확인하지 못한 것: 빈 dict 의 `{"input": {}}` (프로브가 `{}` 와 구별하지 못함), `AsyncioEndpoint`. 취소한 작업은 취소될 때까지 청크를 하나도 만들지 않았습니다.
+
+### 2.4.1 에서 2.5.0 으로
+
+2.5.0 은 2026-12-11 에 PyPI 에 올라왔습니다. Python 3.11 이상이 필요하고 CLI 명령이 늘었습니다. `endpoint/runner.py` 는 2.4.1 과 타입 표기만 다릅니다. 2026-12-14 에 실행했습니다 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). 결과는 `sdk/results/client_2.5.0.json`.
+
+| | 2.5.0 |
+|---|---|
+| 2026-12-10 의 클라이언트 호출 | 2.4.1 과 같음: `https://` 재시도, `CANCELLED` 에서 `stream()` 종료, `{"input": …}` 그대로 보냄, `run_sync(timeout=5)` 는 `requests` `ReadTimeout` |
+| 20초 작업에 `job.output(timeout=4)` | 약 35초 뒤 `ConnectionError`, 여섯 번 모두. **같은 날 2.4.1 도 같았습니다.** 2026-12-10 에는 2.4.1 이 4.5초에 `TimeoutError`. 2.5.0 의 변화가 아니며 원인은 찾지 못했습니다 |
+| `rp template list` | GraphQL 권한 없는 키로 동작 |
+| `rp datacenter list`, `rp account` | GraphQL 권한 없는 키로는 `Unauthorized`: 둘 다 GraphQL 을 부릅니다 (`rp_cli/datacenter.py`, `rp_cli/user.py` 의 `run_graphql_query`) |
+
+실습은 `runpod~=2.4.0` 을 그대로 두며, 이 범위는 2.5.0 을 고르지 않습니다.
 
 ### REST v1 에서 v2 로
 
@@ -647,6 +673,19 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 - **任务超时后 `run_sync` 仍抛出 `requests.exceptions.ReadTimeout`**：`/runsync` 的 POST 会等待结果，HTTP 读取超时先于轮询预算到期。两者都要捕获。
 - 未验证：空字典的 `{"input": {}}`（探针无法与 `{}` 区分）以及 `AsyncioEndpoint`。被取消的任务在取消前尚未产生任何分块。
 
+### 从 2.4.1 到 2.5.0
+
+2.5.0 于 2026-12-11 发布到 PyPI。需要 Python 3.11 或更高版本，并新增 CLI 命令；`endpoint/runner.py` 与 2.4.1 仅类型注解不同。2026-12-14 运行（[#198](https://github.com/litkhai/runpod-hols/issues/198)）；结果见 `sdk/results/client_2.5.0.json`。
+
+| | 2.5.0 |
+|---|---|
+| 2026-12-10 的客户端调用 | 与 2.4.1 相同：`https://` 重试、`stream()` 在 `CANCELLED` 时结束、`{"input": …}` 原样发送、`run_sync(timeout=5)` 抛出 `requests` `ReadTimeout` |
+| 20 秒任务上 `job.output(timeout=4)` | 约 35 秒后 `ConnectionError`，六次全部如此，**同一天 2.4.1 也一样**；2026-12-10 时 2.4.1 在 4.5 秒抛出 `TimeoutError`。并非 2.5.0 的变化，原因未查明 |
+| `rp template list` | 无 GraphQL 权限的密钥可用 |
+| `rp datacenter list`、`rp account` | 无 GraphQL 权限的密钥返回 `Unauthorized`：两者都调用 GraphQL（`rp_cli/datacenter.py` 和 `rp_cli/user.py` 中的 `run_graphql_query`） |
+
+实验仍保留 `runpod~=2.4.0`，该范围不会选中 2.5.0。
+
 ### 从 REST v1 到 v2
 
 直接调用 REST API 的实验已于 2026-11-24 迁移到 REST v2（[#101](https://github.com/litkhai/runpod-hols/issues/101)）。`rest.runpod.io` 上的 REST v1 已于 2026-11-15 停用，该主机已无法解析。下列字段名来自 [v2 规范](https://api.runpod.io/v2/openapi.json)（75 个路径，2026-11-24 读取）。
@@ -884,6 +923,19 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 
 - **ジョブがタイムアウトを超えると、`run_sync` は今も `requests.exceptions.ReadTimeout` を出します。** `/runsync` の POST が結果を待つため、ポーリングの予算より先に HTTP の読み取りがタイムアウトします。両方を捕捉してください。
 - 未確認：空の dict の `{"input": {}}`（プローブでは `{}` と区別できない）と `AsyncioEndpoint`。キャンセルしたジョブは、キャンセルまでにチャンクを 1 つも出していませんでした。
+
+### 2.4.1 から 2.5.0 へ
+
+2.5.0 は 2026-12-11 に PyPI に公開されました。Python 3.11 以上が必要で、CLI コマンドが増えました。`endpoint/runner.py` は 2.4.1 と型注釈しか違いません。2026-12-14 に実行しました（[#198](https://github.com/litkhai/runpod-hols/issues/198)）。結果は `sdk/results/client_2.5.0.json`。
+
+| | 2.5.0 |
+|---|---|
+| 2026-12-10 のクライアント呼び出し | 2.4.1 と同じ：`https://` のリトライ、`CANCELLED` で `stream()` が終了、`{"input": …}` はそのまま送信、`run_sync(timeout=5)` は `requests` の `ReadTimeout` |
+| 20 秒のジョブで `job.output(timeout=4)` | 約 35 秒後に `ConnectionError`、6 回すべて。**同じ日に 2.4.1 も同じでした**。2026-12-10 には 2.4.1 が 4.5 秒で `TimeoutError`。2.5.0 の変更ではなく、原因はわかっていません |
+| `rp template list` | GraphQL 権限のないキーで動作 |
+| `rp datacenter list`、`rp account` | GraphQL 権限のないキーでは `Unauthorized`：どちらも GraphQL を呼びます（`rp_cli/datacenter.py` と `rp_cli/user.py` の `run_graphql_query`） |
+
+ラボは `runpod~=2.4.0` のままで、この範囲は 2.5.0 を選びません。
 
 ### REST v1 から v2 へ
 

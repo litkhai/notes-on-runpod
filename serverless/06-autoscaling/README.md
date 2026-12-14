@@ -82,6 +82,10 @@ The same 50 jobs of 2 s, with the probe worker (`handler.py` unchanged) on `runp
 - **A concurrency-1 worker started its next 2 s job every 2.23 s** (median, 2.19–2.30 s), as on 2.4.0 (2.33 s).
 - The two-worker ceiling of 2026-11-25 did not recur.
 
+### Re-run on SDK 2.5.0 (2026-12-14)
+
+Same 50 jobs, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/runpod-hols/issues/198)); `results/sdk2.5.0_queue_delay_c1.json`. Finished in 65.1 s on four workers (18, 17, 13 and 2 jobs), `delayTime` 21.7–60.4 s (cold start); next 2 s job every 2.24 s (median), as on 2.4.1.
+
 ---
 
 ## 한국어
@@ -161,3 +165,7 @@ python3 burst.py <id> --jobs 50 --seconds 2 --label request_count25_c4 --out res
 - **60.5초**에 끝났다. 워커 네 개가 작업을 받았고 (17, 15, 11, 7개), 최대 다섯 개가 실행 중이었다. `delayTime` 19.2–54.2초: 준비된 워커가 이미 내려가 있어 버스트가 콜드로 시작했다.
 - **동시성 1 워커는 다음 2초 작업을 2.23초마다 시작했다** (중앙값, 2.19–2.30초). 2.4.0 (2.33초) 과 같다.
 - 2026-11-25 의 워커 2개 한계는 다시 나타나지 않았다.
+
+### SDK 2.5.0 재실행 (2026-12-14)
+
+같은 작업 50개, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). `results/sdk2.5.0_queue_delay_c1.json`. 워커 네 개 (작업 18, 17, 13, 2개) 로 65.1초에 끝났고, `delayTime` 21.7–60.4초 (콜드 스타트). 다음 2초 작업은 2.24초마다 (중앙값) 시작해 2.4.1 과 같다.

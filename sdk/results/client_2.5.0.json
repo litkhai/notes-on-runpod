@@ -1,0 +1,169 @@
+{
+ "client_2.5.0": {
+  "version": "2.5.0",
+  "retry_adapter": {
+   "ok": true,
+   "s": 0.0,
+   "value": {
+    "http://": "HTTPAdapter:5",
+    "https://": "HTTPAdapter:5"
+   }
+  },
+  "warm": {
+   "ok": true,
+   "s": 0.92,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1797254575.644,
+    "tag": "warm",
+    "worker_id": "b9gzfmc4nvla73",
+    "worker_uptime_s": 232.78
+   }
+  },
+  "wrap_input_key": {
+   "ok": true,
+   "s": 0.79,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1797254576.428,
+    "tag": "wrapped-by-me",
+    "worker_id": "b9gzfmc4nvla73",
+    "worker_uptime_s": 233.56
+   }
+  },
+  "wrap_plain": {
+   "ok": true,
+   "s": 0.87,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1797254577.227,
+    "tag": "plain",
+    "worker_id": "b9gzfmc4nvla73",
+    "worker_uptime_s": 234.36
+   }
+  },
+  "run_sync_timeout_5_on_20s": {
+   "ok": false,
+   "s": 5.0,
+   "error": "ReadTimeout: HTTPSConnectionPool(host='api.runpod.ai', port=443): Read timed out. (read timeout=5)"
+  },
+  "output_timeout_4_on_20s": {
+   "ok": false,
+   "s": 35.73,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.runpod.ai', port=443): Max retries exceeded with url: /v2/z70pbnzuvp3k2r/status/a389ff49-cb0f-4917-8bf4-5133f784303d-e1 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(h"
+  },
+  "stream_on_cancelled": {
+   "ok": true,
+   "s": 11.81,
+   "value": {
+    "stream_returned": true,
+    "chunks": 0,
+    "status_after": "CANCELLED"
+   }
+  }
+ },
+ "output_timeout_retest": [
+  {
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.runpod.ai', port=443): Max retries exceeded with url: /v2/ji4uqexbf03mfl/status/5810b771-b",
+   "chain": [
+    "ConnectionError",
+    "MaxRetryError",
+    "ReadTimeoutError",
+    "TimeoutError"
+   ],
+   "v": "2.4.1",
+   "try": 0,
+   "s": 34.95
+  },
+  {
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.runpod.ai', port=443): Max retries exceeded with url: /v2/ji4uqexbf03mfl/status/a5f23e21-2",
+   "chain": [
+    "ConnectionError",
+    "MaxRetryError",
+    "ReadTimeoutError",
+    "TimeoutError"
+   ],
+   "v": "2.5.0",
+   "try": 0,
+   "s": 34.8
+  },
+  {
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.runpod.ai', port=443): Max retries exceeded with url: /v2/ji4uqexbf03mfl/status/fa0f55ea-c",
+   "chain": [
+    "ConnectionError",
+    "MaxRetryError",
+    "ReadTimeoutError",
+    "TimeoutError"
+   ],
+   "v": "2.4.1",
+   "try": 0,
+   "s": 35.06
+  },
+  {
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.runpod.ai', port=443): Max retries exceeded with url: /v2/ji4uqexbf03mfl/status/1ad0beeb-5",
+   "chain": [
+    "ConnectionError",
+    "MaxRetryError",
+    "ReadTimeoutError",
+    "TimeoutError"
+   ],
+   "v": "2.5.0",
+   "try": 0,
+   "s": 34.43
+  },
+  {
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.runpod.ai', port=443): Max retries exceeded with url: /v2/ji4uqexbf03mfl/status/4278ee25-f",
+   "chain": [
+    "ConnectionError",
+    "MaxRetryError",
+    "ReadTimeoutError",
+    "TimeoutError"
+   ],
+   "v": "2.4.1",
+   "try": 0,
+   "s": 35.41
+  },
+  {
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='api.runpod.ai', port=443): Max retries exceeded with url: /v2/ji4uqexbf03mfl/status/d7ec4c72-2",
+   "chain": [
+    "ConnectionError",
+    "MaxRetryError",
+    "ReadTimeoutError",
+    "TimeoutError"
+   ],
+   "v": "2.5.0",
+   "try": 0,
+   "s": 35.38
+  }
+ ],
+ "cli_2.5.0": {
+  "datacenter_list": {
+   "rc": 1,
+   "first_line": "Error: Unauthorized request, please check your API key."
+  },
+  "template_list": {
+   "rc": 0,
+   "first_line": "ID          NAME         IMAGE                          SERVERLESS  PUBLIC"
+  },
+  "account_balance": {
+   "rc": 1,
+   "first_line": "Error: Unauthorized request, please check your API key."
+  },
+  "account_info": {
+   "rc": 1,
+   "first_line": "Error: Unauthorized request, please check your API key."
+  }
+ }
+}

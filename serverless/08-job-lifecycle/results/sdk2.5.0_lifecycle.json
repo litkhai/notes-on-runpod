@@ -1,0 +1,306 @@
+{
+ "runsync_short": {
+  "wall_s": 26.0,
+  "resp": {
+   "delayTime": 24350,
+   "executionTime": 1220,
+   "id": "sync-926684d9-abc9-49fa-96ce-01a2a2855d22-e1",
+   "output": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 1.001,
+    "started_at": 1797254263.418,
+    "tag": null,
+    "worker_id": "b9gzfmc4nvla73",
+    "worker_uptime_s": 1.68
+   },
+   "status": "COMPLETED",
+   "workerId": "b9gzfmc4nvla73"
+  }
+ },
+ "error_output": [
+  {
+   "t": 26.76,
+   "status": "IN_PROGRESS",
+   "resp": {
+    "delayTime": 91,
+    "id": "c0ee6065-6371-4f4e-8e8c-a389d451702f-e1",
+    "status": "IN_PROGRESS",
+    "workerId": "b9gzfmc4nvla73"
+   }
+  },
+  {
+   "t": 28.09,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 91,
+    "error": "reported in the output, not raised",
+    "executionTime": 399,
+    "id": "c0ee6065-6371-4f4e-8e8c-a389d451702f-e1",
+    "status": "FAILED",
+    "workerId": "b9gzfmc4nvla73"
+   }
+  }
+ ],
+ "fail": [
+  {
+   "t": 28.8,
+   "status": "IN_PROGRESS",
+   "resp": {
+    "delayTime": 88,
+    "id": "dcbf269b-aa63-4104-928b-bff77c31dc59-e2",
+    "status": "IN_PROGRESS",
+    "workerId": "b9gzfmc4nvla73"
+   }
+  },
+  {
+   "t": 30.1,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 88,
+    "error": "{\"error_type\": \"<class 'RuntimeError'>\", \"error_message\": \"asked to fail\", \"error_traceback\": \"Traceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/site-packages/runpod/serverless/modules/rp_job.py\\\", line 297, in run_job\\n    await handler_return\\n  File \\\"/app/handler.py\\\", line 38, in plain\\n    raise RuntimeError(\\\"asked to fail\\\")\\nRuntimeError: asked to fail\\n\", \"hostname\": \"b9gzfmc4nvla73-64411e9c\", \"worker_id\": \"b9gzfmc4nvla73\", \"runpod_version\": \"2.5.0\"}",
+    "executionTime": 395,
+    "id": "dcbf269b-aa63-4104-928b-bff77c31dc59-e2",
+    "status": "FAILED",
+    "workerId": "b9gzfmc4nvla73"
+   }
+  }
+ ],
+ "retry": {
+  "first": {
+   "t": 32.11,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 95,
+    "error": "{\"error_type\": \"<class 'RuntimeError'>\", \"error_message\": \"asked to fail\", \"error_traceback\": \"Traceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/site-packages/runpod/serverless/modules/rp_job.py\\\", line 297, in run_job\\n    await handler_return\\n  File \\\"/app/handler.py\\\", line 38, in plain\\n    raise RuntimeError(\\\"asked to fail\\\")\\nRuntimeError: asked to fail\\n\", \"hostname\": \"b9gzfmc4nvla73-64411e9c\", \"worker_id\": \"b9gzfmc4nvla73\", \"runpod_version\": \"2.5.0\"}",
+    "executionTime": 393,
+    "id": "463b69f7-bdfd-4781-b306-07ad4da17cfe-e2",
+    "status": "FAILED",
+    "workerId": "b9gzfmc4nvla73"
+   }
+  },
+  "retry": {
+   "id": "463b69f7-bdfd-4781-b306-07ad4da17cfe-e2",
+   "status": "IN_QUEUE"
+  },
+  "after": [
+   {
+    "t": 32.81,
+    "status": "IN_PROGRESS",
+    "resp": {
+     "delayTime": 2107,
+     "id": "463b69f7-bdfd-4781-b306-07ad4da17cfe-e2",
+     "retries": 1,
+     "status": "IN_PROGRESS",
+     "workerId": "b9gzfmc4nvla73"
+    }
+   },
+   {
+    "t": 34.1,
+    "status": "FAILED",
+    "resp": {
+     "delayTime": 2107,
+     "error": "{\"error_type\": \"<class 'RuntimeError'>\", \"error_message\": \"asked to fail\", \"error_traceback\": \"Traceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/site-packages/runpod/serverless/modules/rp_job.py\\\", line 297, in run_job\\n    await handler_return\\n  File \\\"/app/handler.py\\\", line 38, in plain\\n    raise RuntimeError(\\\"asked to fail\\\")\\nRuntimeError: asked to fail\\n\", \"hostname\": \"b9gzfmc4nvla73-64411e9c\", \"worker_id\": \"b9gzfmc4nvla73\", \"runpod_version\": \"2.5.0\"}",
+     "executionTime": 392,
+     "id": "463b69f7-bdfd-4781-b306-07ad4da17cfe-e2",
+     "retries": 1,
+     "status": "FAILED",
+     "workerId": "b9gzfmc4nvla73"
+    }
+   }
+  ]
+ },
+ "cancel_running": {
+  "before": [
+   {
+    "t": 34.81,
+    "status": "IN_PROGRESS",
+    "resp": {
+     "delayTime": 90,
+     "id": "9f7e148a-e095-4a1a-ad47-896a963634b2-e2",
+     "status": "IN_PROGRESS",
+     "workerId": "b9gzfmc4nvla73"
+    }
+   }
+  ],
+  "cancel": {
+   "delayTime": 90,
+   "executionTime": 21154,
+   "id": "9f7e148a-e095-4a1a-ad47-896a963634b2-e2",
+   "status": "CANCELLED",
+   "workerId": "b9gzfmc4nvla73"
+  },
+  "after": [
+   {
+    "t": 56.17,
+    "status": "CANCELLED",
+    "resp": {
+     "delayTime": 90,
+     "executionTime": 21154,
+     "id": "9f7e148a-e095-4a1a-ad47-896a963634b2-e2",
+     "status": "CANCELLED",
+     "workerId": "b9gzfmc4nvla73"
+    }
+   }
+  ],
+  "later": {
+   "delayTime": 90,
+   "executionTime": 21154,
+   "id": "9f7e148a-e095-4a1a-ad47-896a963634b2-e2",
+   "status": "CANCELLED",
+   "workerId": "b9gzfmc4nvla73"
+  }
+ },
+ "execution_timeout": [
+  {
+   "t": 57.17,
+   "status": "IN_PROGRESS",
+   "resp": {
+    "delayTime": 96,
+    "id": "c827d022-d629-4670-a494-ea3729177311-e1",
+    "status": "IN_PROGRESS",
+    "workerId": "b9gzfmc4nvla73"
+   }
+  },
+  {
+   "t": 62.35,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 96,
+    "error": "executionTimeout exceeded",
+    "executionTime": 5329,
+    "id": "c827d022-d629-4670-a494-ea3729177311-e1",
+    "status": "FAILED",
+    "workerId": "b9gzfmc4nvla73"
+   }
+  }
+ ],
+ "cancel_queued_and_purge": {
+  "queued_before": {
+   "9447da87-53aa-418f-bfc0-a8b61dca7a64-e1": "IN_QUEUE",
+   "5b4c041d-af78-464b-a1a8-574808a5305d-e2": "IN_QUEUE",
+   "15933b6a-cca7-4498-9e65-24e3dd8243f6-e2": "IN_QUEUE",
+   "fd2a5357-01e6-47ef-bbf4-3b8945c51ee2-e2": "IN_QUEUE"
+  },
+  "cancel_first": {
+   "id": "9447da87-53aa-418f-bfc0-a8b61dca7a64-e1",
+   "status": "CANCELLED"
+  },
+  "purge": {
+   "removed": 12,
+   "status": "completed"
+  },
+  "after": {
+   "9447da87-53aa-418f-bfc0-a8b61dca7a64-e1": "CANCELLED",
+   "5b4c041d-af78-464b-a1a8-574808a5305d-e2": null,
+   "15933b6a-cca7-4498-9e65-24e3dd8243f6-e2": null,
+   "fd2a5357-01e6-47ef-bbf4-3b8945c51ee2-e2": null
+  },
+  "health_after_purge": {
+   "jobs": {
+    "completed": 2,
+    "failed": 5,
+    "inProgress": 3,
+    "inQueue": 0,
+    "retried": 1
+   },
+   "workers": {
+    "idle": 1,
+    "initializing": 0,
+    "ready": 1,
+    "running": 1,
+    "throttled": 0,
+    "unhealthy": 0
+   }
+  },
+  "fill_final": {
+   "287e7c09-e99f-4d09-a995-4f18fa72f1c7-e1": "COMPLETED",
+   "ba25e3d7-1023-4f9a-a726-955b86f4e093-e2": "COMPLETED",
+   "adf67390-2d6c-4a15-9161-28afd5eba331-e2": "COMPLETED",
+   "e7f8125b-f740-4c8d-a263-8c42efcf7721-e1": null,
+   "23c81603-e3b2-498d-9c89-bcec2f8660f2-e2": null,
+   "b421a7e8-e75d-48d2-9da6-c1eef2786102-e2": null,
+   "01a52d74-d595-4e35-8cad-c03b095fea21-e1": null,
+   "52e81fac-3849-42d6-9599-c7ba17f103f2-e2": null,
+   "5b0423ef-8929-465f-b41a-9eb65ea5b609-e2": null,
+   "946c7f04-ff5d-454a-9039-1af8ea67cb1d-e1": null,
+   "d0e7b8a5-58c2-4d0c-aa1e-322af23075e3-e1": null,
+   "d3aef601-78eb-4f0d-ae68-f21f444843fb-e1": null
+  }
+ },
+ "ttl": {
+  "ttl_job": [
+   {
+    "t": 155.11,
+    "status": "IN_QUEUE",
+    "resp": {
+     "id": "a11bb785-e22e-4376-a8ca-e69f4cd2fd7e-e1",
+     "status": "IN_QUEUE"
+    }
+   },
+   {
+    "t": 164.86,
+    "status": null,
+    "resp": {
+     "http_error": 404,
+     "body": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"job not found\"}"
+    }
+   }
+  ],
+  "fill_final": [
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED"
+  ]
+ },
+ "runsync_long": {
+  "wall_s": 90.4,
+  "resp": {
+   "delayTime": 113,
+   "id": "sync-031f23b6-e77b-4993-adf3-751a3d79aa3d-e1",
+   "status": "IN_PROGRESS",
+   "workerId": "b9gzfmc4nvla73"
+  },
+  "after": [
+   {
+    "t": 325.37,
+    "status": "IN_PROGRESS",
+    "resp": {
+     "delayTime": 113,
+     "id": "sync-031f23b6-e77b-4993-adf3-751a3d79aa3d-e1",
+     "status": "IN_PROGRESS",
+     "workerId": "b9gzfmc4nvla73"
+    }
+   },
+   {
+    "t": 336.18,
+    "status": "COMPLETED",
+    "resp": {
+     "delayTime": 113,
+     "executionTime": 100198,
+     "id": "sync-031f23b6-e77b-4993-adf3-751a3d79aa3d-e1",
+     "output": {
+      "concurrency": 4,
+      "running_at_start": 1,
+      "slept_s": 100.005,
+      "started_at": 1797254473.674,
+      "tag": null,
+      "worker_id": "b9gzfmc4nvla73",
+      "worker_uptime_s": 230.71
+     },
+     "status": "COMPLETED",
+     "workerId": "b9gzfmc4nvla73"
+    }
+   }
+  ]
+ }
+}
