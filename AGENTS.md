@@ -49,6 +49,14 @@ repeats everything on the pull request.
 - **GitHub builds are console-only.** REST v2 (75 paths on 2026-11-24, 86 on 2026-12-07) reads
   builds (`GET /v2/serverless/{id}/builds`) but none start one; `POST /v2/serverless`
   takes a `templateId` or an image. REST v1 (`rest.runpod.io`) is gone since 2026-11-15.
+- **A provider newer than the registry** (Terraform `runpod/runpod` 2.1.0 and
+  2.2.0 were GitHub releases only on 2026-12-14): verify the release zip against
+  its `SHA256SUMS`, serve it from a `filesystem_mirror` named in a CLI config
+  (`TF_CLI_CONFIG_FILE`), and fail the script when `init -upgrade` fails — the
+  first run kept going on the old provider and every later step failed.
+- **Scratch venvs under `/private/tmp` disappear.** macOS cleanup emptied one
+  between two runs on 2026-12-14. Rebuild a version-specific venv before each
+  run; keep results in the repository as soon as a run ends.
 - **Repo doc and site page are separate files** — `sdk/worker.md` and
   `docs/sdk-worker.md`. Change both. A verification pass caught `VolumeCache`
   living only in the repo copy while the site page linked to it.
