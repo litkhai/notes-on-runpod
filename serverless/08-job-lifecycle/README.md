@@ -69,6 +69,10 @@ Every case, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, i
 - Cancelling a running job: `CANCELLED` with `executionTime` 21.5 s (21.4 s); `/runsync` of a long job still gave up at 90.5 s with `IN_PROGRESS`; the TTL job was 404 about 10 s after submission.
 - Short `/runsync` on a starting worker: 31.7 s, of which 29.9 s waiting. Installing the SDK at start lengthens a cold start; a built image would not.
 
+### Re-run on SDK 2.5.0 (2026-12-14)
+
+Every case, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/runpod-hols/issues/198)); `results/sdk2.5.0_lifecycle.json`. Each case ended in the same status as on 2.4.1; `runpod_version` `2.5.0` in the error JSON. Execution timeout of 5 s: `FAILED` at `executionTime` 5.3 s (8.5 s on 2.4.1). Cancel of a running job: 21.2 s. `/runsync` of a long job: `IN_PROGRESS` at 90.4 s. TTL job 404 about 10 s after submission.
+
 ---
 
 ## 한국어
@@ -135,3 +139,7 @@ python3 lifecycle.py <endpoint_id> --out results/lifecycle.json
 - 5초 실행 시간 제한: `executionTime` 8.5초에 `FAILED` (2.4.0 에서 9.2초).
 - 실행 중인 작업 취소: `executionTime` 21.5초에 `CANCELLED` (21.4초). 긴 작업의 `/runsync` 는 여전히 90.5초에 `IN_PROGRESS` 로 포기했고, TTL 작업은 제출 약 10초 뒤 404.
 - 기동 중인 워커에서 짧은 `/runsync`: 31.7초, 그중 대기 29.9초. 시작할 때 SDK 를 설치해서 콜드 스타트가 길어졌다. 빌드한 이미지라면 그렇지 않다.
+
+### SDK 2.5.0 재실행 (2026-12-14)
+
+모든 경우, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). `results/sdk2.5.0_lifecycle.json`. 모든 경우가 2.4.1 과 같은 상태로 끝났고, 오류 JSON 의 `runpod_version` 은 `2.5.0`. 5초 실행 시간 제한: `executionTime` 5.3초에 `FAILED` (2.4.1 에서 8.5초). 실행 중 작업 취소: 21.2초. 긴 작업의 `/runsync`: 90.4초에 `IN_PROGRESS`. TTL 작업은 제출 약 10초 뒤 404.
