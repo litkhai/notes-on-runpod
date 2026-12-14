@@ -14,7 +14,7 @@
 
 | | Lab 02 | Lab 03 |
 |---|---|---|
-| Worker code | Your `handler.py`, built from GitHub | None — `runpod/worker-v1-vllm:v2.32.2` from Docker Hub (v2.32.0 until 2026-12-07, v2.30.2 until 2026-11-26) |
+| Worker code | Your `handler.py`, built from GitHub | None — `runpod/worker-v1-vllm:v2.33.0` from Docker Hub (v2.32.2 until 2026-12-14, v2.32.0 until 2026-12-07, v2.30.2 until 2026-11-26) |
 | Deploy | Console (GitHub builds are console-only) | `deploy.py`, REST API |
 | Client | `runsync` with Runpod's job format | OpenAI SDK against `/openai/v1` |
 | Serving | transformers, one request at a time | vLLM, continuous batching |
@@ -158,6 +158,20 @@ The first `chat.py` run answered; no retry was needed.
 
 FlashBoot made no difference here: the cold start with it off was the shortest of the three. One worker and one model, so this says nothing general. During the waits the workers list also showed other workers `IDLE` or `INITIALIZING` (an RTX 4090 in EU-RO-1, an RTX PRO 6000 MIG slice in US-WA-1) although `workers.max` was 1, and after each idle period the serving worker stayed listed as `THROTTLED` or `IDLE` rather than leaving the list. Endpoint and template deleted at once; `currentSpendPerHr` 0.
 
+### worker-vllm v2.33.0 (2026-12-14)
+
+`deploy.py`, `chat.py`, the Responses and Anthropic Messages requests of 2026-11-27, `chat.py` again, then `teardown.py`, on `runpod/worker-v1-vllm:v2.33.0` (2026-12-10, vLLM 0.35.0; Runpod SDK 2.4.0 per the release notes, unchanged since v2.32.1), same model and pools, FlashBoot on ([#199](https://github.com/litkhai/runpod-hols/issues/199)). Record: [`results/routes_2026-12-14.json`](./results/routes_2026-12-14.json).
+
+| Step | Result |
+|---|---|
+| `chat.py` models | Listed after 253 s, including the cold start (167 s on 2026-11-27) |
+| Chat | 1.1 s, 40 + 20 tokens |
+| Stream | First token 0.67 s |
+| `POST /openai/v1/responses` | 200 in 0.96 s, `status` `completed`, one `output_text`, usage 40 in / 31 out; streamed: first event 0.57 s |
+| `POST /openai/v1/messages` | 200 in 1.0 s, `stop_reason` `end_turn`, usage 40 in / 35 out; with `system` "Answer with a single word.": `blue`; streamed: first event 0.68 s, ends with `message_stop` |
+| `chat.py`, warm | Chat 1.2 s, first token 0.82 s |
+| `teardown.py` | Endpoint and template deleted at once |
+
 ### What was run
 
 2026-11-05, `runpod/worker-v1-vllm:v2.30.2` (vLLM 0.32.0, Runpod worker SDK 1.12.0), `Qwen/Qwen2.5-1.5B-Instruct`, `MAX_MODEL_LEN` 4096, RTX 4090 in US-NC-1, FlashBoot on, idle timeout 5 s.
@@ -185,7 +199,7 @@ Not run: concurrency or throughput. (A second cold start and FlashBoot off were 
 
 | | Lab 02 | Lab 03 |
 |---|---|---|
-| 워커 코드 | 직접 쓴 `handler.py`, GitHub 에서 빌드 | 없음 — Docker Hub 의 `runpod/worker-v1-vllm:v2.32.2` (2026-12-07 전까지 v2.32.0, 2026-11-26 전까지 v2.30.2) |
+| 워커 코드 | 직접 쓴 `handler.py`, GitHub 에서 빌드 | 없음 — Docker Hub 의 `runpod/worker-v1-vllm:v2.33.0` (2026-12-14 전까지 v2.32.2, 2026-12-07 전까지 v2.32.0, 2026-11-26 전까지 v2.30.2) |
 | 배포 | 콘솔 (GitHub 빌드는 콘솔 전용) | `deploy.py`, REST API |
 | 클라이언트 | Runpod 작업 형식의 `runsync` | `/openai/v1` 에 OpenAI SDK |
 | 서빙 | transformers, 한 번에 요청 하나 | vLLM, continuous batching |
@@ -328,6 +342,20 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 | `PATCH` 로 FlashBoot `OFF` (다시 읽어 `OFF`), 15분 유휴 | 78.1초 | 0.67초 | 62 ms |
 
 여기서는 FlashBoot 가 차이를 만들지 않았습니다. 끈 상태의 콜드 스타트가 셋 중 가장 짧았습니다. 워커 하나, 모델 하나의 결과라 일반화할 수는 없습니다. 기다리는 동안 워커 목록에는 `workers.max` 가 1 인데도 다른 워커가 `IDLE` 이나 `INITIALIZING` 으로 보였고 (EU-RO-1 의 RTX 4090, US-WA-1 의 RTX PRO 6000 MIG 조각), 유휴 기간이 지난 뒤에도 처리하던 워커는 목록에서 빠지지 않고 `THROTTLED` 나 `IDLE` 로 남았습니다. 엔드포인트와 템플릿은 즉시 삭제됐고 `currentSpendPerHr` 는 0.
+
+### worker-vllm v2.33.0 (2026-12-14)
+
+`runpod/worker-v1-vllm:v2.33.0` (2026-12-10, vLLM 0.35.0, 릴리스 노트상 Runpod SDK 2.4.0 으로 v2.32.1 이후 그대로) 로 `deploy.py`, `chat.py`, 2026-11-27 과 같은 Responses·Anthropic Messages 요청, 다시 `chat.py`, 그리고 `teardown.py` 를 실행했습니다. 모델과 풀은 같고 FlashBoot 켬 ([#199](https://github.com/litkhai/runpod-hols/issues/199)). 기록: [`results/routes_2026-12-14.json`](./results/routes_2026-12-14.json).
+
+| 단계 | 결과 |
+|---|---|
+| `chat.py` 모델 목록 | 콜드 스타트 포함 253초 뒤 (2026-11-27 에는 167초) |
+| 채팅 | 1.1초, 40 + 20 토큰 |
+| 스트림 | 첫 토큰 0.67초 |
+| `POST /openai/v1/responses` | 0.96초에 200, `status` `completed`, `output_text` 하나, 사용량 입력 40 / 출력 31. 스트리밍: 첫 이벤트 0.57초 |
+| `POST /openai/v1/messages` | 1.0초에 200, `stop_reason` `end_turn`, 사용량 입력 40 / 출력 35. `system` "Answer with a single word.": `blue`. 스트리밍: 첫 이벤트 0.68초, `message_stop` 으로 끝남 |
+| `chat.py`, 웜 | 채팅 1.2초, 첫 토큰 0.82초 |
+| `teardown.py` | 엔드포인트와 템플릿 바로 삭제 |
 
 ### 실행 내역
 
