@@ -178,9 +178,13 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 | | 2.5.0 |
 |---|---|
 | Client calls of 2026-12-10 | Same results as 2.4.1: retries on `https://`, `stream()` ends on `CANCELLED`, `{"input": …}` sent as is, `run_sync(timeout=5)` raises `requests` `ReadTimeout` |
-| `job.output(timeout=4)` on a 20 s job | `ConnectionError` after about 35 s, six times out of six, **with 2.4.1 too** on the same day; 2.4.1 raised `TimeoutError` after 4.5 s on 2026-12-10. Not a 2.5.0 change; the cause was not found |
+| `job.output(timeout=4)` on a 20 s job | `ConnectionError` after about 35 s, six times out of six, **with 2.4.1 too** on the same day; 2.4.1 raised `TimeoutError` after 4.5 s on 2026-12-10. Not a 2.5.0 change; the cause is below |
 | `rp template list` | Works with a key without GraphQL |
 | `rp datacenter list`, `rp account` | `Unauthorized` with a key without GraphQL: both call GraphQL (`run_graphql_query` in `rp_cli/datacenter.py` and `rp_cli/user.py`) |
+
+**Why `job.output(timeout)` can take about 35 s** ([#207](https://github.com/litkhai/notes-on-runpod/issues/207)). When a status poll starts with less of the budget left than the server takes to answer, the request timeout is that small remainder and the read times out. The client's retry adapter, `Retry(total=5, backoff_factor=1)`, retries a GET on a read timeout: five more tries with the same short timeout, after back-offs of 0, 2, 4, 8 and 16 s. Then `requests` raises `ConnectionError` (from `MaxRetryError` → `ReadTimeoutError`), not `TimeoutError`, about 30 s past the budget. It depends on where the last poll falls against the deadline, so the same call gave `TimeoutError` at 4.5 s on 2026-12-10.
+
+Reproduced 2026-12-14 with no account: `sdk/repro/output_timeout_retry.py` against a local `/status` server, with `runner.py` and `helpers.py` from tags v2.4.1 and v2.5.0, `requests` 2.34.2, `urllib3` 2.8.0. With answers taking 0.3 s, both versions raised that `ConnectionError` after 34.4 s, six status requests in the last poll; with 0.02 s and 0.6 s both raised `TimeoutError` at 4.0 s. Results in `sdk/results/output_timeout_retry.json`. The calls against a real endpoint were not re-run. Catch `requests.exceptions.ConnectionError` as well as `TimeoutError`, and allow about 30 s past the budget.
 
 The labs keep `runpod~=2.4.0`, which does not select 2.5.0.
 
@@ -429,9 +433,13 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 | | 2.5.0 |
 |---|---|
 | 2026-12-10 의 클라이언트 호출 | 2.4.1 과 같음: `https://` 재시도, `CANCELLED` 에서 `stream()` 종료, `{"input": …}` 그대로 보냄, `run_sync(timeout=5)` 는 `requests` `ReadTimeout` |
-| 20초 작업에 `job.output(timeout=4)` | 약 35초 뒤 `ConnectionError`, 여섯 번 모두. **같은 날 2.4.1 도 같았습니다.** 2026-12-10 에는 2.4.1 이 4.5초에 `TimeoutError`. 2.5.0 의 변화가 아니며 원인은 찾지 못했습니다 |
+| 20초 작업에 `job.output(timeout=4)` | 약 35초 뒤 `ConnectionError`, 여섯 번 모두. **같은 날 2.4.1 도 같았습니다.** 2026-12-10 에는 2.4.1 이 4.5초에 `TimeoutError`. 2.5.0 의 변화가 아니며 원인은 아래에 |
 | `rp template list` | GraphQL 권한 없는 키로 동작 |
 | `rp datacenter list`, `rp account` | GraphQL 권한 없는 키로는 `Unauthorized`: 둘 다 GraphQL 을 부릅니다 (`rp_cli/datacenter.py`, `rp_cli/user.py` 의 `run_graphql_query`) |
+
+**`job.output(timeout)` 이 약 35초 걸리는 이유** ([#207](https://github.com/litkhai/notes-on-runpod/issues/207)). 상태 폴링이 서버 응답 시간보다 적은 예산을 남기고 시작되면, 요청 타임아웃이 그 작은 나머지가 되어 읽기가 시간 초과됩니다. 클라이언트의 재시도 어댑터 `Retry(total=5, backoff_factor=1)` 는 GET 의 읽기 시간 초과를 재시도합니다. 같은 짧은 타임아웃으로 다섯 번 더, 0, 2, 4, 8, 16초씩 기다린 뒤입니다. 그다음 `requests` 가 `TimeoutError` 가 아니라 `ConnectionError` (`MaxRetryError` → `ReadTimeoutError` 에서) 를 냅니다. 예산보다 약 30초 늦습니다. 마지막 폴링이 마감에 대해 어디에 걸리느냐에 달려 있어서, 같은 호출이 2026-12-10 에는 4.5초에 `TimeoutError` 를 냈습니다.
+
+2026-12-14 에 계정 없이 재현했습니다: `sdk/repro/output_timeout_retry.py` 를 로컬 `/status` 서버에 대고, 태그 v2.4.1 과 v2.5.0 의 `runner.py`·`helpers.py`, `requests` 2.34.2, `urllib3` 2.8.0 으로 돌렸습니다. 응답이 0.3초 걸리면 두 버전 모두 34.4초 뒤 그 `ConnectionError` 를 냈고 마지막 폴링에서 상태 요청이 여섯 번 나갔습니다. 0.02초와 0.6초에서는 둘 다 4.0초에 `TimeoutError`. 결과는 `sdk/results/output_timeout_retry.json`. 실제 엔드포인트에 대한 호출은 다시 돌리지 않았습니다. `TimeoutError` 와 함께 `requests.exceptions.ConnectionError` 도 잡고, 예산보다 약 30초 더 걸릴 수 있다고 보세요.
 
 실습은 `runpod~=2.4.0` 을 그대로 두며, 이 범위는 2.5.0 을 고르지 않습니다.
 
@@ -680,9 +688,13 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 | | 2.5.0 |
 |---|---|
 | 2026-12-10 的客户端调用 | 与 2.4.1 相同：`https://` 重试、`stream()` 在 `CANCELLED` 时结束、`{"input": …}` 原样发送、`run_sync(timeout=5)` 抛出 `requests` `ReadTimeout` |
-| 20 秒任务上 `job.output(timeout=4)` | 约 35 秒后 `ConnectionError`，六次全部如此，**同一天 2.4.1 也一样**；2026-12-10 时 2.4.1 在 4.5 秒抛出 `TimeoutError`。并非 2.5.0 的变化，原因未查明 |
+| 20 秒任务上 `job.output(timeout=4)` | 约 35 秒后 `ConnectionError`，六次全部如此，**同一天 2.4.1 也一样**；2026-12-10 时 2.4.1 在 4.5 秒抛出 `TimeoutError`。并非 2.5.0 的变化，原因见下文 |
 | `rp template list` | 无 GraphQL 权限的密钥可用 |
 | `rp datacenter list`、`rp account` | 无 GraphQL 权限的密钥返回 `Unauthorized`：两者都调用 GraphQL（`rp_cli/datacenter.py` 和 `rp_cli/user.py` 中的 `run_graphql_query`） |
+
+**`job.output(timeout)` 为何可能耗时约 35 秒**（[#207](https://github.com/litkhai/notes-on-runpod/issues/207)）。当一次状态轮询开始时剩余预算少于服务器的响应时间，请求超时就是这段很短的余量，读取随之超时。客户端的重试适配器 `Retry(total=5, backoff_factor=1)` 会对 GET 的读取超时进行重试：以同样短的超时再试五次，之间分别退避 0、2、4、8、16 秒。随后 `requests` 抛出的是 `ConnectionError`（源自 `MaxRetryError` → `ReadTimeoutError`），而不是 `TimeoutError`，比预算晚约 30 秒。是否发生取决于最后一次轮询相对截止时间落在何处，因此同一调用在 2026-12-10 于 4.5 秒抛出了 `TimeoutError`。
+
+2026-12-14 在不使用账户的情况下复现：用 `sdk/repro/output_timeout_retry.py` 对接本地 `/status` 服务器，使用标签 v2.4.1 和 v2.5.0 的 `runner.py`、`helpers.py`，`requests` 2.34.2，`urllib3` 2.8.0。响应耗时 0.3 秒时，两个版本都在 34.4 秒后抛出上述 `ConnectionError`，最后一次轮询发出六次状态请求；0.02 秒和 0.6 秒时两者都在 4.0 秒抛出 `TimeoutError`。结果见 `sdk/results/output_timeout_retry.json`。针对真实端点的调用未重新运行。除 `TimeoutError` 外也要捕获 `requests.exceptions.ConnectionError`，并预留比预算多约 30 秒的时间。
 
 实验仍保留 `runpod~=2.4.0`，该范围不会选中 2.5.0。
 
@@ -931,9 +943,13 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 | | 2.5.0 |
 |---|---|
 | 2026-12-10 のクライアント呼び出し | 2.4.1 と同じ：`https://` のリトライ、`CANCELLED` で `stream()` が終了、`{"input": …}` はそのまま送信、`run_sync(timeout=5)` は `requests` の `ReadTimeout` |
-| 20 秒のジョブで `job.output(timeout=4)` | 約 35 秒後に `ConnectionError`、6 回すべて。**同じ日に 2.4.1 も同じでした**。2026-12-10 には 2.4.1 が 4.5 秒で `TimeoutError`。2.5.0 の変更ではなく、原因はわかっていません |
+| 20 秒のジョブで `job.output(timeout=4)` | 約 35 秒後に `ConnectionError`、6 回すべて。**同じ日に 2.4.1 も同じでした**。2026-12-10 には 2.4.1 が 4.5 秒で `TimeoutError`。2.5.0 の変更ではなく、原因は下記 |
 | `rp template list` | GraphQL 権限のないキーで動作 |
 | `rp datacenter list`、`rp account` | GraphQL 権限のないキーでは `Unauthorized`：どちらも GraphQL を呼びます（`rp_cli/datacenter.py` と `rp_cli/user.py` の `run_graphql_query`） |
+
+**`job.output(timeout)` が約 35 秒かかる理由**（[#207](https://github.com/litkhai/notes-on-runpod/issues/207)）。ステータスのポーリングが、サーバーの応答時間より少ない予算を残して始まると、リクエストのタイムアウトはその小さな残りになり、読み取りがタイムアウトします。クライアントのリトライアダプター `Retry(total=5, backoff_factor=1)` は GET の読み取りタイムアウトをリトライします。同じ短いタイムアウトでさらに 5 回、間に 0、2、4、8、16 秒のバックオフを挟みます。その後 `requests` が出すのは `TimeoutError` ではなく `ConnectionError`（`MaxRetryError` → `ReadTimeoutError` から）で、予算より約 30 秒遅れます。最後のポーリングが期限に対してどこに来るかで決まるため、同じ呼び出しが 2026-12-10 には 4.5 秒で `TimeoutError` を出しました。
+
+2026-12-14 にアカウントなしで再現しました：`sdk/repro/output_timeout_retry.py` をローカルの `/status` サーバーに向け、タグ v2.4.1 と v2.5.0 の `runner.py`・`helpers.py`、`requests` 2.34.2、`urllib3` 2.8.0 で実行。応答に 0.3 秒かかると両バージョンとも 34.4 秒後にその `ConnectionError` を出し、最後のポーリングでステータス要求が 6 回出ました。0.02 秒と 0.6 秒ではどちらも 4.0 秒で `TimeoutError`。結果は `sdk/results/output_timeout_retry.json`。実際のエンドポイントへの呼び出しは再実行していません。`TimeoutError` に加えて `requests.exceptions.ConnectionError` も捕捉し、予算より約 30 秒長くかかりうると見てください。
 
 ラボは `runpod~=2.4.0` のままで、この範囲は 2.5.0 を選びません。
 

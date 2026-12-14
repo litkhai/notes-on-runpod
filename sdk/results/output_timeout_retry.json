@@ -1,0 +1,116 @@
+{
+ "runpod-python v2.4.1": {
+  "source": "source tree",
+  "requests": "2.34.2",
+  "urllib3": "2.8.0",
+  "python": "3.11.18",
+  "runs": [
+   {
+    "latency_s": 0.02,
+    "timeout_arg": 4,
+    "elapsed_s": 4.0,
+    "exception_chain": [
+     "TimeoutError"
+    ],
+    "status_gets_at_s": [
+     0.0,
+     1.04,
+     2.07,
+     3.11
+    ]
+   },
+   {
+    "latency_s": 0.3,
+    "timeout_arg": 4,
+    "elapsed_s": 34.4,
+    "exception_chain": [
+     "ConnectionError",
+     "MaxRetryError",
+     "ReadTimeoutError",
+     "TimeoutError"
+    ],
+    "status_gets_at_s": [
+     0.0,
+     1.31,
+     2.63,
+     3.94,
+     4.01,
+     6.08,
+     10.15,
+     18.22,
+     34.3
+    ]
+   },
+   {
+    "latency_s": 0.6,
+    "timeout_arg": 4,
+    "elapsed_s": 4.0,
+    "exception_chain": [
+     "TimeoutError"
+    ],
+    "status_gets_at_s": [
+     0.0,
+     1.61,
+     3.22
+    ]
+   }
+  ]
+ },
+ "runpod-python v2.5.0": {
+  "source": "source tree",
+  "requests": "2.34.2",
+  "urllib3": "2.8.0",
+  "python": "3.11.18",
+  "runs": [
+   {
+    "latency_s": 0.02,
+    "timeout_arg": 4,
+    "elapsed_s": 4.0,
+    "exception_chain": [
+     "TimeoutError"
+    ],
+    "status_gets_at_s": [
+     0.0,
+     1.04,
+     2.07,
+     3.1
+    ]
+   },
+   {
+    "latency_s": 0.3,
+    "timeout_arg": 4,
+    "elapsed_s": 34.4,
+    "exception_chain": [
+     "ConnectionError",
+     "MaxRetryError",
+     "ReadTimeoutError",
+     "TimeoutError"
+    ],
+    "status_gets_at_s": [
+     0.0,
+     1.31,
+     2.62,
+     3.93,
+     4.0,
+     6.08,
+     10.16,
+     18.24,
+     34.31
+    ]
+   },
+   {
+    "latency_s": 0.6,
+    "timeout_arg": 4,
+    "elapsed_s": 4.0,
+    "exception_chain": [
+     "TimeoutError"
+    ],
+    "status_gets_at_s": [
+     0.0,
+     1.61,
+     3.22
+    ]
+   }
+  ]
+ }
+}
