@@ -90,7 +90,7 @@ At import the worker also logs one `cache_probe` line: a JSON object with both c
 Nothing to build locally. Runpod clones the repo, builds the image and stores it in its own registry.
 
 1. Console → [Settings](https://console.runpod.io/user/settings) → **Connections** → **GitHub** → **Connect**.
-2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → `runpod-hols`.
+2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → `notes-on-runpod`.
 3. **Branch** `main`, **Dockerfile Path** `/serverless/02-llm-chat/Dockerfile`, **Advanced settings → Build context** `/serverless/02-llm-chat`. The build context is required and confirmed working — without it the build fails with `"/handler.py": not found`. Save it before triggering a build.
 4. In **Endpoint Configuration**, set **Model** to `Qwen/Qwen2.5-1.5B-Instruct`. The console shows the model size and the GPU it suggests. It stores the value as the environment variable `MODEL_NAME`; `handler.py` reads `MODEL_ID` first, then `MODEL_NAME`.
 5. **Active Workers 0**, **Max Workers** 1–2, GPU per the console's suggestion (16GB is ample for 1.5B).
@@ -155,7 +155,7 @@ Re-run 2026-11-25 on SDK 2.4.0, after the console rebuilt the endpoint from `mai
 
 All four behaved as before: `loaded_from: cache`, `blue` for the `messages` form, and `FAILED` with the handler's message for no prompt. `model_load_seconds` was 3.42 (2.37 on 1.12.0). The first request was slower, but one cold sample on a freshly rebuilt endpoint does not separate the SDK from the host; warm requests matched.
 
-Re-run 2026-11-26 on PyTorch 2.15 / CUDA 13.2, `transformers` 5.24.1, `accelerate` 1.16.0 ([#143](https://github.com/litkhai/runpod-hols/issues/143)). The image was built locally and run on a temporary REST v2 endpoint (pools `AMPERE_16`, `AMPERE_24`, `ADA_24`, `allowedCudaVersions: ["13.2"]`, FlashBoot off), which has no Model field, so the model came from the Hub:
+Re-run 2026-11-26 on PyTorch 2.15 / CUDA 13.2, `transformers` 5.24.1, `accelerate` 1.16.0 ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)). The image was built locally and run on a temporary REST v2 endpoint (pools `AMPERE_16`, `AMPERE_24`, `ADA_24`, `allowedCudaVersions: ["13.2"]`, FlashBoot off), which has no Model field, so the model came from the Hub:
 
 | Request | `delayTime` | `executionTime` |
 |---|---|---|
@@ -177,9 +177,9 @@ On the console endpoint, 2026-11-26: the endpoint's minimum CUDA version was cha
 
 Check `isStale` in `GET /v2/serverless/{id}/workers` before trusting a result right after a rebuild.
 
-**One worker took every job, 2026-11-26** ([#147](https://github.com/litkhai/runpod-hols/issues/147)). Six sequential requests, about 2 s apart once each finished, all completed and all ran on the same worker. Two started within 0.15 s; four waited 22 s (the first, a cold start), 32, 30 and 66 s, and while they waited `/health` showed one idle, ready worker that did not take them. With `idleTimeout` 5 s the serving worker's container appears to be stopping and starting between jobs, and the queue waits for it rather than for the idle one. The 234 s and 833 s waits above came during the rollout, when workers were churning; they did not recur at that length.
+**One worker took every job, 2026-11-26** ([#147](https://github.com/litkhai/notes-on-runpod/issues/147)). Six sequential requests, about 2 s apart once each finished, all completed and all ran on the same worker. Two started within 0.15 s; four waited 22 s (the first, a cold start), 32, 30 and 66 s, and while they waited `/health` showed one idle, ready worker that did not take them. With `idleTimeout` 5 s the serving worker's container appears to be stopping and starting between jobs, and the queue waits for it rather than for the idle one. The 234 s and 833 s waits above came during the rollout, when workers were churning; they did not recur at that length.
 
-**Re-run with the workers list sampled every 2 s, 2026-12-07** ([#176](https://github.com/litkhai/runpod-hols/issues/176)). The endpoint read back FlashBoot `OFF`, `idleTimeout` 5 s, `workers.max` 2, RTX A5000 in CA-MTL-1. Six sequential requests again. Three started in about 0.14 s, on the worker that had just finished the previous job. Three waited 14.7, 19.2 and 31.1 s, and each went to a different worker, which the list showed as `IDLE` until about 4 s into the wait and then `RUNNING` until the job started. All the while `/health` reported `idle` 1–2, and the list held five workers marked `IDLE`, more than `workers.max`. So `IDLE` in the list and `idle` in `/health` do not mean a warm container: a job sent to such a worker waits for its container to start and load the model — a cold start, with FlashBoot off. This replaces the reading above that the queue waits for one worker; the waiting jobs went to three different workers. Execution took 0.13–1.8 s. FlashBoot on and a longer `idleTimeout` were not tried.
+**Re-run with the workers list sampled every 2 s, 2026-12-07** ([#176](https://github.com/litkhai/notes-on-runpod/issues/176)). The endpoint read back FlashBoot `OFF`, `idleTimeout` 5 s, `workers.max` 2, RTX A5000 in CA-MTL-1. Six sequential requests again. Three started in about 0.14 s, on the worker that had just finished the previous job. Three waited 14.7, 19.2 and 31.1 s, and each went to a different worker, which the list showed as `IDLE` until about 4 s into the wait and then `RUNNING` until the job started. All the while `/health` reported `idle` 1–2, and the list held five workers marked `IDLE`, more than `workers.max`. So `IDLE` in the list and `idle` in `/health` do not mean a warm container: a job sent to such a worker waits for its container to start and load the model — a cold start, with FlashBoot off. This replaces the reading above that the queue waits for one worker; the waiting jobs went to three different workers. Execution took 0.13–1.8 s. FlashBoot on and a longer `idleTimeout` were not tried.
 
 The worker had pulled the image and the model before the first request — that happens right after a build, and the pull took about 3 minutes. The 12 s is container start, imports, `model_load_seconds` of 2.37 and the SDK's fitness checks (0.46 s). A host that has never seen the image adds the pull.
 
@@ -218,7 +218,7 @@ python3 -c "from model_cache import snapshot_path; print(snapshot_path('Qwen/Qwe
 Verified on Runpod Serverless, 2026-10-11: SDK 1.12.0, image `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime` built by the console from this lab, RTX A5000. Build, deploy, all four requests above, and the cache path.
 Build, deploy, all four requests above, and the cache path.
 
-Re-run 2026-11-25 on SDK 2.4.0 (`runpod~=2.4.0`): the console rebuilt the endpoint from `main` after [#139](https://github.com/litkhai/runpod-hols/pull/139), and the same four requests completed or failed as on 1.12.0, on RTX A5000.
+Re-run 2026-11-25 on SDK 2.4.0 (`runpod~=2.4.0`): the console rebuilt the endpoint from `main` after [#139](https://github.com/litkhai/notes-on-runpod/pull/139), and the same four requests completed or failed as on 1.12.0, on RTX A5000.
 
 Also verified 2026-10-11 on `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` (sm_120), same image, with the endpoint's GPU list narrowed to that type for one request: the container logged `cache_probe` with the docs layout populated, loaded the model from cache in 1.49 s on `cuda:0`, and the SDK fitness checks started (`GPU binary test passed: 1 GPU(s) healthy (CUDA 13.0)`, memory check passed; the rest of the log was not captured). The request completed with `loaded_from: cache`. The REST API does not accept that MIG type in `gpuTypeIds`; the GraphQL `saveEndpoint` mutation with `gpuIds: "AMPERE_24,-NVIDIA RTX A5000,-NVIDIA L4,-NVIDIA GeForce RTX 3090"` selected it.
 
@@ -314,7 +314,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 로컬에서 빌드할 것이 없습니다. Runpod 이 저장소를 클론해 이미지를 빌드하고 자체 레지스트리에 저장합니다.
 
 1. 콘솔 → [Settings](https://console.runpod.io/user/settings) → **Connections** → **GitHub** → **Connect**.
-2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → `runpod-hols`.
+2. [Serverless](https://console.runpod.io/serverless) → **New Endpoint** → **Import Git Repository** → `notes-on-runpod`.
 3. **Branch** `main`, **Dockerfile Path** `/serverless/02-llm-chat/Dockerfile`, **Advanced settings → Build context** `/serverless/02-llm-chat`. Build context 는 필수이며 동작이 확인됐습니다. 지정하지 않으면 `"/handler.py": not found` 로 실패합니다. 빌드 트리거 전에 저장하세요.
 4. **Endpoint Configuration** 에서 **Model** 에 `Qwen/Qwen2.5-1.5B-Instruct` 입력. 콘솔이 모델 크기와 권장 GPU 를 표시합니다. 이 값은 환경변수 `MODEL_NAME` 으로 저장됩니다. `handler.py` 는 `MODEL_ID` 를 먼저 읽고, 없으면 `MODEL_NAME` 을 읽습니다.
 5. **Active Workers 0**, **Max Workers** 1~2, GPU 는 콘솔 권장값 (1.5B 에는 16GB 로 충분).
@@ -379,7 +379,7 @@ curl -X POST "https://api.runpod.ai/v2/$RUNPOD_ENDPOINT_ID/runsync" \
 
 네 요청 모두 전과 같이 동작했습니다. `loaded_from: cache`였고, `messages` 형식은 `blue`를 답했고, 프롬프트 없는 요청은 핸들러의 메시지와 함께 `FAILED`였습니다. `model_load_seconds`는 3.42초였습니다(1.12.0에서는 2.37초). 첫 요청은 더 느렸지만, 새로 빌드한 엔드포인트에서 콜드 한 번만 잰 값이라 SDK 탓인지 호스트 탓인지 가를 수 없습니다. 웜 요청은 비슷했습니다.
 
-2026-11-26 PyTorch 2.15 / CUDA 13.2, `transformers` 5.24.1, `accelerate` 1.16.0 으로 다시 실행했습니다 ([#143](https://github.com/litkhai/runpod-hols/issues/143)). 이미지를 로컬에서 빌드해 임시 REST v2 엔드포인트(풀 `AMPERE_16`, `AMPERE_24`, `ADA_24`, `allowedCudaVersions: ["13.2"]`, FlashBoot 꺼짐)에서 돌렸습니다. REST 에는 Model 필드가 없어 모델은 Hub 에서 받았습니다.
+2026-11-26 PyTorch 2.15 / CUDA 13.2, `transformers` 5.24.1, `accelerate` 1.16.0 으로 다시 실행했습니다 ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)). 이미지를 로컬에서 빌드해 임시 REST v2 엔드포인트(풀 `AMPERE_16`, `AMPERE_24`, `ADA_24`, `allowedCudaVersions: ["13.2"]`, FlashBoot 꺼짐)에서 돌렸습니다. REST 에는 Model 필드가 없어 모델은 Hub 에서 받았습니다.
 
 | 요청 | `delayTime` | `executionTime` |
 |---|---|---|
@@ -401,9 +401,9 @@ EU-RO-1 의 RTX A4500, `loaded_from: hub`, `model_load_seconds` 39.53. 첫 요�
 
 다시 빌드한 직후의 결과는 `GET /v2/serverless/{id}/workers` 의 `isStale` 을 확인한 뒤에 믿을 것.
 
-**모든 작업을 워커 하나가 받았다, 2026-11-26** ([#147](https://github.com/litkhai/runpod-hols/issues/147)). 앞 요청이 끝난 뒤 약 2초 간격으로 요청 6건을 차례로 보냈더니 모두 완료됐고 모두 같은 워커에서 돌았다. 2건은 0.15초 안에 시작했고 4건은 22초(첫 요청, 콜드 스타트), 32, 30, 66초를 기다렸다. 기다리는 동안 `/health` 에는 작업을 받지 않는 idle, ready 워커가 하나 보였다. `idleTimeout` 5초에서는 처리하던 워커의 컨테이너가 작업 사이에 멈췄다 다시 뜨는 것으로 보이고, 큐는 idle 워커가 아니라 그 워커를 기다린다. 위의 234초, 833초 대기는 워커가 계속 바뀌던 교체 중에 생겼고, 그 길이로는 다시 나타나지 않았다.
+**모든 작업을 워커 하나가 받았다, 2026-11-26** ([#147](https://github.com/litkhai/notes-on-runpod/issues/147)). 앞 요청이 끝난 뒤 약 2초 간격으로 요청 6건을 차례로 보냈더니 모두 완료됐고 모두 같은 워커에서 돌았다. 2건은 0.15초 안에 시작했고 4건은 22초(첫 요청, 콜드 스타트), 32, 30, 66초를 기다렸다. 기다리는 동안 `/health` 에는 작업을 받지 않는 idle, ready 워커가 하나 보였다. `idleTimeout` 5초에서는 처리하던 워커의 컨테이너가 작업 사이에 멈췄다 다시 뜨는 것으로 보이고, 큐는 idle 워커가 아니라 그 워커를 기다린다. 위의 234초, 833초 대기는 워커가 계속 바뀌던 교체 중에 생겼고, 그 길이로는 다시 나타나지 않았다.
 
-**워커 목록을 2초마다 찍으며 다시 실행, 2026-12-07** ([#176](https://github.com/litkhai/runpod-hols/issues/176)). 엔드포인트 설정은 FlashBoot `OFF`, `idleTimeout` 5초, `workers.max` 2, CA-MTL-1 의 RTX A5000 이었다. 다시 요청 6건을 차례로 보냈다. 3건은 약 0.14초 만에, 직전 작업을 막 끝낸 워커에서 시작했다. 3건은 14.7, 19.2, 31.1초를 기다렸고 각각 다른 워커로 갔다. 그 워커는 대기 시작 후 약 4초까지 목록에 `IDLE` 로, 그 뒤 작업이 시작될 때까지 `RUNNING` 으로 보였다. 그동안 `/health` 는 계속 `idle` 1–2 였고, 목록에는 `workers.max` 보다 많은 5개 워커가 `IDLE` 로 있었다. 즉 목록의 `IDLE` 과 `/health` 의 `idle` 은 따뜻한 컨테이너를 뜻하지 않는다. 그런 워커로 간 작업은 컨테이너가 뜨고 모델을 올릴 때까지 기다린다 — FlashBoot 를 끈 콜드 스타트다. 위에서 큐가 워커 하나를 기다린다고 본 해석은 이것으로 바로잡는다. 기다린 작업은 서로 다른 워커 3개로 갔다. 실행 시간은 0.13–1.8초. FlashBoot 켜기와 더 긴 `idleTimeout` 은 시도하지 않았다.
+**워커 목록을 2초마다 찍으며 다시 실행, 2026-12-07** ([#176](https://github.com/litkhai/notes-on-runpod/issues/176)). 엔드포인트 설정은 FlashBoot `OFF`, `idleTimeout` 5초, `workers.max` 2, CA-MTL-1 의 RTX A5000 이었다. 다시 요청 6건을 차례로 보냈다. 3건은 약 0.14초 만에, 직전 작업을 막 끝낸 워커에서 시작했다. 3건은 14.7, 19.2, 31.1초를 기다렸고 각각 다른 워커로 갔다. 그 워커는 대기 시작 후 약 4초까지 목록에 `IDLE` 로, 그 뒤 작업이 시작될 때까지 `RUNNING` 으로 보였다. 그동안 `/health` 는 계속 `idle` 1–2 였고, 목록에는 `workers.max` 보다 많은 5개 워커가 `IDLE` 로 있었다. 즉 목록의 `IDLE` 과 `/health` 의 `idle` 은 따뜻한 컨테이너를 뜻하지 않는다. 그런 워커로 간 작업은 컨테이너가 뜨고 모델을 올릴 때까지 기다린다 — FlashBoot 를 끈 콜드 스타트다. 위에서 큐가 워커 하나를 기다린다고 본 해석은 이것으로 바로잡는다. 기다린 작업은 서로 다른 워커 3개로 갔다. 실행 시간은 0.13–1.8초. FlashBoot 켜기와 더 긴 `idleTimeout` 은 시도하지 않았다.
 
 첫 요청 전에 워커가 이미지와 모델을 미리 받아 두었습니다. 빌드 직후에 일어나며, 이미지 받는 데 약 3분이 걸렸습니다. 12초는 컨테이너 시작, import, `model_load_seconds` 2.37초, SDK 시작 점검 0.46초를 합친 값입니다. 이미지를 처음 받는 호스트라면 그 시간이 더해집니다.
 
@@ -442,7 +442,7 @@ python3 -c "from model_cache import snapshot_path; print(snapshot_path('Qwen/Qwe
 2026-10-11 Runpod Serverless 에서 검증: SDK 1.12.0, 이 실습으로 콘솔이 빌드한 `pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime` 기반 이미지, RTX A5000. 빌드, 배포, 위 요청 네 건, 캐시 경로.
 빌드, 배포, 위 요청 네 건, 캐시 경로.
 
-2026-11-25 SDK 2.4.0(`runpod~=2.4.0`)으로 다시 실행: [#139](https://github.com/litkhai/runpod-hols/pull/139) 병합 뒤 콘솔이 `main`에서 엔드포인트를 다시 빌드했고, 같은 요청 네 건이 RTX A5000에서 1.12.0 때와 같이 완료되거나 실패했다.
+2026-11-25 SDK 2.4.0(`runpod~=2.4.0`)으로 다시 실행: [#139](https://github.com/litkhai/notes-on-runpod/pull/139) 병합 뒤 콘솔이 `main`에서 엔드포인트를 다시 빌드했고, 같은 요청 네 건이 RTX A5000에서 1.12.0 때와 같이 완료되거나 실패했다.
 
 2026-10-11 `NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb` (sm_120) 에서도 같은 이미지로 검증: 요청 한 건 동안 엔드포인트 GPU 목록을 이 타입으로 좁혔다. 컨테이너가 docs 레이아웃이 채워진 `cache_probe` 를 남기고, 캐시에서 1.49 초 만에 `cuda:0` 에 모델을 올렸고, SDK fitness check 가 시작됐다 (`GPU binary test passed: 1 GPU(s) healthy (CUDA 13.0)`, 메모리 체크 통과; 그 뒤 로그는 수집하지 못함). 요청은 `loaded_from: cache` 로 완료됐다. REST API 는 이 MIG 타입을 `gpuTypeIds` 로 받지 않으며, GraphQL `saveEndpoint` 뮤테이션에 `gpuIds: "AMPERE_24,-NVIDIA RTX A5000,-NVIDIA L4,-NVIDIA GeForce RTX 3090"` 를 주어 선택했다.
 

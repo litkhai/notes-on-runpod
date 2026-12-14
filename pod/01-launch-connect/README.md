@@ -30,7 +30,7 @@ uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.txt   # runpod~=2.4.0
 ```
 
-`runpod` 2.x calls REST API v2 for Pods, so the lab key with GraphQL set to None works ([#126](https://github.com/litkhai/runpod-hols/issues/126)). Until 2026-11-24 this lab pinned 1.12, which used GraphQL. Porting meant more than the launch call:
+`runpod` 2.x calls REST API v2 for Pods, so the lab key with GraphQL set to None works ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)). Until 2026-11-24 this lab pinned 1.12, which used GraphQL. Porting meant more than the launch call:
 
 - `get_pods()` returns REST objects: `status`, `image`, `cost`, `gpu`/`cpu`, `ssh.direct`. The 1.x names `desiredStatus`, `imageName`, `costPerHr` and `uptimeSeconds` are gone, and a filter on them matches nothing — `launch.py` would stop refusing a second Pod.
 - `create_pod` rejects `volume_mount_path` on a CPU Pod without a network volume, so `launch.py` sends no volume for CPU.
@@ -142,7 +142,7 @@ Then confirm with `python status.py`.
 
 ### Without SSH — exec and logs
 
-REST v2 runs a command in a Pod and streams its logs over HTTPS, with no SSH key, port or public IP. Run on 2026-11-24 on a `cpu3c` 2-vCPU CPU Pod created without `startSsh` or ports ([#112](https://github.com/litkhai/runpod-hols/issues/112)).
+REST v2 runs a command in a Pod and streams its logs over HTTPS, with no SSH key, port or public IP. Run on 2026-11-24 on a `cpu3c` 2-vCPU CPU Pod created without `startSsh` or ports ([#112](https://github.com/litkhai/notes-on-runpod/issues/112)).
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods/$POD_ID/exec -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -160,7 +160,7 @@ curl -sN -m 15 -H "Authorization: Bearer $RUNPOD_API_KEY" "https://api.runpod.io
 | `echo marker > /proc/1/fd/1` | The line appeared in the log stream as `source: container` |
 | `logs?tail=20` | `system` lines (image pull, container start) and `container` lines (the image's start script); `source=` picks one |
 
-**The key needs GraphQL access.** With the lab key (GraphQL None) exec answered `403 This API key cannot run commands on pods` and logs `403 Access to the requested resource was denied`. A key with REST *All resources* and GraphQL Read only got logs but still not exec; GraphQL Read / Write unlocked both. The spec names only `pods:write` and `pods:read`. Serverless worker logs behave the same way ([#104](https://github.com/litkhai/runpod-hols/issues/104)).
+**The key needs GraphQL access.** With the lab key (GraphQL None) exec answered `403 This API key cannot run commands on pods` and logs `403 Access to the requested resource was denied`. A key with REST *All resources* and GraphQL Read only got logs but still not exec; GraphQL Read / Write unlocked both. The spec names only `pods:write` and `pods:read`. Serverless worker logs behave the same way ([#104](https://github.com/litkhai/notes-on-runpod/issues/104)).
 
 Three CPU Pods of about two minutes each, about USD 0.01 in all.
 
@@ -175,7 +175,7 @@ The SDK and the console disagree:
 
 `launch.py` pins `volume_mount_path="/workspace"` so the path matches the console, the docs and the other labs. If you call `create_pod` yourself and skip that argument, your persistent disk lands somewhere else and nothing warns you.
 
-That applies to GPU Pods. A CPU Pod gets no volume disk: SDK 2.x rejects `volume_mount_path` there, and SDK 1.12 dropped `volume_in_gb`. The Pod came up with `volumeInGb` 0, and `df` showed `/workspace` on the same 10 GB overlay as `/`. Anything written there is gone at terminate, and at stop as well. Persistent storage on CPU Pods is [#16](https://github.com/litkhai/runpod-hols/issues/16).
+That applies to GPU Pods. A CPU Pod gets no volume disk: SDK 2.x rejects `volume_mount_path` there, and SDK 1.12 dropped `volume_in_gb`. The Pod came up with `volumeInGb` 0, and `df` showed `/workspace` on the same 10 GB overlay as `/`. Anything written there is gone at terminate, and at stop as well. Persistent storage on CPU Pods is [#16](https://github.com/litkhai/notes-on-runpod/issues/16).
 
 ### Verified
 
@@ -194,7 +194,7 @@ Run end to end on 2026-11-05 with `runpod` 1.12.0, CPU Pod `cpu3c-2-4`, from the
 
 The whole run cost under one cent. Not checked in this run: JupyterLab on 8888, `--stop`, a GPU Pod from this script — all three were checked on 2026-11-26, below ([`terraform/02-pod`](../../terraform/02-pod) launched GPU Pods on 2026-10-16).
 
-**Re-run on `runpod` 2.4.0, 2026-11-24** ([#126](https://github.com/litkhai/runpod-hols/issues/126)), with the lab key (GraphQL None):
+**Re-run on `runpod` 2.4.0, 2026-11-24** ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)), with the lab key (GraphQL None):
 
 | Step | Result |
 |---|---|
@@ -209,9 +209,9 @@ The whole run cost under one cent. Not checked in this run: JupyterLab on 8888, 
 
 About 8 minutes, under one cent.
 
-**Image `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`, 2026-11-26** ([#143](https://github.com/litkhai/runpod-hols/issues/143)); `DEFAULT_IMAGE` was 1.0.7 before. `launch.py --gpu` on an L4 (A5000, RTX 2000 Ada and A4000 had no stock): SSH after 188 s, `NVIDIA L4` driver 595.112.07, torch 2.9.1+cu128 with `torch.cuda.is_available()` True and a CUDA matmul, Python 3.12.3, Ubuntu 24.04.5. Port 8888 was not listening — `launch.py` does not ask for JupyterLab (`startJupyter` defaults to false). A separate REST v2 Pod with `startJupyter: true` on the same image served JupyterLab's login page on the 8888 proxy 126 s after create. Both Pods terminated.
+**Image `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`, 2026-11-26** ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)); `DEFAULT_IMAGE` was 1.0.7 before. `launch.py --gpu` on an L4 (A5000, RTX 2000 Ada and A4000 had no stock): SSH after 188 s, `NVIDIA L4` driver 595.112.07, torch 2.9.1+cu128 with `torch.cuda.is_available()` True and a CUDA matmul, Python 3.12.3, Ubuntu 24.04.5. Port 8888 was not listening — `launch.py` does not ask for JupyterLab (`startJupyter` defaults to false). A separate REST v2 Pod with `startJupyter: true` on the same image served JupyterLab's login page on the 8888 proxy 126 s after create. Both Pods terminated.
 
-**`teardown.py --stop`, 2026-11-26** ([#153](https://github.com/litkhai/runpod-hols/issues/153)). `launch.py --gpu` was refused for RTX A4000 (catalog stock `LOW`), A4500, A5000, RTX 2000 Ada and RTX 4000 Ada (*no longer any instances available*) and created an L4 in EUR-IS-1 at $0.69/hr.
+**`teardown.py --stop`, 2026-11-26** ([#153](https://github.com/litkhai/notes-on-runpod/issues/153)). `launch.py --gpu` was refused for RTX A4000 (catalog stock `LOW`), A4500, A5000, RTX 2000 Ada and RTX 4000 Ada (*no longer any instances available*) and created an L4 in EUR-IS-1 at $0.69/hr.
 
 | Step | Result |
 |---|---|
@@ -252,7 +252,7 @@ uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.txt   # runpod~=2.4.0
 ```
 
-`runpod` 2.x 는 Pod 호출에 REST API v2 를 쓰므로 GraphQL 을 None 으로 둔 실습용 키로 동작합니다 ([#126](https://github.com/litkhai/runpod-hols/issues/126)). 2026-11-24 전까지는 GraphQL 을 쓰는 1.12 로 고정했습니다. 포팅은 기동 호출만의 문제가 아니었습니다.
+`runpod` 2.x 는 Pod 호출에 REST API v2 를 쓰므로 GraphQL 을 None 으로 둔 실습용 키로 동작합니다 ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)). 2026-11-24 전까지는 GraphQL 을 쓰는 1.12 로 고정했습니다. 포팅은 기동 호출만의 문제가 아니었습니다.
 
 - `get_pods()` 는 REST 객체 — `status`, `image`, `cost`, `gpu`/`cpu`, `ssh.direct` — 를 돌려줍니다. 1.x 의 `desiredStatus`, `imageName`, `costPerHr`, `uptimeSeconds` 는 없고, 이 이름으로 거르면 아무것도 걸리지 않아 `launch.py` 의 중복 기동 방지가 작동하지 않습니다.
 - `create_pod` 은 네트워크 볼륨 없는 CPU Pod 에 `volume_mount_path` 를 주면 거부하므로, `launch.py` 는 CPU 에는 볼륨을 보내지 않습니다.
@@ -364,7 +364,7 @@ python teardown.py --all    # 계정의 모든 Pod
 
 ### SSH 없이 — exec 와 로그
 
-REST v2 는 SSH 키·포트·공인 IP 없이 HTTPS 로 Pod 안에서 명령을 실행하고 로그를 스트리밍합니다. 2026-11-24 에 `startSsh` 와 포트 없이 만든 `cpu3c` 2 vCPU CPU Pod 에서 실행했습니다 ([#112](https://github.com/litkhai/runpod-hols/issues/112)).
+REST v2 는 SSH 키·포트·공인 IP 없이 HTTPS 로 Pod 안에서 명령을 실행하고 로그를 스트리밍합니다. 2026-11-24 에 `startSsh` 와 포트 없이 만든 `cpu3c` 2 vCPU CPU Pod 에서 실행했습니다 ([#112](https://github.com/litkhai/notes-on-runpod/issues/112)).
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods/$POD_ID/exec -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -382,7 +382,7 @@ curl -sN -m 15 -H "Authorization: Bearer $RUNPOD_API_KEY" "https://api.runpod.io
 | `echo marker > /proc/1/fd/1` | 그 줄이 로그 스트림에 `source: container` 로 나타남 |
 | `logs?tail=20` | `system` 줄 (이미지 pull, 컨테이너 시작) 과 `container` 줄 (이미지 시작 스크립트). `source=` 로 하나만 고를 수 있음 |
 
-**키에 GraphQL 권한이 필요합니다.** 실습용 키 (GraphQL None) 로는 exec 가 `403 This API key cannot run commands on pods`, 로그가 `403 Access to the requested resource was denied` 였습니다. REST *All resources* 에 GraphQL Read only 를 준 키는 로그는 됐지만 exec 는 여전히 안 됐고, GraphQL Read / Write 를 주자 둘 다 됐습니다. 스펙에는 `pods:write` 와 `pods:read` 만 적혀 있습니다. Serverless 워커 로그도 같습니다 ([#104](https://github.com/litkhai/runpod-hols/issues/104)).
+**키에 GraphQL 권한이 필요합니다.** 실습용 키 (GraphQL None) 로는 exec 가 `403 This API key cannot run commands on pods`, 로그가 `403 Access to the requested resource was denied` 였습니다. REST *All resources* 에 GraphQL Read only 를 준 키는 로그는 됐지만 exec 는 여전히 안 됐고, GraphQL Read / Write 를 주자 둘 다 됐습니다. 스펙에는 `pods:write` 와 `pods:read` 만 적혀 있습니다. Serverless 워커 로그도 같습니다 ([#104](https://github.com/litkhai/notes-on-runpod/issues/104)).
 
 약 2분짜리 CPU Pod 세 개, 합계 약 USD 0.01.
 
@@ -397,7 +397,7 @@ SDK 와 콘솔이 다릅니다.
 
 `launch.py` 는 `volume_mount_path="/workspace"` 를 명시해 콘솔·문서·다른 실습과 경로를 맞춥니다. `create_pod` 을 직접 호출하면서 이 인자를 빠뜨리면 영구 디스크가 다른 곳에 붙고, 아무 경고도 나오지 않습니다.
 
-이는 GPU Pod 이야기입니다. CPU Pod 에는 볼륨 디스크가 없습니다. SDK 2.x 는 거기에 `volume_mount_path` 를 주면 거부하고, SDK 1.12 는 `volume_in_gb` 를 보내지 않았습니다. Pod 은 `volumeInGb` 0 으로 떴고, `df` 로 보면 `/workspace` 가 `/` 와 같은 10 GB overlay 위에 있었습니다. 여기에 쓴 것은 삭제 때는 물론 중지 때도 사라집니다. CPU Pod 의 영구 스토리지는 [#16](https://github.com/litkhai/runpod-hols/issues/16) 에서 다룹니다.
+이는 GPU Pod 이야기입니다. CPU Pod 에는 볼륨 디스크가 없습니다. SDK 2.x 는 거기에 `volume_mount_path` 를 주면 거부하고, SDK 1.12 는 `volume_in_gb` 를 보내지 않았습니다. Pod 은 `volumeInGb` 0 으로 떴고, `df` 로 보면 `/workspace` 가 `/` 와 같은 10 GB overlay 위에 있었습니다. 여기에 쓴 것은 삭제 때는 물론 중지 때도 사라집니다. CPU Pod 의 영구 스토리지는 [#16](https://github.com/litkhai/notes-on-runpod/issues/16) 에서 다룹니다.
 
 ### 검증 내역
 
@@ -416,7 +416,7 @@ SDK 와 콘솔이 다릅니다.
 
 전체 비용은 1센트 미만이었습니다. 이 실행에서 확인하지 않은 것: 8888 의 JupyterLab, `--stop`, 이 스크립트로 GPU Pod 기동. 세 가지 모두 2026-11-26 에 확인했다 (아래) ([`terraform/02-pod`](../../terraform/02-pod) 이 2026-10-16 에 GPU Pod 을 띄움).
 
-**`runpod` 2.4.0 재실행, 2026-11-24** ([#126](https://github.com/litkhai/runpod-hols/issues/126)), 실습용 키 (GraphQL None):
+**`runpod` 2.4.0 재실행, 2026-11-24** ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)), 실습용 키 (GraphQL None):
 
 | 단계 | 결과 |
 |---|---|
@@ -431,9 +431,9 @@ SDK 와 콘솔이 다릅니다.
 
 약 8분, 1센트 미만.
 
-**이미지 `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`, 2026-11-26** ([#143](https://github.com/litkhai/runpod-hols/issues/143)). 그전 `DEFAULT_IMAGE` 는 1.0.7. L4 에서 `launch.py --gpu` (A5000, RTX 2000 Ada, A4000 은 재고 없음): 188초 뒤 SSH, `NVIDIA L4` 드라이버 595.112.07, torch 2.9.1+cu128 에서 `torch.cuda.is_available()` True 와 CUDA 행렬곱, Python 3.12.3, Ubuntu 24.04.5. 8888 포트는 열려 있지 않았다. `launch.py` 가 JupyterLab 을 요청하지 않기 때문이다 (`startJupyter` 기본값 false). 같은 이미지로 `startJupyter: true` 를 준 REST v2 Pod 를 따로 만들었더니 생성 126초 뒤 8888 프록시에서 JupyterLab 로그인 페이지가 나왔다. 두 Pod 모두 삭제했다.
+**이미지 `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`, 2026-11-26** ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)). 그전 `DEFAULT_IMAGE` 는 1.0.7. L4 에서 `launch.py --gpu` (A5000, RTX 2000 Ada, A4000 은 재고 없음): 188초 뒤 SSH, `NVIDIA L4` 드라이버 595.112.07, torch 2.9.1+cu128 에서 `torch.cuda.is_available()` True 와 CUDA 행렬곱, Python 3.12.3, Ubuntu 24.04.5. 8888 포트는 열려 있지 않았다. `launch.py` 가 JupyterLab 을 요청하지 않기 때문이다 (`startJupyter` 기본값 false). 같은 이미지로 `startJupyter: true` 를 준 REST v2 Pod 를 따로 만들었더니 생성 126초 뒤 8888 프록시에서 JupyterLab 로그인 페이지가 나왔다. 두 Pod 모두 삭제했다.
 
-**`teardown.py --stop`, 2026-11-26** ([#153](https://github.com/litkhai/runpod-hols/issues/153)). `launch.py --gpu` 는 RTX A4000 (카탈로그 재고 `LOW`), A4500, A5000, RTX 2000 Ada, RTX 4000 Ada 에서 거부됐고 (*no longer any instances available*), EUR-IS-1 의 L4 를 시간당 $0.69 에 만들었다.
+**`teardown.py --stop`, 2026-11-26** ([#153](https://github.com/litkhai/notes-on-runpod/issues/153)). `launch.py --gpu` 는 RTX A4000 (카탈로그 재고 `LOW`), A4500, A5000, RTX 2000 Ada, RTX 4000 Ada 에서 거부됐고 (*no longer any instances available*), EUR-IS-1 의 L4 를 시간당 $0.69 에 만들었다.
 
 | 단계 | 결과 |
 |---|---|

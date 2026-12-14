@@ -10,7 +10,7 @@ permalink: /about/
 
 ## English
 
-An unofficial set of hands-on labs for [Runpod](https://runpod.io), written while learning the platform. Source at [litkhai/runpod-hols](https://github.com/litkhai/runpod-hols).
+An unofficial set of hands-on labs for [Runpod](https://runpod.io), written while learning the platform. Source at [litkhai/notes-on-runpod](https://github.com/litkhai/notes-on-runpod).
 
 The aim is to understand the Runpod SDK and the AI infrastructure around it by running things, not by reading about them.
 
@@ -31,9 +31,9 @@ Runpod's own documentation and background articles are collected under [Readings
 
 ### License
 
-[MIT](https://github.com/litkhai/runpod-hols/blob/main/LICENSE). Take anything here and use it.
+[MIT](https://github.com/litkhai/notes-on-runpod/blob/main/LICENSE). Take anything here and use it.
 
-`serverless/01-hello-worker` derives from `runpod-workers/worker-template`, which is MIT licensed; its copyright notice travels with the repo in [NOTICE](https://github.com/litkhai/runpod-hols/blob/main/NOTICE).
+`serverless/01-hello-worker` derives from `runpod-workers/worker-template`, which is MIT licensed; its copyright notice travels with the repo in [NOTICE](https://github.com/litkhai/notes-on-runpod/blob/main/NOTICE).
 
 ### Not affiliated with Runpod
 
@@ -45,7 +45,7 @@ An independent learning exercise. Nothing here is reviewed or endorsed by Runpod
 
 ## 한국어
 
-[Runpod](https://runpod.io) 을 배우면서 작성한 비공식 실습 자료입니다. 소스는 [litkhai/runpod-hols](https://github.com/litkhai/runpod-hols) 에 있습니다.
+[Runpod](https://runpod.io) 을 배우면서 작성한 비공식 실습 자료입니다. 소스는 [litkhai/notes-on-runpod](https://github.com/litkhai/notes-on-runpod) 에 있습니다.
 
 목표는 Runpod SDK 와 그 주변 AI 인프라를, 읽어서가 아니라 직접 돌려보면서 이해하는 것입니다.
 
@@ -66,9 +66,9 @@ Runpod 공식 문서와 배경 자료는 [Readings]({{ '/readings/' | relative_u
 
 ### 라이선스
 
-[MIT](https://github.com/litkhai/runpod-hols/blob/main/LICENSE). 여기 있는 것은 무엇이든 가져다 쓰셔도 됩니다.
+[MIT](https://github.com/litkhai/notes-on-runpod/blob/main/LICENSE). 여기 있는 것은 무엇이든 가져다 쓰셔도 됩니다.
 
-`serverless/01-hello-worker` 는 MIT 라이선스인 `runpod-workers/worker-template` 에서 파생됐으며, 원본 저작권 표시는 [NOTICE](https://github.com/litkhai/runpod-hols/blob/main/NOTICE) 에 함께 담았습니다.
+`serverless/01-hello-worker` 는 MIT 라이선스인 `runpod-workers/worker-template` 에서 파생됐으며, 원본 저작권 표시는 [NOTICE](https://github.com/litkhai/notes-on-runpod/blob/main/NOTICE) 에 함께 담았습니다.
 
 ### Runpod 과 무관합니다
 
@@ -80,7 +80,7 @@ Runpod 공식 문서와 배경 자료는 [Readings]({{ '/readings/' | relative_u
 
 ## 简体中文
 
-一套非官方的 [Runpod](https://runpod.io) 实践实验，在学习这个平台的过程中写成。源代码在 [litkhai/runpod-hols](https://github.com/litkhai/runpod-hols)。
+一套非官方的 [Runpod](https://runpod.io) 实践实验，在学习这个平台的过程中写成。源代码在 [litkhai/notes-on-runpod](https://github.com/litkhai/notes-on-runpod)。
 
 目标是通过实际运行，而不是阅读，来理解 Runpod SDK 及其周边的 AI 基础设施。
 
@@ -101,9 +101,9 @@ Runpod 官方文档和背景文章汇总在 [Readings]({{ '/readings/' | relativ
 
 ### 许可证
 
-[MIT](https://github.com/litkhai/runpod-hols/blob/main/LICENSE)。这里的任何内容都可以拿去使用。
+[MIT](https://github.com/litkhai/notes-on-runpod/blob/main/LICENSE)。这里的任何内容都可以拿去使用。
 
-`serverless/01-hello-worker` 派生自采用 MIT 许可证的 `runpod-workers/worker-template`，其版权声明随仓库一起保存在 [NOTICE](https://github.com/litkhai/runpod-hols/blob/main/NOTICE) 中。
+`serverless/01-hello-worker` 派生自采用 MIT 许可证的 `runpod-workers/worker-template`，其版权声明随仓库一起保存在 [NOTICE](https://github.com/litkhai/notes-on-runpod/blob/main/NOTICE) 中。
 
 ### 与 Runpod 无关
 
@@ -115,7 +115,7 @@ Runpod 官方文档和背景文章汇总在 [Readings]({{ '/readings/' | relativ
 
 ## 日本語
 
-[Runpod](https://runpod.io) の非公式ハンズオンラボ集です。プラットフォームを学びながら書きました。ソースは [litkhai/runpod-hols](https://github.com/litkhai/runpod-hols) にあります。
+[Runpod](https://runpod.io) の非公式ハンズオンラボ集です。プラットフォームを学びながら書きました。ソースは [litkhai/notes-on-runpod](https://github.com/litkhai/notes-on-runpod) にあります。
 
 目的は、Runpod SDK とその周辺の AI インフラを、読むのではなく実際に動かして理解することです。
 
@@ -136,9 +136,9 @@ Runpod 公式ドキュメントと背景記事は [Readings]({{ '/readings/' | r
 
 ### ライセンス
 
-[MIT](https://github.com/litkhai/runpod-hols/blob/main/LICENSE)。ここにあるものは何でも自由に使ってください。
+[MIT](https://github.com/litkhai/notes-on-runpod/blob/main/LICENSE)。ここにあるものは何でも自由に使ってください。
 
-`serverless/01-hello-worker` は MIT ライセンスの `runpod-workers/worker-template` から派生しており、その著作権表示は [NOTICE](https://github.com/litkhai/runpod-hols/blob/main/NOTICE) としてリポジトリに同梱しています。
+`serverless/01-hello-worker` は MIT ライセンスの `runpod-workers/worker-template` から派生しており、その著作権表示は [NOTICE](https://github.com/litkhai/notes-on-runpod/blob/main/NOTICE) としてリポジトリに同梱しています。
 
 ### Runpod とは無関係です
 

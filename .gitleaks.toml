@@ -1,4 +1,4 @@
-# gitleaks configuration for runpod-hols (layout follows clickhouse-hols)
+# gitleaks configuration for notes-on-runpod (layout follows clickhouse-hols)
 #
 # This repository is public and every lab talks to the Runpod API, so a Runpod
 # API key is the secret most likely to be committed by accident. The default

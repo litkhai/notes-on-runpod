@@ -20,7 +20,7 @@
 
 A Pod has a Pod volume *or* a network volume at `/workspace`, not both. REST v1, which these runs used, said *"If attached, a network volume replaces the Pod network volume"*; REST v2 rejects the pair with a 400 — `mounts.persistent` (the Pod volume) and `mounts.network` are mutually exclusive, and `persistent` is not allowed on CPU Pods at all ([`Mounts`](https://api.runpod.io/v2/openapi.json), read 2026-11-24).
 
-The lab now calls REST v2 ([#101](https://github.com/litkhai/runpod-hols/issues/101)): `lab.py status` was run against it on 2026-11-24; create, stop, start and delete were not re-run. The results below were recorded on REST v1, so they use its field names (`volumeInGb`, `costPerHr`).
+The lab now calls REST v2 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)): `lab.py status` was run against it on 2026-11-24; create, stop, start and delete were not re-run. The results below were recorded on REST v1, so they use its field names (`volumeInGb`, `costPerHr`).
 
 ### Files
 
@@ -30,7 +30,7 @@ The lab now calls REST v2 ([#101](https://github.com/litkhai/runpod-hols/issues/
 | `marks.sh` | Runs inside the Pod: `write <tag>` puts a marker in `/root` and `/workspace`, `check` lists them with the filesystem under each |
 | `common.py` | `.env` loading and REST calls, standard library only |
 
-The lab calls the REST API directly rather than the Python SDK, whose Pod calls changed shape in 2.0 ([#37](https://github.com/litkhai/runpod-hols/issues/37)). `python3` from the system is enough.
+The lab calls the REST API directly rather than the Python SDK, whose Pod calls changed shape in 2.0 ([#37](https://github.com/litkhai/notes-on-runpod/issues/37)). `python3` from the system is enough.
 
 ### Step 1 — Pod volume: stop and resume
 
@@ -132,7 +132,7 @@ Use it for read-mostly data that several regions need — weights, configs, data
 
 ### Re-run on REST v2 (2026-11-24)
 
-The same steps through REST v2 ([#123](https://github.com/litkhai/runpod-hols/issues/123)). The RTX 4090 default had no stock in EU-RO-1, so step 1 ran on an L4 (`--gpu "NVIDIA L4"`, USD 0.69/hr):
+The same steps through REST v2 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)). The RTX 4090 default had no stock in EU-RO-1, so step 1 ran on an L4 (`--gpu "NVIDIA L4"`, USD 0.69/hr):
 
 | Step | Result |
 |---|---|
@@ -145,7 +145,7 @@ The same steps through REST v2 ([#123](https://github.com/litkhai/runpod-hols/is
 
 ### Another data center: US-MO-2 (2026-11-27)
 
-The same steps through REST v2 in US-MO-2 ([#168](https://github.com/litkhai/runpod-hols/issues/168)), Secure Cloud, the same image and `marks.sh`, about seven minutes, about USD 0.03. Network volume type `STANDARD`.
+The same steps through REST v2 in US-MO-2 ([#168](https://github.com/litkhai/notes-on-runpod/issues/168)), Secure Cloud, the same image and `marks.sh`, about seven minutes, about USD 0.03. Network volume type `STANDARD`.
 
 | Step | Result |
 |---|---|
@@ -194,7 +194,7 @@ Not run: data centers other than EU-RO-1 and US-MO-2, a Pod volume on a host whe
 
 Pod 은 `/workspace` 에 Pod 볼륨 *또는* 네트워크 볼륨을 가집니다. 둘 다는 아닙니다. 이 측정에 쓴 REST v1 은 *"If attached, a network volume replaces the Pod network volume"* 라고 했고, REST v2 는 둘을 함께 주면 400 으로 거부합니다. `mounts.persistent` (Pod 볼륨) 와 `mounts.network` 는 함께 쓸 수 없고, CPU Pod 에는 `persistent` 자체가 허용되지 않습니다 ([`Mounts`](https://api.runpod.io/v2/openapi.json), 2026-11-24 확인).
 
-실습은 이제 REST v2 를 호출합니다 ([#101](https://github.com/litkhai/runpod-hols/issues/101)). 2026-11-24 에 `lab.py status` 를 v2 로 실행했고, 생성·중지·시작·삭제는 다시 실행하지 않았습니다. 아래 결과는 REST v1 에서 기록했으므로 v1 필드 이름 (`volumeInGb`, `costPerHr`) 을 씁니다.
+실습은 이제 REST v2 를 호출합니다 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)). 2026-11-24 에 `lab.py status` 를 v2 로 실행했고, 생성·중지·시작·삭제는 다시 실행하지 않았습니다. 아래 결과는 REST v1 에서 기록했으므로 v1 필드 이름 (`volumeInGb`, `costPerHr`) 을 씁니다.
 
 ### 파일 구성
 
@@ -204,7 +204,7 @@ Pod 은 `/workspace` 에 Pod 볼륨 *또는* 네트워크 볼륨을 가집니다
 | `marks.sh` | Pod 안에서 실행. `write <tag>` 는 `/root` 와 `/workspace` 에 표식을 쓰고, `check` 는 각 경로의 파일시스템과 함께 표식을 보여줌 |
 | `common.py` | `.env` 로딩과 REST 호출. 표준 라이브러리만 사용 |
 
-Python SDK 는 2.0 에서 Pod 호출 형태가 바뀌었으므로 ([#37](https://github.com/litkhai/runpod-hols/issues/37)) REST API 를 직접 호출합니다. 시스템 `python3` 로 충분합니다.
+Python SDK 는 2.0 에서 Pod 호출 형태가 바뀌었으므로 ([#37](https://github.com/litkhai/notes-on-runpod/issues/37)) REST API 를 직접 호출합니다. 시스템 `python3` 로 충분합니다.
 
 ### 1단계 — Pod 볼륨: 중지와 재개
 
@@ -306,7 +306,7 @@ mfs#euro.runpod.net:9421  2.3P  1.9P  399T  83% /workspace
 
 ### REST v2 로 재실행 (2026-11-24)
 
-같은 단계를 REST v2 로 실행했습니다 ([#123](https://github.com/litkhai/runpod-hols/issues/123)). 기본값 RTX 4090 이 EU-RO-1 에 재고가 없어 1단계는 L4 (`--gpu "NVIDIA L4"`, 시간당 USD 0.69) 로 했습니다.
+같은 단계를 REST v2 로 실행했습니다 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)). 기본값 RTX 4090 이 EU-RO-1 에 재고가 없어 1단계는 L4 (`--gpu "NVIDIA L4"`, 시간당 USD 0.69) 로 했습니다.
 
 | 단계 | 결과 |
 |---|---|
@@ -319,7 +319,7 @@ mfs#euro.runpod.net:9421  2.3P  1.9P  399T  83% /workspace
 
 ### 다른 데이터센터: US-MO-2 (2026-11-27)
 
-같은 단계를 REST v2 로 US-MO-2 에서 실행했습니다 ([#168](https://github.com/litkhai/runpod-hols/issues/168)). Secure Cloud, 같은 이미지와 `marks.sh`, 약 7분, 약 USD 0.03. 네트워크 볼륨 유형은 `STANDARD`.
+같은 단계를 REST v2 로 US-MO-2 에서 실행했습니다 ([#168](https://github.com/litkhai/notes-on-runpod/issues/168)). Secure Cloud, 같은 이미지와 `marks.sh`, 약 7분, 약 USD 0.03. 네트워크 볼륨 유형은 `STANDARD`.
 
 | 단계 | 결과 |
 |---|---|

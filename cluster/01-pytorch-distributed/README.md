@@ -8,7 +8,7 @@
 
 **Goal:** measure how fast GPUs exchange gradients, first inside one Pod, then across the nodes of an Instant Cluster, and see what that does to data-parallel training.
 
-**Time:** ~15 minutes per Pod · **Cost:** stage 1 about USD 0.40 on 2026-11-07 (two Pods, 7 and 3 minutes); stage 2 USD 13.86 on 2026-11-07 (2 × 8 A100 SXM, billed 27 minutes) and USD 2.06 on 2026-11-08 (rerun, billed about 4 minutes), per Runpod's billing records, both credited back as USD 16 ([#52](https://github.com/litkhai/runpod-hols/issues/52))
+**Time:** ~15 minutes per Pod · **Cost:** stage 1 about USD 0.40 on 2026-11-07 (two Pods, 7 and 3 minutes); stage 2 USD 13.86 on 2026-11-07 (2 × 8 A100 SXM, billed 27 minutes) and USD 2.06 on 2026-11-08 (rerun, billed about 4 minutes), per Runpod's billing records, both credited back as USD 16 ([#52](https://github.com/litkhai/notes-on-runpod/issues/52))
 
 ### Files
 
@@ -57,7 +57,7 @@ What the numbers say:
 
 Raw files: [`results/2x4090/`](./results/2x4090/), [`results/2xA100SXM/`](./results/2xA100SXM/).
 
-**Re-run on REST v2, 2026-11-24** ([#123](https://github.com/litkhai/runpod-hols/issues/123)): the same 2× RTX 4090 run on another host, after four minutes of capacity retries. `topo -m` showed `NODE` (both GPUs on NUMA node 0) instead of `SYS`, NCCL again used `SHM/direct` with P2P disabled — and all-reduce reached only **3.58 GB/s** at 1 GiB (15.6 in November). One GPU trained at 38,418 samples/s (6.7 ms/step), two at 4,281 (119.6 ms/step): scaling **0.06**. The conclusion stands and sharpens: a GeForce pair depends on the host's PCIe path, which the API does not let you choose. Raw files: [`results/2x4090-2026-11-24/`](./results/2x4090-2026-11-24/).
+**Re-run on REST v2, 2026-11-24** ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)): the same 2× RTX 4090 run on another host, after four minutes of capacity retries. `topo -m` showed `NODE` (both GPUs on NUMA node 0) instead of `SYS`, NCCL again used `SHM/direct` with P2P disabled — and all-reduce reached only **3.58 GB/s** at 1 GiB (15.6 in November). One GPU trained at 38,418 samples/s (6.7 ms/step), two at 4,281 (119.6 ms/step): scaling **0.06**. The conclusion stands and sharpens: a GeForce pair depends on the host's PCIe path, which the API does not let you choose. Raw files: [`results/2x4090-2026-11-24/`](./results/2x4090-2026-11-24/).
 
 ### Four H100 SXM in one Pod
 
@@ -87,7 +87,7 @@ The Pod ran 11.5 minutes, about USD 3. Raw files: [`results/4xH100SXM/`](./resul
 
 ### Stage 2 — Instant Cluster, 2 nodes × 8 GPUs
 
-Created in the console (**Clusters → Create cluster**) or over REST v2: `POST /v2/clusters`, `GET /v2/clusters/{id}/pods`, `DELETE /v2/clusters/{id}` (read from the spec on 2026-11-24, [#126](https://github.com/litkhai/runpod-hols/issues/126)). The November runs below used GraphQL `createCluster` / `deleteCluster`, found on 2026-11-07 before REST had cluster endpoints. Pricing read from the form on 2026-11-07: A100 SXM USD 2.15 per GPU-hour, USD 34.37/hr for the smallest cluster (2 Pods × 8 GPUs, 1600 Gbps between nodes); H100 SXM USD 4.79 (USD 76.61/hr); H200 USD 6.35; B200 USD 9.59; B300 USD 10.79.
+Created in the console (**Clusters → Create cluster**) or over REST v2: `POST /v2/clusters`, `GET /v2/clusters/{id}/pods`, `DELETE /v2/clusters/{id}` (read from the spec on 2026-11-24, [#126](https://github.com/litkhai/notes-on-runpod/issues/126)). The November runs below used GraphQL `createCluster` / `deleteCluster`, found on 2026-11-07 before REST had cluster endpoints. Pricing read from the form on 2026-11-07: A100 SXM USD 2.15 per GPU-hour, USD 34.37/hr for the smallest cluster (2 Pods × 8 GPUs, 1600 Gbps between nodes); H100 SXM USD 4.79 (USD 76.61/hr); H200 USD 6.35; B200 USD 9.59; B300 USD 10.79.
 
 **On 2026-11-07 every type was Unavailable**, while single A100 SXM and H100 SXM Pods could be deployed. The console reads availability from GraphQL `gpuTypes { lowestPrice(input: {isCluster: true, podCount: 2, gpuCount: 8, …}) { stockStatus } }`; `stockStatus` is `null` when the form says Unavailable. The REST form is `GET /v2/catalog/gpus/{id}?include=AVAILABILITY&product=CLUSTER&count=8`, which `cluster.py stock` reads. That evening A100 SXM showed `Available` from about 19:29 to 19:36 KST and was gone again by 19:46: stock comes and goes within minutes, so waiting for it is a job for a script.
 
@@ -112,13 +112,13 @@ python3 cluster.py auto auto --hours 48 --gpus "NVIDIA A100-SXM4-80GB,NVIDIA H10
 
 (`type` takes `TRAINING` or `SLURM`), starts a detached watchdog that runs `DELETE /v2/clusters/{id}` 75 minutes later whatever happens, waits for SSH on both nodes, runs `run.sh` on both at once (the cluster variables are read from the container's PID 1, since an SSH session does not inherit them), fetches `results/`, and deletes the cluster. It refuses to create anything above USD 80/hr, the account's spend limit (H100: USD 76.61/hr). Manual steps: `create`, `show`, `push`, `run <tag>`, `pull`, `delete`.
 
-**GraphQL needed `deployCost`.** The REST body has no price field; the REST create has not been run yet ([#126](https://github.com/litkhai/runpod-hols/issues/126)). Without it `createCluster` failed with *"The requested price 0 is less than the current minimum price (14.32)"*. The minimum is per Pod, and `deployCost` is for the whole cluster: 14.32 came back as *"requested price 7.16"*, so the November `cluster.py` offered the minimum × `podCount` (28.64). The Pods were then billed at the list price, USD 17.184/hr each (USD 34.37/hr), not at the offer.
+**GraphQL needed `deployCost`.** The REST body has no price field; the REST create has not been run yet ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)). Without it `createCluster` failed with *"The requested price 0 is less than the current minimum price (14.32)"*. The minimum is per Pod, and `deployCost` is for the whole cluster: 14.32 came back as *"requested price 7.16"*, so the November `cluster.py` offered the minimum × `podCount` (28.64). The Pods were then billed at the list price, USD 17.184/hr each (USD 34.37/hr), not at the offer.
 
-**REST v2 create, 2026-11-24: catalog stock without capacity** ([#130](https://github.com/litkhai/runpod-hols/issues/130)). From 23:15 to 01:15 KST the stock was read every 2 minutes (48 reads) with a create on each hit. The catalog showed A100 SXM cluster stock `LOW` six times between 23:33 and 23:45; every `POST /v2/clusters` answered `400 Insufficient resources`, never a validation error. No cluster was created, nothing was billed, and `spendRate.current` was 0 afterwards. Catalog availability is not a placement guarantee — the create is the real check, so a waiting script has to keep trying after a refusal. The REST create path is still unrun.The REST create path is still unrun.
+**REST v2 create, 2026-11-24: catalog stock without capacity** ([#130](https://github.com/litkhai/notes-on-runpod/issues/130)). From 23:15 to 01:15 KST the stock was read every 2 minutes (48 reads) with a create on each hit. The catalog showed A100 SXM cluster stock `LOW` six times between 23:33 and 23:45; every `POST /v2/clusters` answered `400 Insufficient resources`, never a validation error. No cluster was created, nothing was billed, and `spendRate.current` was 0 afterwards. Catalog availability is not a placement guarantee — the create is the real check, so a waiting script has to keep trying after a refusal. The REST create path is still unrun.The REST create path is still unrun.
 
-**Second wait, 2026-11-25** ([#19](https://github.com/litkhai/runpod-hols/issues/19)). A one-off stock read at 18:50 KST showed A100 SXM cluster stock `LOW` (USD 2.19/GPU/hr Secure). The same script then read the stock every 2 minutes from 18:53 to 20:53 (60 reads) and every read was `NONE`, so no create was sent. Nothing was created or billed; afterwards there were no clusters or Pods and `spendRate.current` was 0. A single `LOW` read is not worth acting on later — create on the read itself.
+**Second wait, 2026-11-25** ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)). A one-off stock read at 18:50 KST showed A100 SXM cluster stock `LOW` (USD 2.19/GPU/hr Secure). The same script then read the stock every 2 minutes from 18:53 to 20:53 (60 reads) and every read was `NONE`, so no create was sent. Nothing was created or billed; afterwards there were no clusters or Pods and `spendRate.current` was 0. A single `LOW` read is not worth acting on later — create on the read itself.
 
-**REST v2 create works: H100 SXM, 2026-11-26** ([#19](https://github.com/litkhai/runpod-hols/issues/19)). The wait script read stock for A100 SXM, then H100 SXM, every 2 minutes. From 15:22 KST both showed `LOW` on 14 reads; 11 creates were refused with `400 Insufficient resources` and 2 with `409 GPU_CONCURRENCY_EXCEEDED` (*"This account's plan allows 16 concurrent GPUs across Pods and Serverless; 2 are in use"* — other labs were running). At 15:49 `POST /v2/clusters` for 2 Pods × 8 H100 SXM succeeded, in AP-IN-1:
+**REST v2 create works: H100 SXM, 2026-11-26** ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)). The wait script read stock for A100 SXM, then H100 SXM, every 2 minutes. From 15:22 KST both showed `LOW` on 14 reads; 11 creates were refused with `400 Insufficient resources` and 2 with `409 GPU_CONCURRENCY_EXCEEDED` (*"This account's plan allows 16 concurrent GPUs across Pods and Serverless; 2 are in use"* — other labs were running). At 15:49 `POST /v2/clusters` for 2 Pods × 8 H100 SXM succeeded, in AP-IN-1:
 
 | Check | Result |
 |---|---|
@@ -188,7 +188,7 @@ Raw files: [`results/2x8xA100SXM-cluster/nccl-ib.txt`](./results/2x8xA100SXM-clu
 
 ### Stage 2 on H100 SXM — InfiniBand works (2026-11-26)
 
-`cluster.py auto auto --gpus "NVIDIA H100 80GB HBM3,NVIDIA A100-SXM4-80GB" --stop 25 --max-per-hr 90` ([#19](https://github.com/litkhai/runpod-hols/issues/19)). The cluster image `runpod/pytorch:1.0.7-cu1300-torch291-ubuntu2404-cluster` (torch 2.9.1+cu130, NCCL 2.27.7), AP-IN-1:
+`cluster.py auto auto --gpus "NVIDIA H100 80GB HBM3,NVIDIA A100-SXM4-80GB" --stop 25 --max-per-hr 90` ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)). The cluster image `runpod/pytorch:1.0.7-cu1300-torch291-ubuntu2404-cluster` (torch 2.9.1+cu130, NCCL 2.27.7), AP-IN-1:
 
 | 2026-11-26, AP-IN-1 | 2 nodes × 8 H100 SXM 80GB |
 |---|---|
@@ -215,7 +215,7 @@ Raw files: [`results/2x8xH100SXM-cluster/`](./results/2x8xH100SXM-cluster/).
 
 **목표:** GPU 끼리 기울기를 얼마나 빨리 주고받는지 Pod 한 대 안에서, 그다음 Instant Cluster 의 노드 사이에서 재고, 그것이 데이터 병렬 학습에 어떤 영향을 주는지 본다.
 
-**시간:** Pod 당 약 15분 · **비용:** 1단계는 2026-11-07 기준 약 USD 0.40 (Pod 두 대, 7분과 3분). 2단계는 Runpod 청구 기록 기준 2026-11-07 USD 13.86 (A100 SXM 2 × 8장, 27분 과금), 2026-11-08 재실행 USD 2.06 (약 4분 과금). 두 건 모두 USD 16 크레딧으로 돌려받음 ([#52](https://github.com/litkhai/runpod-hols/issues/52))
+**시간:** Pod 당 약 15분 · **비용:** 1단계는 2026-11-07 기준 약 USD 0.40 (Pod 두 대, 7분과 3분). 2단계는 Runpod 청구 기록 기준 2026-11-07 USD 13.86 (A100 SXM 2 × 8장, 27분 과금), 2026-11-08 재실행 USD 2.06 (약 4분 과금). 두 건 모두 USD 16 크레딧으로 돌려받음 ([#52](https://github.com/litkhai/notes-on-runpod/issues/52))
 
 ### 파일
 
@@ -264,7 +264,7 @@ python3 lab.py create --gpu "NVIDIA A100-SXM4-80GB"     # 이어서 태그 2xA10
 
 원본: [`results/2x4090/`](./results/2x4090/), [`results/2xA100SXM/`](./results/2xA100SXM/).
 
-**REST v2 로 재실행, 2026-11-24** ([#123](https://github.com/litkhai/runpod-hols/issues/123)): 같은 2× RTX 4090 실행을 4분간 재고를 재시도한 뒤 다른 호스트에서 했습니다. `topo -m` 은 `SYS` 대신 `NODE` (두 GPU 모두 NUMA 노드 0), NCCL 은 이번에도 P2P 없이 `SHM/direct` — 그런데 1 GiB all-reduce 가 **3.58 GB/s** 에 그쳤습니다 (11월에는 15.6). GPU 1장 38,418 samples/s (6.7 ms/step), 2장 4,281 (119.6 ms/step): 확장 효율 **0.06**. 결론은 그대로이고 더 뚜렷해졌습니다. GeForce 두 장은 호스트의 PCIe 경로에 달려 있고, API 로는 그 경로를 고를 수 없습니다. 원본: [`results/2x4090-2026-11-24/`](./results/2x4090-2026-11-24/).
+**REST v2 로 재실행, 2026-11-24** ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)): 같은 2× RTX 4090 실행을 4분간 재고를 재시도한 뒤 다른 호스트에서 했습니다. `topo -m` 은 `SYS` 대신 `NODE` (두 GPU 모두 NUMA 노드 0), NCCL 은 이번에도 P2P 없이 `SHM/direct` — 그런데 1 GiB all-reduce 가 **3.58 GB/s** 에 그쳤습니다 (11월에는 15.6). GPU 1장 38,418 samples/s (6.7 ms/step), 2장 4,281 (119.6 ms/step): 확장 효율 **0.06**. 결론은 그대로이고 더 뚜렷해졌습니다. GeForce 두 장은 호스트의 PCIe 경로에 달려 있고, API 로는 그 경로를 고를 수 없습니다. 원본: [`results/2x4090-2026-11-24/`](./results/2x4090-2026-11-24/).
 
 ### Pod 한 대에 H100 SXM 4장
 
@@ -294,7 +294,7 @@ Pod 는 11.5분, 약 USD 3. 원본: [`results/4xH100SXM/`](./results/4xH100SXM/)
 
 ### 2단계 — Instant Cluster, 노드 2개 × GPU 8장
 
-콘솔 (**Clusters → Create cluster**) 이나 REST v2 로 만든다. `POST /v2/clusters`, `GET /v2/clusters/{id}/pods`, `DELETE /v2/clusters/{id}` (2026-11-24 스펙에서 확인, [#126](https://github.com/litkhai/runpod-hols/issues/126)). 아래 11월 실행은 REST 에 클러스터 엔드포인트가 없던 2026-11-07 에 찾은 GraphQL `createCluster` / `deleteCluster` 를 썼다. 2026-11-07 화면의 가격: A100 SXM GPU 시간당 USD 2.15, 가장 작은 클러스터(Pod 2개 × GPU 8장, 노드 간 1600 Gbps) 시간당 USD 34.37. H100 SXM USD 4.79 (시간당 USD 76.61), H200 USD 6.35, B200 USD 9.59, B300 USD 10.79.
+콘솔 (**Clusters → Create cluster**) 이나 REST v2 로 만든다. `POST /v2/clusters`, `GET /v2/clusters/{id}/pods`, `DELETE /v2/clusters/{id}` (2026-11-24 스펙에서 확인, [#126](https://github.com/litkhai/notes-on-runpod/issues/126)). 아래 11월 실행은 REST 에 클러스터 엔드포인트가 없던 2026-11-07 에 찾은 GraphQL `createCluster` / `deleteCluster` 를 썼다. 2026-11-07 화면의 가격: A100 SXM GPU 시간당 USD 2.15, 가장 작은 클러스터(Pod 2개 × GPU 8장, 노드 간 1600 Gbps) 시간당 USD 34.37. H100 SXM USD 4.79 (시간당 USD 76.61), H200 USD 6.35, B200 USD 9.59, B300 USD 10.79.
 
 **2026-11-07 에는 모든 종류가 Unavailable 이었다.** 같은 시각 A100 SXM, H100 SXM 단일 Pod 는 배포할 수 있었다. 콘솔은 가용 여부를 GraphQL `gpuTypes { lowestPrice(input: {isCluster: true, podCount: 2, gpuCount: 8, …}) { stockStatus } }` 로 읽고, 화면이 Unavailable 일 때 `stockStatus` 는 `null` 이다. REST 로는 `GET /v2/catalog/gpus/{id}?include=AVAILABILITY&product=CLUSTER&count=8` 이고, `cluster.py stock` 이 이것을 읽는다. 같은 날 저녁 A100 SXM 이 한국 시간 약 19:29–19:36 에 `Available` 이었다가 19:46 에는 다시 사라졌다. 재고는 몇 분 단위로 나고 빠지므로, 기다리는 일은 스크립트에 맡긴다.
 
@@ -310,13 +310,13 @@ python3 cluster.py auto auto --hours 48 --gpus "NVIDIA A100-SXM4-80GB,NVIDIA H10
 
 `auto` 는 2분마다 재고를 확인하고, A100 SXM 이 나오면 위의 영어 절에 있는 본문으로 `POST /v2/clusters` 를 보낸다 (`type` 은 `TRAINING` 또는 `SLURM`). 그다음 무슨 일이 있어도 75분 뒤 `DELETE /v2/clusters/{id}` 를 부르는 분리된 감시 프로세스를 띄우고, 두 노드의 SSH 를 기다려 `run.sh` 를 동시에 돌린다 (SSH 세션은 클러스터 변수를 물려받지 않으므로 컨테이너 PID 1 에서 읽는다). 이어서 `results/` 를 받아 오고 클러스터를 지운다. 시간당 USD 80 (계정의 지출 상한. H100 은 USD 76.61) 을 넘는 것은 만들지 않는다. 수동 단계: `create`, `show`, `push`, `run <tag>`, `pull`, `delete`.
 
-**GraphQL 에는 `deployCost` 가 필요했다.** REST 본문에는 가격 필드가 없고, REST 생성은 아직 실행하지 않았다 ([#126](https://github.com/litkhai/runpod-hols/issues/126)). 빼면 `createCluster` 가 *"The requested price 0 is less than the current minimum price (14.32)"* 로 거절된다. 최소 가격은 Pod 당이고 `deployCost` 는 클러스터 전체 값이다. 14.32 를 넣으면 *"requested price 7.16"* 으로 나뉘어 돌아오므로, 11월의 `cluster.py` 는 최소 가격 × `podCount` (28.64) 로 요청했다. 실제 청구는 요청 값이 아니라 정가, Pod 당 시간당 USD 17.184 (전체 USD 34.37) 였다.
+**GraphQL 에는 `deployCost` 가 필요했다.** REST 본문에는 가격 필드가 없고, REST 생성은 아직 실행하지 않았다 ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)). 빼면 `createCluster` 가 *"The requested price 0 is less than the current minimum price (14.32)"* 로 거절된다. 최소 가격은 Pod 당이고 `deployCost` 는 클러스터 전체 값이다. 14.32 를 넣으면 *"requested price 7.16"* 으로 나뉘어 돌아오므로, 11월의 `cluster.py` 는 최소 가격 × `podCount` (28.64) 로 요청했다. 실제 청구는 요청 값이 아니라 정가, Pod 당 시간당 USD 17.184 (전체 USD 34.37) 였다.
 
-**REST v2 생성, 2026-11-24: 카탈로그에는 재고, 자리는 없음** ([#130](https://github.com/litkhai/runpod-hols/issues/130)). 한국 시간 23:15 부터 01:15 까지 2분마다 재고를 읽고 (48회), 재고가 보일 때마다 생성을 시도했다. 카탈로그는 23:33–23:45 사이 A100 SXM 클러스터 재고를 `LOW` 로 여섯 번 보였지만, `POST /v2/clusters` 는 모두 `400 Insufficient resources` 였다. 검증 오류는 한 번도 없었다. 클러스터는 만들어지지 않았고 과금도 없었으며, 끝난 뒤 `spendRate.current` 는 0 이었다. 카탈로그 재고는 배치를 보장하지 않는다. 실제 확인은 생성 요청이므로, 기다리는 스크립트는 거절 뒤에도 계속 시도해야 한다. REST 생성 경로는 아직 실행되지 않았다.REST 생성 경로는 아직 실행되지 않았다.
+**REST v2 생성, 2026-11-24: 카탈로그에는 재고, 자리는 없음** ([#130](https://github.com/litkhai/notes-on-runpod/issues/130)). 한국 시간 23:15 부터 01:15 까지 2분마다 재고를 읽고 (48회), 재고가 보일 때마다 생성을 시도했다. 카탈로그는 23:33–23:45 사이 A100 SXM 클러스터 재고를 `LOW` 로 여섯 번 보였지만, `POST /v2/clusters` 는 모두 `400 Insufficient resources` 였다. 검증 오류는 한 번도 없었다. 클러스터는 만들어지지 않았고 과금도 없었으며, 끝난 뒤 `spendRate.current` 는 0 이었다. 카탈로그 재고는 배치를 보장하지 않는다. 실제 확인은 생성 요청이므로, 기다리는 스크립트는 거절 뒤에도 계속 시도해야 한다. REST 생성 경로는 아직 실행되지 않았다.REST 생성 경로는 아직 실행되지 않았다.
 
-**두 번째 대기, 2026-11-25** ([#19](https://github.com/litkhai/runpod-hols/issues/19)). 한국 시간 18:50 에 한 번 읽은 A100 SXM 클러스터 재고는 `LOW` 였다 (Secure 기준 GPU당 시간당 USD 2.19). 같은 스크립트로 18:53 부터 20:53 까지 2분마다 읽었는데 (60회) 모두 `NONE` 이라 생성 요청은 한 번도 보내지 않았다. 만들어진 것도 과금도 없었고, 끝난 뒤 클러스터와 Pod 는 없었으며 `spendRate.current` 는 0 이었다. 한 번 본 `LOW` 는 나중에 쓸 수 없다. 읽은 그 자리에서 생성해야 한다.
+**두 번째 대기, 2026-11-25** ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)). 한국 시간 18:50 에 한 번 읽은 A100 SXM 클러스터 재고는 `LOW` 였다 (Secure 기준 GPU당 시간당 USD 2.19). 같은 스크립트로 18:53 부터 20:53 까지 2분마다 읽었는데 (60회) 모두 `NONE` 이라 생성 요청은 한 번도 보내지 않았다. 만들어진 것도 과금도 없었고, 끝난 뒤 클러스터와 Pod 는 없었으며 `spendRate.current` 는 0 이었다. 한 번 본 `LOW` 는 나중에 쓸 수 없다. 읽은 그 자리에서 생성해야 한다.
 
-**REST v2 생성 성공: H100 SXM, 2026-11-26** ([#19](https://github.com/litkhai/runpod-hols/issues/19)). 대기 스크립트가 A100 SXM, H100 SXM 순으로 2분마다 재고를 읽었다. 한국 시간 15:22 부터 14번 읽는 동안 둘 다 `LOW` 였고, 생성 요청은 11번 `400 Insufficient resources`, 2번 `409 GPU_CONCURRENCY_EXCEEDED` (*"This account's plan allows 16 concurrent GPUs across Pods and Serverless; 2 are in use"* — 다른 실습이 돌고 있었다) 로 거절됐다. 15:49 에 Pod 2개 × H100 SXM 8장 `POST /v2/clusters` 가 AP-IN-1 에서 성공했다:
+**REST v2 생성 성공: H100 SXM, 2026-11-26** ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)). 대기 스크립트가 A100 SXM, H100 SXM 순으로 2분마다 재고를 읽었다. 한국 시간 15:22 부터 14번 읽는 동안 둘 다 `LOW` 였고, 생성 요청은 11번 `400 Insufficient resources`, 2번 `409 GPU_CONCURRENCY_EXCEEDED` (*"This account's plan allows 16 concurrent GPUs across Pods and Serverless; 2 are in use"* — 다른 실습이 돌고 있었다) 로 거절됐다. 15:49 에 Pod 2개 × H100 SXM 8장 `POST /v2/clusters` 가 AP-IN-1 에서 성공했다:
 
 | 확인 | 결과 |
 |---|---|
@@ -385,7 +385,7 @@ python3 cluster.py auto auto --hours 48 --gpus "NVIDIA A100-SXM4-80GB,NVIDIA H10
 
 ### 2단계, H100 SXM — InfiniBand 동작 (2026-11-26)
 
-`cluster.py auto auto --gpus "NVIDIA H100 80GB HBM3,NVIDIA A100-SXM4-80GB" --stop 25 --max-per-hr 90` ([#19](https://github.com/litkhai/runpod-hols/issues/19)). 클러스터용 이미지 `runpod/pytorch:1.0.7-cu1300-torch291-ubuntu2404-cluster` (torch 2.9.1+cu130, NCCL 2.27.7), AP-IN-1:
+`cluster.py auto auto --gpus "NVIDIA H100 80GB HBM3,NVIDIA A100-SXM4-80GB" --stop 25 --max-per-hr 90` ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)). 클러스터용 이미지 `runpod/pytorch:1.0.7-cu1300-torch291-ubuntu2404-cluster` (torch 2.9.1+cu130, NCCL 2.27.7), AP-IN-1:
 
 | 2026-11-26, AP-IN-1 | 노드 2개 × H100 SXM 80GB 8장 |
 |---|---|

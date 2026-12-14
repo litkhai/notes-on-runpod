@@ -12,7 +12,7 @@
 
 ### What a template holds
 
-A template is the reusable half of a Pod: image, disks, ports, environment. The Pod adds compute and location. Here the template is created over REST v2 (`POST /v2/templates`; field names changed from v1, [#101](https://github.com/litkhai/runpod-hols/issues/101) — the run below used v1):
+A template is the reusable half of a Pod: image, disks, ports, environment. The Pod adds compute and location. Here the template is created over REST v2 (`POST /v2/templates`; field names changed from v1, [#101](https://github.com/litkhai/notes-on-runpod/issues/101) — the run below used v1):
 
 ```json
 {
@@ -110,7 +110,7 @@ The Pod template deleted at once. A Serverless template did not, in [Serverless 
 
 ### Re-run on REST v2 (2026-11-24)
 
-The same steps through REST v2 ([#123](https://github.com/litkhai/runpod-hols/issues/123)), CPU Pod `cpu3c` in US-CA-2, about eight minutes:
+The same steps through REST v2 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)), CPU Pod `cpu3c` in US-CA-2, about eight minutes:
 
 | Step | Result |
 |---|---|
@@ -123,7 +123,7 @@ The same steps through REST v2 ([#123](https://github.com/litkhai/runpod-hols/is
 
 ### GPU Pod and container start command (2026-11-27)
 
-A one-off run through REST v2 ([#167](https://github.com/litkhai/runpod-hols/issues/167)); `lab.py` still makes a CPU Pod. RTX 2000 Ada in EU-RO-1 (USD 0.24/hr), `runpod/base:1.0.2-ubuntu2404`, about three minutes of Pod time. The template had `category: NVIDIA` and `cmd: ["bash", "-c", "echo template-cmd … >> /hol-start.txt; exec /start.sh"]`. REST v2 calls the console's *Container start command* (`dockerStartCmd` in v1) `cmd` and `entrypoint`, stored together as `args`. A `cmd` replaces the image's `CMD` — `/start.sh` here, which sets up SSH — so this one ends by running it.
+A one-off run through REST v2 ([#167](https://github.com/litkhai/notes-on-runpod/issues/167)); `lab.py` still makes a CPU Pod. RTX 2000 Ada in EU-RO-1 (USD 0.24/hr), `runpod/base:1.0.2-ubuntu2404`, about three minutes of Pod time. The template had `category: NVIDIA` and `cmd: ["bash", "-c", "echo template-cmd … >> /hol-start.txt; exec /start.sh"]`. REST v2 calls the console's *Container start command* (`dockerStartCmd` in v1) `cmd` and `entrypoint`, stored together as `args`. A `cmd` replaces the image's `CMD` — `/start.sh` here, which sets up SSH — so this one ends by running it.
 
 | Step | Result |
 |---|---|
@@ -138,7 +138,7 @@ A one-off run through REST v2 ([#167](https://github.com/litkhai/runpod-hols/iss
 
 ### A secret on a Serverless endpoint (2026-12-07)
 
-A CPU queue endpoint (`cpu3c`, 2 vCPU) on `python:3.12-slim`, its `cmd` installing `runpod` 2.4.1 and starting an inline handler that returns the sha256[:16] of `DEMO_SECRET` ([#175](https://github.com/litkhai/runpod-hols/issues/175)). Env: `DEMO_SECRET` = `{{ RUNPOD_SECRET_hol_pod_03_sls }}`, `GREETING` plain. Under USD 0.05 with a failed first attempt: a `cmd` of `bash -c` with a heredoc never answered (the job timed out); `python -c` worked.
+A CPU queue endpoint (`cpu3c`, 2 vCPU) on `python:3.12-slim`, its `cmd` installing `runpod` 2.4.1 and starting an inline handler that returns the sha256[:16] of `DEMO_SECRET` ([#175](https://github.com/litkhai/notes-on-runpod/issues/175)). Env: `DEMO_SECRET` = `{{ RUNPOD_SECRET_hol_pod_03_sls }}`, `GREETING` plain. Under USD 0.05 with a failed first attempt: a `cmd` of `bash -c` with a heredoc never answered (the job timed out); `python -c` worked.
 
 | Step | Result |
 |---|---|
@@ -178,7 +178,7 @@ Not run: building a custom image (the template reuses `runpod/base`), a template
 
 ### 템플릿에 담기는 것
 
-템플릿은 Pod 의 재사용 가능한 절반입니다. 이미지, 디스크, 포트, 환경변수. Pod 은 여기에 컴퓨트와 위치를 더합니다. 여기서는 REST v2 (`POST /v2/templates`) 로 템플릿을 만듭니다. 필드 이름이 v1 에서 바뀌었고 ([#101](https://github.com/litkhai/runpod-hols/issues/101)), 아래 실행은 v1 로 했습니다.
+템플릿은 Pod 의 재사용 가능한 절반입니다. 이미지, 디스크, 포트, 환경변수. Pod 은 여기에 컴퓨트와 위치를 더합니다. 여기서는 REST v2 (`POST /v2/templates`) 로 템플릿을 만듭니다. 필드 이름이 v1 에서 바뀌었고 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)), 아래 실행은 v1 로 했습니다.
 
 ```json
 {
@@ -276,7 +276,7 @@ Pod 템플릿은 바로 지워졌습니다. [Serverless Lab 03](../../serverless
 
 ### REST v2 로 재실행 (2026-11-24)
 
-같은 단계를 REST v2 로 ([#123](https://github.com/litkhai/runpod-hols/issues/123)), US-CA-2 의 CPU Pod `cpu3c` 로 약 8분 동안 실행했습니다.
+같은 단계를 REST v2 로 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)), US-CA-2 의 CPU Pod `cpu3c` 로 약 8분 동안 실행했습니다.
 
 | 단계 | 결과 |
 |---|---|
@@ -289,7 +289,7 @@ Pod 템플릿은 바로 지워졌습니다. [Serverless Lab 03](../../serverless
 
 ### GPU Pod 과 컨테이너 시작 명령 (2026-11-27)
 
-REST v2 로 한 번 따로 실행했습니다 ([#167](https://github.com/litkhai/runpod-hols/issues/167)). `lab.py` 는 여전히 CPU Pod 을 만듭니다. EU-RO-1 의 RTX 2000 Ada (시간당 USD 0.24), `runpod/base:1.0.2-ubuntu2404`, Pod 시간 약 3분. 템플릿은 `category: NVIDIA` 에 `cmd: ["bash", "-c", "echo template-cmd … >> /hol-start.txt; exec /start.sh"]` 였습니다. 콘솔의 *Container start command* (v1 의 `dockerStartCmd`) 를 REST v2 는 `cmd` 와 `entrypoint` 로 받고, 둘을 합쳐 `args` 에 저장합니다. `cmd` 는 이미지의 `CMD` 를 대체합니다. 이 이미지의 `CMD` 는 SSH 를 띄우는 `/start.sh` 라서, 명령 끝에서 그것을 실행했습니다.
+REST v2 로 한 번 따로 실행했습니다 ([#167](https://github.com/litkhai/notes-on-runpod/issues/167)). `lab.py` 는 여전히 CPU Pod 을 만듭니다. EU-RO-1 의 RTX 2000 Ada (시간당 USD 0.24), `runpod/base:1.0.2-ubuntu2404`, Pod 시간 약 3분. 템플릿은 `category: NVIDIA` 에 `cmd: ["bash", "-c", "echo template-cmd … >> /hol-start.txt; exec /start.sh"]` 였습니다. 콘솔의 *Container start command* (v1 의 `dockerStartCmd`) 를 REST v2 는 `cmd` 와 `entrypoint` 로 받고, 둘을 합쳐 `args` 에 저장합니다. `cmd` 는 이미지의 `CMD` 를 대체합니다. 이 이미지의 `CMD` 는 SSH 를 띄우는 `/start.sh` 라서, 명령 끝에서 그것을 실행했습니다.
 
 | 단계 | 결과 |
 |---|---|
@@ -304,7 +304,7 @@ REST v2 로 한 번 따로 실행했습니다 ([#167](https://github.com/litkhai
 
 ### Serverless 엔드포인트에서 시크릿 쓰기 (2026-12-07)
 
-`python:3.12-slim` 의 CPU 큐 엔드포인트 (`cpu3c`, 2 vCPU) 를 만들고, `cmd` 로 `runpod` 2.4.1 을 설치한 뒤 `DEMO_SECRET` 의 sha256[:16] 을 돌려주는 인라인 핸들러를 띄웠습니다 ([#175](https://github.com/litkhai/runpod-hols/issues/175)). env: `DEMO_SECRET` = `{{ RUNPOD_SECRET_hol_pod_03_sls }}`, `GREETING` 은 일반 값. 실패한 첫 시도를 포함해 USD 0.05 미만. heredoc 을 쓴 `bash -c` `cmd` 는 응답하지 않았고 (작업 타임아웃), `python -c` 는 동작했습니다.
+`python:3.12-slim` 의 CPU 큐 엔드포인트 (`cpu3c`, 2 vCPU) 를 만들고, `cmd` 로 `runpod` 2.4.1 을 설치한 뒤 `DEMO_SECRET` 의 sha256[:16] 을 돌려주는 인라인 핸들러를 띄웠습니다 ([#175](https://github.com/litkhai/notes-on-runpod/issues/175)). env: `DEMO_SECRET` = `{{ RUNPOD_SECRET_hol_pod_03_sls }}`, `GREETING` 은 일반 값. 실패한 첫 시도를 포함해 USD 0.05 미만. heredoc 을 쓴 `bash -c` `cmd` 는 응답하지 않았고 (작업 타임아웃), `python -c` 는 동작했습니다.
 
 | 단계 | 결과 |
 |---|---|

@@ -57,11 +57,11 @@ What the labs need:
 | Deploying Lab 01 through the console | No key needed |
 | Calling a deployed endpoint | Serverless endpoints Read and Write, or only that endpoint |
 | Pod, Serverless, storage and cluster labs on REST | REST Write on Pods, Serverless, Instant clusters, Volumes, Templates, Secrets; Read on Audit logs, Billing, Catalog, Tags, Account; Serverless endpoints Read and Write — the key above |
-| `terraform/` | The key above; checked 2026-11-24 [#115](https://github.com/litkhai/runpod-hols/issues/115). The provider's GraphQL reads of a few deprecated attributes answer 401, shown as warnings |
+| `terraform/` | The key above; checked 2026-11-24 [#115](https://github.com/litkhai/notes-on-runpod/issues/115). The provider's GraphQL reads of a few deprecated attributes answer 401, shown as warnings |
 
 The lab key leaves GraphQL at None on purpose: a GraphQL grant has no per-resource split. Two 403s are not about the key — `GET /v2/tags` answered *Resource tagging is not enabled for this user* with Tags Read granted, and `GET /v2/organization` needs `membership:read`, which this personal account's dialog does not list.
 
-**Exec and logs need GraphQL.** `POST /v2/pods/{id}/exec` needs GraphQL Read / Write on the key; Pod and worker logs need GraphQL Read only ([#112](https://github.com/litkhai/runpod-hols/issues/112), [#104](https://github.com/litkhai/runpod-hols/issues/104)). The lab key keeps GraphQL at None: create a short-lived key for those calls and delete it after.
+**Exec and logs need GraphQL.** `POST /v2/pods/{id}/exec` needs GraphQL Read / Write on the key; Pod and worker logs need GraphQL Read only ([#112](https://github.com/litkhai/notes-on-runpod/issues/112), [#104](https://github.com/litkhai/notes-on-runpod/issues/104)). The lab key keeps GraphQL at None: create a short-lived key for those calls and delete it after.
 
 **Keys now expire.** Since about 2026-11-24 the dialog has an **Expires** date, 30 days ahead by default, and a *Never expire* box; the lab key above stops working on 2026-12-24. Keys made earlier show *Never*.
 
@@ -93,7 +93,7 @@ Before the first lab that creates anything, set a spending limit in the console.
 
 ### Checking the account from the API
 
-These REST v2 reads answer "is anything billing, and what is the account allowed to do" without the console or GraphQL. Read on 2026-11-24 with the lab key ([#105](https://github.com/litkhai/runpod-hols/issues/105)).
+These REST v2 reads answer "is anything billing, and what is the account allowed to do" without the console or GraphQL. Read on 2026-11-24 with the lab key ([#105](https://github.com/litkhai/notes-on-runpod/issues/105)).
 
 | Call | Scope | Returns |
 |---|---|---|
@@ -174,11 +174,11 @@ python setup/verify-auth.py     # 3. 키가 실제로 동작하는가
 | 콘솔에서 Lab 01 배포 | 키 불필요 |
 | 배포한 엔드포인트 호출 | Serverless endpoints Read·Write, 또는 그 엔드포인트만 |
 | REST 를 쓰는 Pod·Serverless·스토리지·클러스터 실습 | REST 의 Pods, Serverless, Instant clusters, Volumes, Templates, Secrets 에 Write, Audit logs, Billing, Catalog, Tags, Account 에 Read, Serverless endpoints Read·Write — 위 화면의 키 |
-| `terraform/` | 위의 키. 2026-11-24 확인 [#115](https://github.com/litkhai/runpod-hols/issues/115). 프로바이더가 일부 폐기 예정 속성을 GraphQL 로 읽다가 401 을 받고 경고로만 표시 |
+| `terraform/` | 위의 키. 2026-11-24 확인 [#115](https://github.com/litkhai/notes-on-runpod/issues/115). 프로바이더가 일부 폐기 예정 속성을 GraphQL 로 읽다가 401 을 받고 경고로만 표시 |
 
 실습용 키는 GraphQL 을 일부러 None 으로 둡니다. GraphQL 권한은 리소스별로 나뉘지 않습니다. 키와 무관한 403 이 두 가지 있었습니다. `GET /v2/tags` 는 Tags Read 가 있어도 *Resource tagging is not enabled for this user* 였고, `GET /v2/organization` 은 `membership:read` 가 필요한데 이 개인 계정의 대화상자에는 그 항목이 없습니다.
 
-**exec 와 로그에는 GraphQL 이 필요합니다.** `POST /v2/pods/{id}/exec` 는 키에 GraphQL Read / Write 가, Pod·워커 로그는 GraphQL Read only 가 있어야 합니다 ([#112](https://github.com/litkhai/runpod-hols/issues/112), [#104](https://github.com/litkhai/runpod-hols/issues/104)). 실습용 키는 GraphQL 을 None 으로 유지하고, 이 호출이 필요할 때만 단기 키를 만들어 쓰고 지웁니다.
+**exec 와 로그에는 GraphQL 이 필요합니다.** `POST /v2/pods/{id}/exec` 는 키에 GraphQL Read / Write 가, Pod·워커 로그는 GraphQL Read only 가 있어야 합니다 ([#112](https://github.com/litkhai/notes-on-runpod/issues/112), [#104](https://github.com/litkhai/notes-on-runpod/issues/104)). 실습용 키는 GraphQL 을 None 으로 유지하고, 이 호출이 필요할 때만 단기 키를 만들어 쓰고 지웁니다.
 
 **키에 만료가 생겼습니다.** 2026-11-24 무렵부터 대화상자에 **Expires** 날짜 (기본 30일 뒤) 와 *Never expire* 체크박스가 있습니다. 위의 실습용 키는 2026-12-24 에 만료됩니다. 그 전에 만든 키는 *Never* 로 표시됩니다.
 
@@ -210,7 +210,7 @@ python setup/verify-auth.py
 
 ### API 로 계정 상태 확인하기
 
-"지금 과금되는 것이 있는가, 계정이 무엇을 할 수 있는가" 를 콘솔이나 GraphQL 없이 REST v2 조회로 확인합니다. 2026-11-24 에 실습용 키로 조회했습니다 ([#105](https://github.com/litkhai/runpod-hols/issues/105)).
+"지금 과금되는 것이 있는가, 계정이 무엇을 할 수 있는가" 를 콘솔이나 GraphQL 없이 REST v2 조회로 확인합니다. 2026-11-24 에 실습용 키로 조회했습니다 ([#105](https://github.com/litkhai/notes-on-runpod/issues/105)).
 
 | 호출 | 범위 | 돌려주는 것 |
 |---|---|---|

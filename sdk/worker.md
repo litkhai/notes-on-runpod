@@ -26,7 +26,7 @@
 
 ### What changed in 2.x
 
-Read from the installed 2.1.0 source on 2026-11-05 and compared with 1.12.0. On 2026-11-25 the Lab 01 hello-worker was rebuilt with `runpod==2.4.0` (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) and run ([#136](https://github.com/litkhai/runpod-hols/issues/136)): the local `test_input.json` run passed; on a CPU Serverless endpoint (`cpu3c`, 2 vCPU) created over REST v2, `run_sync` from the 2.4.0 client returned `Hello, SDK 2.4!` in 7 s including the cold start; a job cancelled while queued made `job.output()` raise `JobError: job … CANCELLED`. The endpoint was deleted afterwards. Locally, a handler returning `float("nan")` completed on 1.12.0 (`{'x': nan}`) and failed on 2.4.0 (*return value must be json-serializable*). The labs' workers stay on `runpod~=1.12.0`, the version they were deployed and measured with.
+Read from the installed 2.1.0 source on 2026-11-05 and compared with 1.12.0. On 2026-11-25 the Lab 01 hello-worker was rebuilt with `runpod==2.4.0` (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) and run ([#136](https://github.com/litkhai/notes-on-runpod/issues/136)): the local `test_input.json` run passed; on a CPU Serverless endpoint (`cpu3c`, 2 vCPU) created over REST v2, `run_sync` from the 2.4.0 client returned `Hello, SDK 2.4!` in 7 s including the cold start; a job cancelled while queued made `job.output()` raise `JobError: job … CANCELLED`. The endpoint was deleted afterwards. Locally, a handler returning `float("nan")` completed on 1.12.0 (`{'x': nan}`) and failed on 2.4.0 (*return value must be json-serializable*). The labs' workers stay on `runpod~=1.12.0`, the version they were deployed and measured with.
 
 | | 2.1.0 |
 |---|---|
@@ -39,7 +39,7 @@ Moving a worker to 2.x is a rebuild and a run, not a version bump: the image cha
 
 ### From 2.1 to 2.4
 
-Read from the 2.4.0 wheel on 2026-11-25 and compared with 2.1.0 ([#134](https://github.com/litkhai/runpod-hols/issues/134)).
+Read from the 2.4.0 wheel on 2026-11-25 and compared with 2.1.0 ([#134](https://github.com/litkhai/notes-on-runpod/issues/134)).
 
 | | 2.4.0 |
 |---|---|
@@ -53,7 +53,7 @@ The handler contract is unchanged, apart from a bare `{}` return (see *Checked a
 
 ### Checked against 2.4.0
 
-The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in it was checked against the source of the 2.4.0 wheel, the current release ([#166](https://github.com/litkhai/runpod-hols/issues/166)). Beyond the two tables above, these no longer hold; the rest still does. Read from source only — nothing in this table was run.
+The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in it was checked against the source of the 2.4.0 wheel, the current release ([#166](https://github.com/litkhai/notes-on-runpod/issues/166)). Beyond the two tables above, these no longer hold; the rest still does. Read from source only — nothing in this table was run.
 
 | Claim in the text | 2.4.0 |
 |---|---|
@@ -69,7 +69,7 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 
 ### From 2.4.0 to 2.4.1
 
-Read from the 2.4.1 wheel (2026-12-01) on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/runpod-hols/issues/172)); source only, nothing run. `rp_job`, `rp_local` and `_health/` did not change, so the handler contract and the fitness checks stay as above.
+Read from the 2.4.1 wheel (2026-12-01) on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/notes-on-runpod/issues/172)); source only, nothing run. `rp_job`, `rp_local` and `_health/` did not change, so the handler contract and the fitness checks stay as above.
 
 | | 2.4.1 |
 |---|---|
@@ -522,7 +522,7 @@ It checks types, applies defaults, enforces `constraints` lambdas, and rejects u
 
 ### 2.x 에서 바뀐 것
 
-2026-11-05 에 설치된 2.1.0 소스를 읽고 1.12.0 과 비교했습니다. 2026-11-25 에 실습 01 hello-worker 를 `runpod==2.4.0` 으로 다시 빌드해 (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) 실행했습니다 ([#136](https://github.com/litkhai/runpod-hols/issues/136)). 로컬 `test_input.json` 실행은 통과했고, REST v2 로 만든 CPU Serverless 엔드포인트 (`cpu3c`, vCPU 2개) 에서 2.4.0 클라이언트의 `run_sync` 가 콜드 스타트를 포함해 7초 만에 `Hello, SDK 2.4!` 를 돌려줬습니다. 대기 중에 취소한 작업에서는 `job.output()` 이 `JobError: job … CANCELLED` 를 던졌습니다. 엔드포인트는 끝난 뒤 지웠습니다. 로컬에서 `float("nan")` 을 돌려주는 핸들러는 1.12.0 에서는 완료 (`{'x': nan}`), 2.4.0 에서는 실패 (*return value must be json-serializable*) 했습니다. 실습 워커는 배포하고 측정한 버전인 `runpod~=1.12.0` 에 그대로 둡니다.
+2026-11-05 에 설치된 2.1.0 소스를 읽고 1.12.0 과 비교했습니다. 2026-11-25 에 실습 01 hello-worker 를 `runpod==2.4.0` 으로 다시 빌드해 (`docker.io/litkhai/hello-worker:v1.1.0-sdk2.4.0`) 실행했습니다 ([#136](https://github.com/litkhai/notes-on-runpod/issues/136)). 로컬 `test_input.json` 실행은 통과했고, REST v2 로 만든 CPU Serverless 엔드포인트 (`cpu3c`, vCPU 2개) 에서 2.4.0 클라이언트의 `run_sync` 가 콜드 스타트를 포함해 7초 만에 `Hello, SDK 2.4!` 를 돌려줬습니다. 대기 중에 취소한 작업에서는 `job.output()` 이 `JobError: job … CANCELLED` 를 던졌습니다. 엔드포인트는 끝난 뒤 지웠습니다. 로컬에서 `float("nan")` 을 돌려주는 핸들러는 1.12.0 에서는 완료 (`{'x': nan}`), 2.4.0 에서는 실패 (*return value must be json-serializable*) 했습니다. 실습 워커는 배포하고 측정한 버전인 `runpod~=1.12.0` 에 그대로 둡니다.
 
 | | 2.1.0 |
 |---|---|
@@ -535,7 +535,7 @@ It checks types, applies defaults, enforces `constraints` lambdas, and rejects u
 
 ### 2.1 에서 2.4 로
 
-2026-11-25 에 2.4.0 휠을 읽고 2.1.0 과 비교했습니다 ([#134](https://github.com/litkhai/runpod-hols/issues/134)).
+2026-11-25 에 2.4.0 휠을 읽고 2.1.0 과 비교했습니다 ([#134](https://github.com/litkhai/notes-on-runpod/issues/134)).
 
 | | 2.4.0 |
 |---|---|
@@ -549,7 +549,7 @@ It checks types, applies defaults, enforces `constraints` lambdas, and rejects u
 
 ### 2.4.0 기준으로 다시 확인
 
-이 문서의 나머지는 1.11.0 과 1.12.0 에서 읽었습니다. 2026-11-27 에 그 내용을 현재 릴리스인 2.4.0 휠의 소스와 하나씩 대조했습니다 ([#166](https://github.com/litkhai/runpod-hols/issues/166)). 위의 두 표 말고 더는 맞지 않는 것은 아래와 같고, 나머지는 그대로 맞습니다. 소스만 읽었으며 이 표의 내용은 실행하지 않았습니다.
+이 문서의 나머지는 1.11.0 과 1.12.0 에서 읽었습니다. 2026-11-27 에 그 내용을 현재 릴리스인 2.4.0 휠의 소스와 하나씩 대조했습니다 ([#166](https://github.com/litkhai/notes-on-runpod/issues/166)). 위의 두 표 말고 더는 맞지 않는 것은 아래와 같고, 나머지는 그대로 맞습니다. 소스만 읽었으며 이 표의 내용은 실행하지 않았습니다.
 
 | 본문의 주장 | 2.4.0 |
 |---|---|
@@ -565,7 +565,7 @@ It checks types, applies defaults, enforces `constraints` lambdas, and rejects u
 
 ### 2.4.0 에서 2.4.1 로
 
-2026-12-07 에 2.4.1 휠 (2026-12-01) 을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/runpod-hols/issues/172)). 소스만 읽었고 실행하지 않았습니다. `rp_job`, `rp_local`, `_health/` 는 바뀌지 않아 핸들러 계약과 fitness check 는 위와 같습니다.
+2026-12-07 에 2.4.1 휠 (2026-12-01) 을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/notes-on-runpod/issues/172)). 소스만 읽었고 실행하지 않았습니다. `rp_job`, `rp_local`, `_health/` 는 바뀌지 않아 핸들러 계약과 fitness check 는 위와 같습니다.
 
 | | 2.4.1 |
 |---|---|

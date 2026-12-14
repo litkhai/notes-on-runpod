@@ -2,8 +2,8 @@
 
 [English](#english) | [한국어](#한국어)
 
-> **Status:** [01-pytorch-distributed](./01-pytorch-distributed/) stage 1 done (2026-11-07, one Pod with two GPUs); stage 2 on an Instant Cluster waits for capacity ([#52](https://github.com/litkhai/runpod-hols/issues/52)).
-> **상태:** [01-pytorch-distributed](./01-pytorch-distributed/) 1단계 완료 (2026-11-07, GPU 두 장짜리 Pod 한 대). Instant Cluster 에서 하는 2단계는 자리를 기다린다 ([#52](https://github.com/litkhai/runpod-hols/issues/52)).
+> **Status:** [01-pytorch-distributed](./01-pytorch-distributed/) stage 1 done (2026-11-07, one Pod with two GPUs); stage 2 on an Instant Cluster waits for capacity ([#52](https://github.com/litkhai/notes-on-runpod/issues/52)).
+> **상태:** [01-pytorch-distributed](./01-pytorch-distributed/) 1단계 완료 (2026-11-07, GPU 두 장짜리 Pod 한 대). Instant Cluster 에서 하는 2단계는 자리를 기다린다 ([#52](https://github.com/litkhai/notes-on-runpod/issues/52)).
 
 ---
 

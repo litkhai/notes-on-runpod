@@ -53,7 +53,7 @@ What this means for a client:
 
 ### Re-run on SDK 2.4.0 (2026-11-25)
 
-Every case above, with the probe built on `runpod==2.4.0` on a REST-created CPU endpoint (two workers, `CONCURRENCY=4` set at create, [#138](https://github.com/litkhai/runpod-hols/issues/138)); results in `results/sdk2.4_lifecycle.json`. Each case ended in the same status as on 1.12. The differences:
+Every case above, with the probe built on `runpod==2.4.0` on a REST-created CPU endpoint (two workers, `CONCURRENCY=4` set at create, [#138](https://github.com/litkhai/notes-on-runpod/issues/138)); results in `results/sdk2.4_lifecycle.json`. Each case ended in the same status as on 1.12. The differences:
 
 - **The failed job still carries the internals:** the error JSON has the same keys — type, message, traceback, hostname, worker id — with `runpod_version` `2.4.0`.
 - **The execution timeout was again enforced late:** `FAILED` after 9.2 s for a 5 s limit (12.4 s on 1.12).
@@ -62,7 +62,7 @@ Every case above, with the probe built on `runpod==2.4.0` on a REST-created CPU 
 
 ### Re-run on SDK 2.4.1 (2026-12-10)
 
-Every case, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/runpod-hols/issues/196)); two workers, `CONCURRENCY=4`. Results in `results/sdk2.4.1_lifecycle.json`. **Each case ended in the same status as on 2.4.0.**
+Every case, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)); two workers, `CONCURRENCY=4`. Results in `results/sdk2.4.1_lifecycle.json`. **Each case ended in the same status as on 2.4.0.**
 
 - The failed job's error JSON has the same keys, with `runpod_version` `2.4.1`.
 - Execution timeout of 5 s: `FAILED` with `executionTime` 8.5 s (9.2 s on 2.4.0).
@@ -71,7 +71,7 @@ Every case, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, i
 
 ### Re-run on SDK 2.5.0 (2026-12-14)
 
-Every case, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/runpod-hols/issues/198)); `results/sdk2.5.0_lifecycle.json`. Each case ended in the same status as on 2.4.1; `runpod_version` `2.5.0` in the error JSON. Execution timeout of 5 s: `FAILED` at `executionTime` 5.3 s (8.5 s on 2.4.1). Cancel of a running job: 21.2 s. `/runsync` of a long job: `IN_PROGRESS` at 90.4 s. TTL job 404 about 10 s after submission.
+Every case, probe worker on `runpod==2.5.0`, same endpoints and settings as the 2.4.1 run ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)); `results/sdk2.5.0_lifecycle.json`. Each case ended in the same status as on 2.4.1; `runpod_version` `2.5.0` in the error JSON. Execution timeout of 5 s: `FAILED` at `executionTime` 5.3 s (8.5 s on 2.4.1). Cancel of a running job: 21.2 s. `/runsync` of a long job: `IN_PROGRESS` at 90.4 s. TTL job 404 about 10 s after submission.
 
 ---
 
@@ -124,7 +124,7 @@ python3 lifecycle.py <endpoint_id> --out results/lifecycle.json
 
 ### SDK 2.4.0 재실행 (2026-11-25)
 
-위의 모든 경우를 `runpod==2.4.0` 으로 빌드한 프로브로 다시 돌렸다. REST 로 만든 CPU 엔드포인트 (워커 2개, `CONCURRENCY=4` 를 생성 시 지정, [#138](https://github.com/litkhai/runpod-hols/issues/138)). 결과는 `results/sdk2.4_lifecycle.json`. 모든 경우가 1.12 와 같은 상태로 끝났다. 다른 점:
+위의 모든 경우를 `runpod==2.4.0` 으로 빌드한 프로브로 다시 돌렸다. REST 로 만든 CPU 엔드포인트 (워커 2개, `CONCURRENCY=4` 를 생성 시 지정, [#138](https://github.com/litkhai/notes-on-runpod/issues/138)). 결과는 `results/sdk2.4_lifecycle.json`. 모든 경우가 1.12 와 같은 상태로 끝났다. 다른 점:
 
 - **실패한 작업은 여전히 내부 정보를 담는다:** 오류 JSON 의 키가 같다 — type, message, traceback, hostname, worker id — 그리고 `runpod_version` 이 `2.4.0`.
 - **실행 시간 제한은 이번에도 늦게 적용됐다:** 5초 제한에 9.2초 뒤 `FAILED` (1.12 에서 12.4초).
@@ -133,7 +133,7 @@ python3 lifecycle.py <endpoint_id> --out results/lifecycle.json
 
 ### SDK 2.4.1 재실행 (2026-12-10)
 
-모든 경우. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). 워커 2개, `CONCURRENCY=4`. 결과는 `results/sdk2.4.1_lifecycle.json`. **모든 경우가 2.4.0 과 같은 상태로 끝났다.**
+모든 경우. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/notes-on-runpod/issues/196)). 워커 2개, `CONCURRENCY=4`. 결과는 `results/sdk2.4.1_lifecycle.json`. **모든 경우가 2.4.0 과 같은 상태로 끝났다.**
 
 - 실패한 작업의 오류 JSON 키가 같고, `runpod_version` 은 `2.4.1`.
 - 5초 실행 시간 제한: `executionTime` 8.5초에 `FAILED` (2.4.0 에서 9.2초).
@@ -142,4 +142,4 @@ python3 lifecycle.py <endpoint_id> --out results/lifecycle.json
 
 ### SDK 2.5.0 재실행 (2026-12-14)
 
-모든 경우, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/runpod-hols/issues/198)). `results/sdk2.5.0_lifecycle.json`. 모든 경우가 2.4.1 과 같은 상태로 끝났고, 오류 JSON 의 `runpod_version` 은 `2.5.0`. 5초 실행 시간 제한: `executionTime` 5.3초에 `FAILED` (2.4.1 에서 8.5초). 실행 중 작업 취소: 21.2초. 긴 작업의 `/runsync`: 90.4초에 `IN_PROGRESS`. TTL 작업은 제출 약 10초 뒤 404.
+모든 경우, 프로브 워커를 `runpod==2.5.0` 으로, 2.4.1 실행과 같은 엔드포인트·설정 ([#198](https://github.com/litkhai/notes-on-runpod/issues/198)). `results/sdk2.5.0_lifecycle.json`. 모든 경우가 2.4.1 과 같은 상태로 끝났고, 오류 JSON 의 `runpod_version` 은 `2.5.0`. 5초 실행 시간 제한: `executionTime` 5.3초에 `FAILED` (2.4.1 에서 8.5초). 실행 중 작업 취소: 21.2초. 긴 작업의 `/runsync`: 90.4초에 `IN_PROGRESS`. TTL 작업은 제출 약 10초 뒤 404.

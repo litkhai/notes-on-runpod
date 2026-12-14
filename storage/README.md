@@ -15,7 +15,7 @@ Site page: <https://runpod.litkhai.dev/readings/storage/> (EN/KO/ZH/JA).
 
 Every Runpod product sits on the same handful of storage tiers, and they are not what their names suggest: the "Pod volume" is a network filesystem, the "high-performance" volume is a different storage system in a different datacenter, and the global volume is an object store behind FUSE. This note puts all of them through one benchmark, checks what happens when two writers share a volume, and measures where model weights should live for a Serverless cold start.
 
-Everything here was run on 2026-11-07 ([#64](https://github.com/litkhai/runpod-hols/issues/64), [#69](https://github.com/litkhai/runpod-hols/issues/69)). Scripts and raw results are in this folder.
+Everything here was run on 2026-11-07 ([#64](https://github.com/litkhai/notes-on-runpod/issues/64), [#69](https://github.com/litkhai/notes-on-runpod/issues/69)). Scripts and raw results are in this folder.
 
 ## The tiers
 {: #tiers }
@@ -32,13 +32,13 @@ Everything here was run on 2026-11-07 ([#64](https://github.com/litkhai/runpod-h
 
 *Create new volume, High-performance filter: seven datacenters, only US-CA-2 also S3-compatible. Picking one switches the volume to high-performance at USD 0.14/GB-month — twice standard. The filter's tooltip promises "up to 2x faster"; the docs say "up to 3x throughput and 4x IOPS".*
 
-These runs (2026-11-07) needed three API surfaces: REST v1 for standard network volumes, GraphQL (what the console uses) to create a high-performance volume or attach a global volume, and `POST https://api.runpod.io/v2/global-volumes` to create global volumes. REST v1 was retired on 2026-11-15. REST v2 now covers every tier on paper — `POST /v2/network-volumes` takes `type: HIGH_PERFORMANCE`, and a Pod's `mounts` takes `persistent`, `network` and `global` ([spec](https://api.runpod.io/v2/openapi.json), read 2026-11-24, not re-run; [#101](https://github.com/litkhai/runpod-hols/issues/101)).
+These runs (2026-11-07) needed three API surfaces: REST v1 for standard network volumes, GraphQL (what the console uses) to create a high-performance volume or attach a global volume, and `POST https://api.runpod.io/v2/global-volumes` to create global volumes. REST v1 was retired on 2026-11-15. REST v2 now covers every tier on paper — `POST /v2/network-volumes` takes `type: HIGH_PERFORMANCE`, and a Pod's `mounts` takes `persistent`, `network` and `global` ([spec](https://api.runpod.io/v2/openapi.json), read 2026-11-24, not re-run; [#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 <div class="warn" markdown="1">
 **Passing both kinds to one GraphQL deploy drops the network volume.** `podFindAndDeployOnDemand` with `networkVolumeId` *and* a global volume in `volumeMounts` started a Pod with only the global volume; `/workspace` was the container disk, and nothing reported an error. Check `df -T /workspace` after every deploy.
 </div>
 
-**Encryption is a Volume disk option, set in the console only.** In the Pod deploy form, *Create storage → Volume disk (Legacy)* has **Encrypt volume disk** — "Can't be changed after deployment". Network and global volumes offer no such box, and REST v2 has no field for it; Terraform provider 2.0.0 can only read `volume_encrypted` back. Seen 2026-11-24; no encrypted Pod was deployed ([#121](https://github.com/litkhai/runpod-hols/issues/121)).
+**Encryption is a Volume disk option, set in the console only.** In the Pod deploy form, *Create storage → Volume disk (Legacy)* has **Encrypt volume disk** — "Can't be changed after deployment". Network and global volumes offer no such box, and REST v2 has no field for it; Terraform provider 2.0.0 can only read `volume_encrypted` back. Seen 2026-11-24; no encrypted Pod was deployed ([#121](https://github.com/litkhai/notes-on-runpod/issues/121)).
 
 ## One benchmark for every tier
 {: #benchmark }
@@ -58,7 +58,7 @@ What the table says:
 - **The local disk wins everything, by an order of magnitude on random reads.** ~190k IOPS against under 10k on the network volume. Anything that reads small pieces at random — a dataloader over many files, a database — belongs on the container disk.
 - **The Pod volume and the standard network volume are the same system.** Same MooseFS cluster, same profile; the Pod volume is not a local disk in EU-RO-1.
 - **"High-performance" was not faster in a straight line.** In US-CA-2 it doubled random reads (16k vs 8k IOPS) and was 1.6× faster on small files, but wrote sequentially at a tenth of the standard volume's speed. Datacenter and storage system change together, so this is not a pure tier comparison — but it is what you get for twice the price there.
-- **The global volume caches aggressively.** Reading the 2 GiB right after writing it ran at 6.6 GB/s from local cache; a cold read of a 512 MiB file from another continent ran at 39 MiB/s ([#64](https://github.com/litkhai/runpod-hols/issues/64)).
+- **The global volume caches aggressively.** Reading the 2 GiB right after writing it ran at 6.6 GB/s from local cache; a cold read of a 512 MiB file from another continent ran at 39 MiB/s ([#64](https://github.com/litkhai/notes-on-runpod/issues/64)).
 - **CPU Pods have slow container disks.** On a `cpu3c` Pod the container disk wrote at 0.23 GB/s and read at 0.13 GB/s — slower than the network volume it was attached to.
 
 <div class="note" markdown="1">
@@ -91,7 +91,7 @@ The network volume saved the download and then spent as long reading from MooseF
 
 ## A global volume on Serverless
 
-An endpoint can mount one global volume over REST v2. Create the volume with `POST /v2/global-volumes` and only a `name`, then pass it under `mounts.global`. Workers always see it at `/runpod-volume` — no custom path, no data-center constraint. Run on 2026-11-24 with a CPU endpoint (`cpu3c`, 2 vCPU) and an inline handler ([#117](https://github.com/litkhai/runpod-hols/issues/117)):
+An endpoint can mount one global volume over REST v2. Create the volume with `POST /v2/global-volumes` and only a `name`, then pass it under `mounts.global`. Workers always see it at `/runpod-volume` — no custom path, no data-center constraint. Run on 2026-11-24 with a CPU endpoint (`cpu3c`, 2 vCPU) and an inline handler ([#117](https://github.com/litkhai/notes-on-runpod/issues/117)):
 
 ```bash
 curl -X POST https://api.runpod.io/v2/global-volumes -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -144,7 +144,7 @@ Not covered yet: Instant Cluster volumes.
 
 Runpod 의 모든 제품은 같은 몇 가지 스토리지 계층 위에 놓여 있고, 그 실체는 이름과 다릅니다. "Pod 볼륨"은 네트워크 파일시스템이고, "고성능" 볼륨은 다른 데이터센터에 있는 다른 스토리지 시스템이며, 글로벌 볼륨은 FUSE 뒤에 있는 오브젝트 스토어입니다. 이 노트는 모든 계층을 하나의 벤치마크로 측정하고, 두 작성자가 한 볼륨을 공유할 때 어떤 일이 생기는지 확인하며, Serverless 콜드 스타트를 위해 모델 가중치를 어디에 둬야 하는지 측정합니다.
 
-모든 항목은 2026-11-07 에 실행했습니다([#64](https://github.com/litkhai/runpod-hols/issues/64), [#69](https://github.com/litkhai/runpod-hols/issues/69)). 스크립트와 원시 결과는 this folder 에 있습니다.
+모든 항목은 2026-11-07 에 실행했습니다([#64](https://github.com/litkhai/notes-on-runpod/issues/64), [#69](https://github.com/litkhai/notes-on-runpod/issues/69)). 스크립트와 원시 결과는 this folder 에 있습니다.
 
 ## 스토리지 계층
 {: #tiers-ko }
@@ -161,13 +161,13 @@ Runpod 의 모든 제품은 같은 몇 가지 스토리지 계층 위에 놓여 
 
 *볼륨 생성, High-performance 필터: 데이터센터 일곱 곳이며, S3 호환까지 되는 곳은 US-CA-2 뿐입니다. 이 중 하나를 고르면 볼륨이 USD 0.14/GB-월의 고성능으로 바뀝니다 — 표준의 두 배입니다. 필터의 툴팁은 "최대 2배 빠름"을, 문서는 "최대 3배 처리량, 4배 IOPS"를 약속합니다.*
 
-이 측정 (2026-11-07) 에는 API 세 가지가 필요했습니다. 표준 네트워크 볼륨은 REST v1, 고성능 볼륨 생성과 글로벌 볼륨 연결은 GraphQL(콘솔이 쓰는 API), 글로벌 볼륨 생성은 `POST https://api.runpod.io/v2/global-volumes` 였습니다. REST v1 은 2026-11-15 에 폐기됐습니다. 이제 스펙상으로는 REST v2 가 모든 계층을 다룹니다. `POST /v2/network-volumes` 는 `type: HIGH_PERFORMANCE` 를 받고, Pod 의 `mounts` 는 `persistent`, `network`, `global` 을 받습니다 ([스펙](https://api.runpod.io/v2/openapi.json), 2026-11-24 확인, 재실행하지 않음. [#101](https://github.com/litkhai/runpod-hols/issues/101)).
+이 측정 (2026-11-07) 에는 API 세 가지가 필요했습니다. 표준 네트워크 볼륨은 REST v1, 고성능 볼륨 생성과 글로벌 볼륨 연결은 GraphQL(콘솔이 쓰는 API), 글로벌 볼륨 생성은 `POST https://api.runpod.io/v2/global-volumes` 였습니다. REST v1 은 2026-11-15 에 폐기됐습니다. 이제 스펙상으로는 REST v2 가 모든 계층을 다룹니다. `POST /v2/network-volumes` 는 `type: HIGH_PERFORMANCE` 를 받고, Pod 의 `mounts` 는 `persistent`, `network`, `global` 을 받습니다 ([스펙](https://api.runpod.io/v2/openapi.json), 2026-11-24 확인, 재실행하지 않음. [#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 <div class="warn" markdown="1">
 **두 종류를 한 번의 GraphQL 배포에 함께 넘기면 네트워크 볼륨이 빠집니다.** `networkVolumeId` *와* `volumeMounts` 의 글로벌 볼륨을 함께 넘긴 `podFindAndDeployOnDemand` 는 글로벌 볼륨만 붙은 Pod 를 띄웠습니다. `/workspace` 는 컨테이너 디스크였고, 어떤 오류도 보고되지 않았습니다. 배포할 때마다 `df -T /workspace` 로 확인하세요.
 </div>
 
-**암호화는 Volume disk 의 옵션이며 콘솔에서만 설정합니다.** Pod 배포 화면의 *Create storage → Volume disk (Legacy)* 에 **Encrypt volume disk** 가 있고 "Can't be changed after deployment" 라고 적혀 있습니다. 네트워크·글로벌 볼륨에는 이 항목이 없고, REST v2 에도 필드가 없습니다. Terraform 프로바이더 2.0.0 은 `volume_encrypted` 를 읽어 올 뿐입니다. 2026-11-24 확인, 암호화된 Pod 은 배포하지 않았습니다 ([#121](https://github.com/litkhai/runpod-hols/issues/121)).
+**암호화는 Volume disk 의 옵션이며 콘솔에서만 설정합니다.** Pod 배포 화면의 *Create storage → Volume disk (Legacy)* 에 **Encrypt volume disk** 가 있고 "Can't be changed after deployment" 라고 적혀 있습니다. 네트워크·글로벌 볼륨에는 이 항목이 없고, REST v2 에도 필드가 없습니다. Terraform 프로바이더 2.0.0 은 `volume_encrypted` 를 읽어 올 뿐입니다. 2026-11-24 확인, 암호화된 Pod 은 배포하지 않았습니다 ([#121](https://github.com/litkhai/notes-on-runpod/issues/121)).
 
 ## 모든 계층에 같은 벤치마크
 {: #benchmark-ko }
@@ -187,7 +187,7 @@ Runpod 의 모든 제품은 같은 몇 가지 스토리지 계층 위에 놓여 
 - **로컬 디스크가 모든 항목에서 이기며, 랜덤 읽기에서는 한 자릿수 차이로 앞섭니다.** 약 190k IOPS 대 네트워크 볼륨의 10k 미만입니다. 작은 조각을 무작위로 읽는 작업 — 많은 파일을 읽는 데이터로더, 데이터베이스 — 은 컨테이너 디스크에 두어야 합니다.
 - **Pod 볼륨과 표준 네트워크 볼륨은 같은 시스템입니다.** 같은 MooseFS 클러스터, 같은 성능 특성이며, EU-RO-1 의 Pod 볼륨은 로컬 디스크가 아닙니다.
 - **"고성능"이 일관되게 빠르지는 않았습니다.** US-CA-2 에서 랜덤 읽기는 두 배(16k 대 8k IOPS), 작은 파일은 1.6배 빨랐지만, 순차 쓰기는 표준 볼륨 속도의 10분의 1 이었습니다. 데이터센터와 스토리지 시스템이 함께 바뀌므로 순수한 계층 비교는 아니지만, 그곳에서 두 배 가격으로 얻는 것은 이것입니다.
-- **글로벌 볼륨은 공격적으로 캐시합니다.** 2 GiB 를 쓴 직후 읽으면 로컬 캐시에서 6.6 GB/s 가 나왔고, 다른 대륙에서 512 MiB 파일을 콜드 리드하면 39 MiB/s 였습니다([#64](https://github.com/litkhai/runpod-hols/issues/64)).
+- **글로벌 볼륨은 공격적으로 캐시합니다.** 2 GiB 를 쓴 직후 읽으면 로컬 캐시에서 6.6 GB/s 가 나왔고, 다른 대륙에서 512 MiB 파일을 콜드 리드하면 39 MiB/s 였습니다([#64](https://github.com/litkhai/notes-on-runpod/issues/64)).
 - **CPU Pod 는 컨테이너 디스크가 느립니다.** `cpu3c` Pod 에서 컨테이너 디스크는 쓰기 0.23 GB/s, 읽기 0.13 GB/s 로, 연결된 네트워크 볼륨보다 느렸습니다.
 
 <div class="note" markdown="1">
@@ -220,7 +220,7 @@ Runpod 의 모든 제품은 같은 몇 가지 스토리지 계층 위에 놓여 
 
 ## Serverless 의 글로벌 볼륨
 
-REST v2 로 엔드포인트에 글로벌 볼륨 하나를 붙일 수 있습니다. `POST /v2/global-volumes` 에 `name` 만 주어 볼륨을 만들고 `mounts.global` 에 넣습니다. 워커는 항상 `/runpod-volume` 에서 봅니다 — 경로 지정도, 데이터센터 제약도 없습니다. 2026-11-24 에 CPU 엔드포인트 (`cpu3c`, 2 vCPU) 와 인라인 핸들러로 실행했습니다 ([#117](https://github.com/litkhai/runpod-hols/issues/117)).
+REST v2 로 엔드포인트에 글로벌 볼륨 하나를 붙일 수 있습니다. `POST /v2/global-volumes` 에 `name` 만 주어 볼륨을 만들고 `mounts.global` 에 넣습니다. 워커는 항상 `/runpod-volume` 에서 봅니다 — 경로 지정도, 데이터센터 제약도 없습니다. 2026-11-24 에 CPU 엔드포인트 (`cpu3c`, 2 vCPU) 와 인라인 핸들러로 실행했습니다 ([#117](https://github.com/litkhai/notes-on-runpod/issues/117)).
 
 ```bash
 curl -X POST https://api.runpod.io/v2/global-volumes -H "Authorization: Bearer $RUNPOD_API_KEY" \

@@ -14,12 +14,12 @@ Everything the Serverless and Pod tracks do by hand in the console, done declara
 
 | Lab | Creates | Cost while idle |
 |---|---|---|
-| [01-endpoint](https://github.com/litkhai/runpod-hols/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **None** — `workers_min = 0` |
-| [02-pod](https://github.com/litkhai/runpod-hols/tree/main/terraform/02-pod) | `runpod_pod` (+ optional `runpod_network_volume`) | **Billed per minute** |
+| [01-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **None** — `workers_min = 0` |
+| [02-pod](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/02-pod) | `runpod_pod` (+ optional `runpod_network_volume`) | **Billed per minute** |
 
 ### Provider 2.0.0 (REST v2)
 
-Provider 1.0.8 called REST v1, which Runpod retired on 2026-11-15. Both labs now pin `= 2.0.0` (2026-10-27), a rebuild on REST v2 that does not accept 1.x configurations ([#115](https://github.com/litkhai/runpod-hols/issues/115)). The resource for an endpoint is `runpod_serverless_endpoint`; it takes GPU *pools* (`gpu_pools = ["ADA_24", "AMPERE_16"]`), and `endpoint_type`, `scaling_type` and `scaling_value` are required. A Pod takes `image`, `disk`, `cloud`, and its volume as `persistent_volume = { size, path }` or `network_volumes = [{ volume_id, path }]`.
+Provider 1.0.8 called REST v1, which Runpod retired on 2026-11-15. Both labs now pin `= 2.0.0` (2026-10-27), a rebuild on REST v2 that does not accept 1.x configurations ([#115](https://github.com/litkhai/notes-on-runpod/issues/115)). The resource for an endpoint is `runpod_serverless_endpoint`; it takes GPU *pools* (`gpu_pools = ["ADA_24", "AMPERE_16"]`), and `endpoint_type`, `scaling_type` and `scaling_value` are required. A Pod takes `image`, `disk`, `cloud`, and its volume as `persistent_volume = { size, path }` or `network_volumes = [{ volume_id, path }]`.
 
 Run on 2026-11-24 with Terraform 1.17.2 and the scoped lab key (GraphQL None):
 
@@ -35,17 +35,17 @@ What changed against the 1.0.8 notes below:
 - **`gpu_type_id` is sent.** 1.0.8 dropped it and Pods came up as RTX 4090; 2.0.0 gave the RTX 2000 Ada that was asked for.
 - **A key without GraphQL works.** The provider still reads a few deprecated attributes (`machine_id`, `volume_encrypted`, the template `readme`, endpoint `users`) from GraphQL. With GraphQL None that read answered 401, and the provider reported it as a warning and left those attributes null.
 - **An old template name can be refused.** The first `apply` created the template, then the endpoint failed with `400 endpoint template names must be unique`. The same happens with a direct REST call; a fresh name works. The default `template_name` is now `hol-hello-worker-v2`.
-- **SSH: `ssh.direct` took over four minutes** to appear (EUR-IS-1). sshd answered; login was not tried then, on the belief that the key on this machine was not registered on the account. That belief was wrong: on 2026-11-26 the account key reached the Pod and login worked ([#156](https://github.com/litkhai/runpod-hols/issues/156)).
+- **SSH: `ssh.direct` took over four minutes** to appear (EUR-IS-1). sshd answered; login was not tried then, on the belief that the key on this machine was not registered on the account. That belief was wrong: on 2026-11-26 the account key reached the Pod and login worked ([#156](https://github.com/litkhai/notes-on-runpod/issues/156)).
 
-**Default image `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404` since 2026-11-26** ([#143](https://github.com/litkhai/runpod-hols/issues/143)); 1.0.7 before. Same CUDA 12.8 and torch 2.9.1. `terraform validate` passed; `apply` was not re-run. The image itself was checked on REST v2 GPU Pods (L4, Secure): SSH, `torch.cuda.is_available()` and a CUDA matmul, and JupyterLab on the 8888 proxy 126 s after create with `startJupyter`.
+**Default image `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404` since 2026-11-26** ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)); 1.0.7 before. Same CUDA 12.8 and torch 2.9.1. `terraform validate` passed; `apply` was not re-run. The image itself was checked on REST v2 GPU Pods (L4, Secure): SSH, `torch.cuda.is_available()` and a CUDA matmul, and JupyterLab on the 8888 proxy 126 s after create with `startJupyter`.
 
-**SSH login with `apply`, 2026-11-26** ([#156](https://github.com/litkhai/runpod-hols/issues/156)). RTX 4090 in EU-RO-1 at $0.89/hr, default image 2.2.0 (an attempt 18 s earlier found no capacity on four GPU types). `ssh.direct` appeared 102 s after `apply` began and the first login with this machine's `~/.ssh/id_ed25519` worked: `nvidia-smi` showed the RTX 4090 with driver 595.112.07, torch 2.9.1+cu128 ran a CUDA matmul. Nothing in this config sends a key; the container's PID 1 had `PUBLIC_KEY` set and `authorized_keys` held two keys, so the account's key reaches the Pod. The 2026-11-24 note that the key was not registered was wrong. `destroy` removed the Pod; 109 s in all, about USD 0.03.
+**SSH login with `apply`, 2026-11-26** ([#156](https://github.com/litkhai/notes-on-runpod/issues/156)). RTX 4090 in EU-RO-1 at $0.89/hr, default image 2.2.0 (an attempt 18 s earlier found no capacity on four GPU types). `ssh.direct` appeared 102 s after `apply` began and the first login with this machine's `~/.ssh/id_ed25519` worked: `nvidia-smi` showed the RTX 4090 with driver 595.112.07, torch 2.9.1+cu128 ran a CUDA matmul. Nothing in this config sends a key; the container's PID 1 had `PUBLIC_KEY` set and `authorized_keys` held two keys, so the account's key reaches the Pod. The 2026-11-24 note that the key was not registered was wrong. `destroy` removed the Pod; 109 s in all, about USD 0.03.
 
 The rest of this page describes provider 1.0.8 and stays as the record of the October runs.
 
 ### Provider 2.2.0 (2026-12-14)
 
-2.1.0 (2026-12-10) and 2.2.0 (2026-12-11) are GitHub releases of `runpod/terraform-provider-runpod`, but the Terraform Registry still served 2.0.0 as the newest on 2026-12-14, so `init -upgrade` with `= 2.2.0` fails. The labs stay on `= 2.0.0`. The run used the `darwin_arm64` zip from the 2.2.0 release (checksum matched its `SHA256SUMS`) through a `filesystem_mirror` in a CLI config; Terraform 1.17.2, the lab key without GraphQL ([#200](https://github.com/litkhai/runpod-hols/issues/200)). Record: [`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json).
+2.1.0 (2026-12-10) and 2.2.0 (2026-12-11) are GitHub releases of `runpod/terraform-provider-runpod`, but the Terraform Registry still served 2.0.0 as the newest on 2026-12-14, so `init -upgrade` with `= 2.2.0` fails. The labs stay on `= 2.0.0`. The run used the `darwin_arm64` zip from the 2.2.0 release (checksum matched its `SHA256SUMS`) through a `filesystem_mirror` in a CLI config; Terraform 1.17.2, the lab key without GraphQL ([#200](https://github.com/litkhai/notes-on-runpod/issues/200)). Record: [`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/notes-on-runpod/blob/main/terraform/results/provider_2.2.0_2026-12-14.json).
 
 | Step | Result |
 |---|---|
@@ -139,7 +139,7 @@ What it showed:
 | **`start_ssh` / `start_jupyter` are not sent either** | SSH worked anyway — the image exposes port 22 by default. Jupyter was not checked |
 | **The volume's data center must support storage.** `US-KS-2`, the previous default, reported `storageSupport = false` | Default changed to `EU-RO-1`. Check `dataCenters { id storageSupport }` before applying |
 
-**Jupyter: verified 2026-11-26** ([#161](https://github.com/litkhai/runpod-hols/issues/161)) with provider 2.0.0, which now sends `start_jupyter` (default `true`): RTX 2000 Ada in EU-RO-1 at $0.24/hr (the first GPU with stock), the 8888 proxy served the *Jupyter Server* login page 126 s after `apply`, the Pod read back `ports` `8888/http`, `22/tcp`; `destroy` clean, 133 s in all, about USD 0.01.
+**Jupyter: verified 2026-11-26** ([#161](https://github.com/litkhai/notes-on-runpod/issues/161)) with provider 2.0.0, which now sends `start_jupyter` (default `true`): RTX 2000 Ada in EU-RO-1 at $0.24/hr (the first GPU with stock), the 8888 proxy served the *Jupyter Server* login page 126 s after `apply`, the Pod read back `ports` `8888/http`, `22/tcp`; `destroy` clean, 133 s in all, about USD 0.01.
 
 <div class="note" markdown="1">
 Don't guess GPU or data-center IDs. Read them from `data "runpod_data_centers"` and `data "runpod_gpu_types"` — a data-source-only config creates nothing on `apply`.
@@ -189,7 +189,7 @@ terraform destroy    # when finished
 Not a hypothetical concern: the official Runpod provider repo has `examples/pytorch/terraform.tfstate` committed. Do not copy that habit.
 </div>
 
-[Full track in the repo →](https://github.com/litkhai/runpod-hols/tree/main/terraform)
+[Full track in the repo →](https://github.com/litkhai/notes-on-runpod/tree/main/terraform)
 
 </div>
 
@@ -201,12 +201,12 @@ Serverless 와 Pod 트랙에서 콘솔로 직접 하던 작업을 선언적으�
 
 | 실습 | 생성 대상 | 유휴 시 비용 |
 |---|---|---|
-| [01-endpoint](https://github.com/litkhai/runpod-hols/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **없음** — `workers_min = 0` |
-| [02-pod](https://github.com/litkhai/runpod-hols/tree/main/terraform/02-pod) | `runpod_pod` (+ 선택적 `runpod_network_volume`) | **분 단위 과금** |
+| [01-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **없음** — `workers_min = 0` |
+| [02-pod](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/02-pod) | `runpod_pod` (+ 선택적 `runpod_network_volume`) | **분 단위 과금** |
 
 ### 프로바이더 2.0.0 (REST v2)
 
-프로바이더 1.0.8 은 REST v1 을 호출했는데, Runpod 이 2026-11-15 에 폐기했습니다. 두 실습은 이제 REST v2 기반으로 새로 만든 `= 2.0.0` (2026-10-27) 에 고정하며, 이 버전은 1.x 구성을 받지 않습니다 ([#115](https://github.com/litkhai/runpod-hols/issues/115)). 엔드포인트 리소스는 `runpod_serverless_endpoint` 이고, GPU *풀* (`gpu_pools = ["ADA_24", "AMPERE_16"]`) 을 받으며 `endpoint_type`, `scaling_type`, `scaling_value` 가 필수입니다. Pod 은 `image`, `disk`, `cloud` 를 받고, 볼륨은 `persistent_volume = { size, path }` 또는 `network_volumes = [{ volume_id, path }]` 로 줍니다.
+프로바이더 1.0.8 은 REST v1 을 호출했는데, Runpod 이 2026-11-15 에 폐기했습니다. 두 실습은 이제 REST v2 기반으로 새로 만든 `= 2.0.0` (2026-10-27) 에 고정하며, 이 버전은 1.x 구성을 받지 않습니다 ([#115](https://github.com/litkhai/notes-on-runpod/issues/115)). 엔드포인트 리소스는 `runpod_serverless_endpoint` 이고, GPU *풀* (`gpu_pools = ["ADA_24", "AMPERE_16"]`) 을 받으며 `endpoint_type`, `scaling_type`, `scaling_value` 가 필수입니다. Pod 은 `image`, `disk`, `cloud` 를 받고, 볼륨은 `persistent_volume = { size, path }` 또는 `network_volumes = [{ volume_id, path }]` 로 줍니다.
 
 2026-11-24 에 Terraform 1.17.2 와 scoped 실습용 키 (GraphQL None) 로 실행했습니다.
 
@@ -222,17 +222,17 @@ Serverless 와 Pod 트랙에서 콘솔로 직접 하던 작업을 선언적으�
 - **`gpu_type_id` 가 전달됩니다.** 1.0.8 은 이 값을 빠뜨려 Pod 이 RTX 4090 으로 떴지만, 2.0.0 은 요청한 RTX 2000 Ada 를 줬습니다.
 - **GraphQL 권한이 없는 키로도 됩니다.** 프로바이더는 아직 일부 폐기 예정 속성 (`machine_id`, `volume_encrypted`, 템플릿 `readme`, 엔드포인트 `users`) 을 GraphQL 로 읽습니다. GraphQL None 에서는 그 읽기가 401 이었고, 프로바이더는 경고만 내고 해당 속성을 null 로 두었습니다.
 - **예전 템플릿 이름이 거부될 수 있습니다.** 첫 `apply` 는 템플릿을 만든 뒤 엔드포인트에서 `400 endpoint template names must be unique` 로 실패했습니다. REST 를 직접 호출해도 같고, 새 이름은 됩니다. `template_name` 기본값을 `hol-hello-worker-v2` 로 바꿨습니다.
-- **SSH: `ssh.direct` 가 나타나기까지 4분 넘게 걸렸습니다** (EUR-IS-1). sshd 는 응답했지만, 이 머신의 키가 계정에 등록돼 있지 않다고 보고 로그인은 시도하지 않았습니다. 그 판단은 틀렸습니다. 2026-11-26 에 계정의 키가 Pod 에 들어갔고 로그인이 됐습니다 ([#156](https://github.com/litkhai/runpod-hols/issues/156)).
+- **SSH: `ssh.direct` 가 나타나기까지 4분 넘게 걸렸습니다** (EUR-IS-1). sshd 는 응답했지만, 이 머신의 키가 계정에 등록돼 있지 않다고 보고 로그인은 시도하지 않았습니다. 그 판단은 틀렸습니다. 2026-11-26 에 계정의 키가 Pod 에 들어갔고 로그인이 됐습니다 ([#156](https://github.com/litkhai/notes-on-runpod/issues/156)).
 
-**2026-11-26 부터 기본 이미지는 `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`** ([#143](https://github.com/litkhai/runpod-hols/issues/143)). 그전에는 1.0.7. CUDA 12.8, torch 2.9.1 은 같다. `terraform validate` 는 통과했고 `apply` 는 다시 하지 않았다. 이미지 자체는 REST v2 GPU Pod (L4, Secure) 에서 확인했다. SSH, `torch.cuda.is_available()` 와 CUDA 행렬곱, `startJupyter` 로 만든 뒤 126초에 8888 프록시의 JupyterLab.
+**2026-11-26 부터 기본 이미지는 `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`** ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)). 그전에는 1.0.7. CUDA 12.8, torch 2.9.1 은 같다. `terraform validate` 는 통과했고 `apply` 는 다시 하지 않았다. 이미지 자체는 REST v2 GPU Pod (L4, Secure) 에서 확인했다. SSH, `torch.cuda.is_available()` 와 CUDA 행렬곱, `startJupyter` 로 만든 뒤 126초에 8888 프록시의 JupyterLab.
 
-**`apply` 후 SSH 로그인, 2026-11-26** ([#156](https://github.com/litkhai/runpod-hols/issues/156)). EU-RO-1 의 RTX 4090, 시간당 $0.89, 기본 이미지 2.2.0 (18초 전 시도에서는 GPU 4종 모두 재고 없음). `apply` 시작 102초 뒤 `ssh.direct` 가 생겼고, 이 머신의 `~/.ssh/id_ed25519` 로 첫 로그인이 됐다. `nvidia-smi` 는 드라이버 595.112.07 의 RTX 4090 을 보여줬고, torch 2.9.1+cu128 로 CUDA 행렬곱이 돌았다. 이 구성은 키를 보내지 않는다. 컨테이너 PID 1 에 `PUBLIC_KEY` 가 있었고 `authorized_keys` 에 키가 두 개 있었으므로, 계정의 키가 Pod 에 들어간다. 2026-11-24 의 '키가 등록돼 있지 않다'는 기록은 틀렸다. `destroy` 로 Pod 을 지웠고, 전체 109초, 약 USD 0.03.
+**`apply` 후 SSH 로그인, 2026-11-26** ([#156](https://github.com/litkhai/notes-on-runpod/issues/156)). EU-RO-1 의 RTX 4090, 시간당 $0.89, 기본 이미지 2.2.0 (18초 전 시도에서는 GPU 4종 모두 재고 없음). `apply` 시작 102초 뒤 `ssh.direct` 가 생겼고, 이 머신의 `~/.ssh/id_ed25519` 로 첫 로그인이 됐다. `nvidia-smi` 는 드라이버 595.112.07 의 RTX 4090 을 보여줬고, torch 2.9.1+cu128 로 CUDA 행렬곱이 돌았다. 이 구성은 키를 보내지 않는다. 컨테이너 PID 1 에 `PUBLIC_KEY` 가 있었고 `authorized_keys` 에 키가 두 개 있었으므로, 계정의 키가 Pod 에 들어간다. 2026-11-24 의 '키가 등록돼 있지 않다'는 기록은 틀렸다. `destroy` 로 Pod 을 지웠고, 전체 109초, 약 USD 0.03.
 
 이 페이지의 나머지는 프로바이더 1.0.8 에 관한 것이며, 10월 실행 기록으로 남겨 둡니다.
 
 ### 프로바이더 2.2.0 (2026-12-14)
 
-2.1.0 (2026-12-10) 과 2.2.0 (2026-12-11) 은 `runpod/terraform-provider-runpod` 의 GitHub 릴리스로 나왔지만, 2026-12-14 Terraform Registry 의 최신은 여전히 2.0.0 이라 `= 2.2.0` 으로 `init -upgrade` 하면 실패합니다. 실습은 `= 2.0.0` 을 유지합니다. 실행은 2.2.0 릴리스의 `darwin_arm64` zip (`SHA256SUMS` 와 체크섬 일치) 을 CLI 설정의 `filesystem_mirror` 로 썼고, Terraform 1.17.2, GraphQL 권한 없는 실습 키 ([#200](https://github.com/litkhai/runpod-hols/issues/200)). 기록: [`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json).
+2.1.0 (2026-12-10) 과 2.2.0 (2026-12-11) 은 `runpod/terraform-provider-runpod` 의 GitHub 릴리스로 나왔지만, 2026-12-14 Terraform Registry 의 최신은 여전히 2.0.0 이라 `= 2.2.0` 으로 `init -upgrade` 하면 실패합니다. 실습은 `= 2.0.0` 을 유지합니다. 실행은 2.2.0 릴리스의 `darwin_arm64` zip (`SHA256SUMS` 와 체크섬 일치) 을 CLI 설정의 `filesystem_mirror` 로 썼고, Terraform 1.17.2, GraphQL 권한 없는 실습 키 ([#200](https://github.com/litkhai/notes-on-runpod/issues/200)). 기록: [`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/notes-on-runpod/blob/main/terraform/results/provider_2.2.0_2026-12-14.json).
 
 | 단계 | 결과 |
 |---|---|
@@ -326,7 +326,7 @@ AttributeName("workers"): must have Required, Optional, or Computed set..
 | **`start_ssh` / `start_jupyter` 도 전송되지 않습니다** | 이미지가 기본으로 22 번 포트를 열어 SSH 는 동작했습니다. Jupyter 는 확인하지 않았습니다 |
 | **볼륨의 데이터센터가 스토리지를 지원해야 합니다.** 이전 기본값 `US-KS-2` 는 `storageSupport = false` 였습니다 | 기본값을 `EU-RO-1` 로 바꿨습니다. apply 전에 `dataCenters { id storageSupport }` 를 확인하세요 |
 
-**Jupyter: 2026-11-26 확인** ([#161](https://github.com/litkhai/runpod-hols/issues/161)). 이제 `start_jupyter` (기본값 `true`) 를 보내는 프로바이더 2.0.0 으로, EU-RO-1 의 RTX 2000 Ada (시간당 $0.24, 재고가 있던 첫 GPU) 에서 `apply` 126초 뒤 8888 프록시가 *Jupyter Server* 로그인 페이지를 돌려줬다. Pod 조회의 `ports` 는 `8888/http`, `22/tcp`. `destroy` 정상, 전체 133초, 약 USD 0.01.
+**Jupyter: 2026-11-26 확인** ([#161](https://github.com/litkhai/notes-on-runpod/issues/161)). 이제 `start_jupyter` (기본값 `true`) 를 보내는 프로바이더 2.0.0 으로, EU-RO-1 의 RTX 2000 Ada (시간당 $0.24, 재고가 있던 첫 GPU) 에서 `apply` 126초 뒤 8888 프록시가 *Jupyter Server* 로그인 페이지를 돌려줬다. Pod 조회의 `ports` 는 `8888/http`, `22/tcp`. `destroy` 정상, 전체 133초, 약 USD 0.01.
 
 <div class="note" markdown="1">
 GPU 나 데이터센터 ID 를 추측하지 마세요. `data "runpod_data_centers"` 와 `data "runpod_gpu_types"` 로 읽으면 됩니다. 데이터소스만 있는 설정은 `apply` 해도 생성되는 것이 없습니다.
@@ -376,7 +376,7 @@ terraform destroy    # 끝나면
 가상의 우려가 아닙니다. Runpod 공식 프로바이더 레포에는 `examples/pytorch/terraform.tfstate` 가 커밋돼 있습니다. 이 습관은 따라하지 마세요.
 </div>
 
-[저장소에서 전체 트랙 보기 →](https://github.com/litkhai/runpod-hols/tree/main/terraform)
+[저장소에서 전체 트랙 보기 →](https://github.com/litkhai/notes-on-runpod/tree/main/terraform)
 
 </div>
 
@@ -388,12 +388,12 @@ terraform destroy    # 끝나면
 
 | 实验 | 创建的资源 | 空闲时的费用 |
 |---|---|---|
-| [01-endpoint](https://github.com/litkhai/runpod-hols/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **无**——`workers_min = 0` |
-| [02-pod](https://github.com/litkhai/runpod-hols/tree/main/terraform/02-pod) | `runpod_pod`（+ 可选的 `runpod_network_volume`） | **按分钟计费** |
+| [01-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **无**——`workers_min = 0` |
+| [02-pod](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/02-pod) | `runpod_pod`（+ 可选的 `runpod_network_volume`） | **按分钟计费** |
 
 ### Provider 2.0.0（REST v2）
 
-Provider 1.0.8 调用的是 REST v1，Runpod 已于 2026-11-15 停用。两个实验现在固定为 `= 2.0.0`（2026-10-27），这是基于 REST v2 的重写版本，不接受 1.x 配置（[#115](https://github.com/litkhai/runpod-hols/issues/115)）。Endpoint 资源是 `runpod_serverless_endpoint`，接受 GPU *池*（`gpu_pools = ["ADA_24", "AMPERE_16"]`），`endpoint_type`、`scaling_type` 和 `scaling_value` 为必填。Pod 接受 `image`、`disk`、`cloud`，卷以 `persistent_volume = { size, path }` 或 `network_volumes = [{ volume_id, path }]` 给出。
+Provider 1.0.8 调用的是 REST v1，Runpod 已于 2026-11-15 停用。两个实验现在固定为 `= 2.0.0`（2026-10-27），这是基于 REST v2 的重写版本，不接受 1.x 配置（[#115](https://github.com/litkhai/notes-on-runpod/issues/115)）。Endpoint 资源是 `runpod_serverless_endpoint`，接受 GPU *池*（`gpu_pools = ["ADA_24", "AMPERE_16"]`），`endpoint_type`、`scaling_type` 和 `scaling_value` 为必填。Pod 接受 `image`、`disk`、`cloud`，卷以 `persistent_volume = { size, path }` 或 `network_volumes = [{ volume_id, path }]` 给出。
 
 2026-11-24 使用 Terraform 1.17.2 和 scoped 实验密钥（GraphQL 为 None）运行：
 
@@ -409,17 +409,17 @@ Provider 1.0.8 调用的是 REST v1，Runpod 已于 2026-11-15 停用。两个�
 - **`gpu_type_id` 会被发送。** 1.0.8 丢掉了它，Pod 变成 RTX 4090；2.0.0 给出了所请求的 RTX 2000 Ada。
 - **没有 GraphQL 权限的密钥也能用。** Provider 仍通过 GraphQL 读取少数已弃用属性（`machine_id`、`volume_encrypted`、模板 `readme`、endpoint `users`）。GraphQL 为 None 时该读取返回 401，provider 只给出警告并将这些属性置为 null。
 - **旧的模板名可能被拒绝。** 第一次 `apply` 创建了模板，随后 endpoint 因 `400 endpoint template names must be unique` 失败。直接调用 REST 也一样；换新名字即可。`template_name` 的默认值已改为 `hol-hello-worker-v2`。
-- **SSH：`ssh.direct` 过了四分多钟才出现**（EUR-IS-1）。sshd 有响应；当时认为本机的密钥未在账号中注册，因此没有尝试登录。这一判断有误：2026-11-26 账号的密钥进入了 Pod，登录成功（[#156](https://github.com/litkhai/runpod-hols/issues/156)）。
+- **SSH：`ssh.direct` 过了四分多钟才出现**（EUR-IS-1）。sshd 有响应；当时认为本机的密钥未在账号中注册，因此没有尝试登录。这一判断有误：2026-11-26 账号的密钥进入了 Pod，登录成功（[#156](https://github.com/litkhai/notes-on-runpod/issues/156)）。
 
-**自 2026-11-26 起默认镜像为 `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`**（[#143](https://github.com/litkhai/runpod-hols/issues/143)），此前为 1.0.7。CUDA 12.8 和 torch 2.9.1 不变。`terraform validate` 通过，未重新执行 `apply`。镜像本身在 REST v2 GPU Pod（L4，Secure）上检查过：SSH、`torch.cuda.is_available()` 与一次 CUDA 矩阵乘法，以及用 `startJupyter` 创建后 126 秒 8888 代理上的 JupyterLab。
+**自 2026-11-26 起默认镜像为 `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`**（[#143](https://github.com/litkhai/notes-on-runpod/issues/143)），此前为 1.0.7。CUDA 12.8 和 torch 2.9.1 不变。`terraform validate` 通过，未重新执行 `apply`。镜像本身在 REST v2 GPU Pod（L4，Secure）上检查过：SSH、`torch.cuda.is_available()` 与一次 CUDA 矩阵乘法，以及用 `startJupyter` 创建后 126 秒 8888 代理上的 JupyterLab。
 
-**`apply` 后 SSH 登录，2026-11-26**（[#156](https://github.com/litkhai/runpod-hols/issues/156)）。EU-RO-1 的 RTX 4090，$0.89/hr，默认镜像 2.2.0（18 秒前的尝试中 4 种 GPU 都没有容量）。`apply` 开始 102 秒后出现 `ssh.direct`，用本机的 `~/.ssh/id_ed25519` 第一次就登录成功：`nvidia-smi` 显示 RTX 4090，驱动 595.112.07，torch 2.9.1+cu128 跑通了 CUDA 矩阵乘。此配置不发送任何密钥；容器 PID 1 上设有 `PUBLIC_KEY`，`authorized_keys` 中有两把密钥，说明账号的密钥会进入 Pod。2026-11-24 所记“密钥未注册”有误。`destroy` 删除了 Pod；全程 109 秒，约 USD 0.03。
+**`apply` 后 SSH 登录，2026-11-26**（[#156](https://github.com/litkhai/notes-on-runpod/issues/156)）。EU-RO-1 的 RTX 4090，$0.89/hr，默认镜像 2.2.0（18 秒前的尝试中 4 种 GPU 都没有容量）。`apply` 开始 102 秒后出现 `ssh.direct`，用本机的 `~/.ssh/id_ed25519` 第一次就登录成功：`nvidia-smi` 显示 RTX 4090，驱动 595.112.07，torch 2.9.1+cu128 跑通了 CUDA 矩阵乘。此配置不发送任何密钥；容器 PID 1 上设有 `PUBLIC_KEY`，`authorized_keys` 中有两把密钥，说明账号的密钥会进入 Pod。2026-11-24 所记“密钥未注册”有误。`destroy` 删除了 Pod；全程 109 秒，约 USD 0.03。
 
 本页其余部分描述的是 provider 1.0.8，作为 10 月运行的记录保留。
 
 ### Provider 2.2.0（2026-12-14）
 
-2.1.0（2026-12-10）和 2.2.0（2026-12-11）已作为 `runpod/terraform-provider-runpod` 的 GitHub release 发布，但 2026-12-14 时 Terraform Registry 上最新的仍是 2.0.0，因此用 `= 2.2.0` 执行 `init -upgrade` 会失败。实验继续固定 `= 2.0.0`。本次运行通过 CLI 配置中的 `filesystem_mirror` 使用 2.2.0 release 的 `darwin_arm64` zip（校验和与 `SHA256SUMS` 一致），Terraform 1.17.2，无 GraphQL 权限的实验密钥（[#200](https://github.com/litkhai/runpod-hols/issues/200)）。记录：[`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json)。
+2.1.0（2026-12-10）和 2.2.0（2026-12-11）已作为 `runpod/terraform-provider-runpod` 的 GitHub release 发布，但 2026-12-14 时 Terraform Registry 上最新的仍是 2.0.0，因此用 `= 2.2.0` 执行 `init -upgrade` 会失败。实验继续固定 `= 2.0.0`。本次运行通过 CLI 配置中的 `filesystem_mirror` 使用 2.2.0 release 的 `darwin_arm64` zip（校验和与 `SHA256SUMS` 一致），Terraform 1.17.2，无 GraphQL 权限的实验密钥（[#200](https://github.com/litkhai/notes-on-runpod/issues/200)）。记录：[`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/notes-on-runpod/blob/main/terraform/results/provider_2.2.0_2026-12-14.json)。
 
 | 步骤 | 结果 |
 |---|---|
@@ -513,7 +513,7 @@ provider 自带的示例针对的是 1.0.9，在 1.0.8 上无法运行：
 | **`start_ssh` / `start_jupyter` 也不会被发送** | SSH 照样能用——镜像默认暴露 22 端口。Jupyter 未检查 |
 | **volume 所在的数据中心必须支持存储。** 之前的默认值 `US-KS-2` 报告 `storageSupport = false` | 默认值已改为 `EU-RO-1`。apply 之前请检查 `dataCenters { id storageSupport }` |
 
-**Jupyter：2026-11-26 已验证**（[#161](https://github.com/litkhai/runpod-hols/issues/161)）。provider 2.0.0 现在会发送 `start_jupyter`（默认 `true`）：EU-RO-1 的 RTX 2000 Ada，$0.24/hr（第一个有库存的 GPU），`apply` 后 126 秒 8888 代理返回 *Jupyter Server* 登录页，Pod 读取到的 `ports` 为 `8888/http`、`22/tcp`；`destroy` 干净，全程 133 秒，约 USD 0.01。
+**Jupyter：2026-11-26 已验证**（[#161](https://github.com/litkhai/notes-on-runpod/issues/161)）。provider 2.0.0 现在会发送 `start_jupyter`（默认 `true`）：EU-RO-1 的 RTX 2000 Ada，$0.24/hr（第一个有库存的 GPU），`apply` 后 126 秒 8888 代理返回 *Jupyter Server* 登录页，Pod 读取到的 `ports` 为 `8888/http`、`22/tcp`；`destroy` 干净，全程 133 秒，约 USD 0.01。
 
 <div class="note" markdown="1">
 不要猜测 GPU 或数据中心的 ID。请从 `data "runpod_data_centers"` 和 `data "runpod_gpu_types"` 中读取——只包含 data source 的配置在 `apply` 时不会创建任何东西。
@@ -563,7 +563,7 @@ terraform destroy    # when finished
 这并非假设性的担忧：Runpod 官方 provider 仓库中就提交了 `examples/pytorch/terraform.tfstate`。不要沿袭这种习惯。
 </div>
 
-[仓库中的完整路线 →](https://github.com/litkhai/runpod-hols/tree/main/terraform)
+[仓库中的完整路线 →](https://github.com/litkhai/notes-on-runpod/tree/main/terraform)
 
 </div>
 
@@ -575,12 +575,12 @@ Serverless と Pod のトラックでコンソールから手作業で行うこ�
 
 | ラボ | 作成するもの | アイドル時のコスト |
 |---|---|---|
-| [01-endpoint](https://github.com/litkhai/runpod-hols/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **なし**（`workers_min = 0`） |
-| [02-pod](https://github.com/litkhai/runpod-hols/tree/main/terraform/02-pod) | `runpod_pod`（+ 任意で `runpod_network_volume`） | **分単位で課金** |
+| [01-endpoint](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/01-endpoint) | `runpod_template` + `runpod_serverless_endpoint` | **なし**（`workers_min = 0`） |
+| [02-pod](https://github.com/litkhai/notes-on-runpod/tree/main/terraform/02-pod) | `runpod_pod`（+ 任意で `runpod_network_volume`） | **分単位で課金** |
 
 ### プロバイダー 2.0.0（REST v2）
 
-プロバイダー 1.0.8 は REST v1 を呼んでいましたが、Runpod は 2026-11-15 に廃止しました。両方のラボは、REST v2 ベースで作り直された `= 2.0.0`（2026-10-27）に固定しています。このバージョンは 1.x の構成を受け付けません（[#115](https://github.com/litkhai/runpod-hols/issues/115)）。endpoint のリソースは `runpod_serverless_endpoint` で、GPU の*プール*（`gpu_pools = ["ADA_24", "AMPERE_16"]`）を受け取り、`endpoint_type`、`scaling_type`、`scaling_value` が必須です。Pod は `image`、`disk`、`cloud` を受け取り、ボリュームは `persistent_volume = { size, path }` か `network_volumes = [{ volume_id, path }]` で指定します。
+プロバイダー 1.0.8 は REST v1 を呼んでいましたが、Runpod は 2026-11-15 に廃止しました。両方のラボは、REST v2 ベースで作り直された `= 2.0.0`（2026-10-27）に固定しています。このバージョンは 1.x の構成を受け付けません（[#115](https://github.com/litkhai/notes-on-runpod/issues/115)）。endpoint のリソースは `runpod_serverless_endpoint` で、GPU の*プール*（`gpu_pools = ["ADA_24", "AMPERE_16"]`）を受け取り、`endpoint_type`、`scaling_type`、`scaling_value` が必須です。Pod は `image`、`disk`、`cloud` を受け取り、ボリュームは `persistent_volume = { size, path }` か `network_volumes = [{ volume_id, path }]` で指定します。
 
 2026-11-24 に Terraform 1.17.2 と scoped なラボ用キー（GraphQL None）で実行しました。
 
@@ -596,17 +596,17 @@ Serverless と Pod のトラックでコンソールから手作業で行うこ�
 - **`gpu_type_id` が送られます。** 1.0.8 はこの値を落とし Pod が RTX 4090 になりましたが、2.0.0 は指定した RTX 2000 Ada を割り当てました。
 - **GraphQL の権限がないキーでも動きます。** プロバイダーはまだ一部の非推奨属性（`machine_id`、`volume_encrypted`、テンプレートの `readme`、endpoint の `users`）を GraphQL から読みます。GraphQL None ではその読み取りが 401 になり、プロバイダーは警告を出して該当属性を null にしました。
 - **古いテンプレート名は拒否されることがあります。** 最初の `apply` はテンプレートを作成した後、endpoint で `400 endpoint template names must be unique` により失敗しました。REST を直接呼んでも同じで、新しい名前なら通ります。`template_name` の既定値を `hol-hello-worker-v2` に変えました。
-- **SSH：`ssh.direct` が現れるまで 4 分以上かかりました**（EUR-IS-1）。sshd は応答しましたが、このマシンのキーがアカウントに登録されていないと考え、ログインは試しませんでした。この判断は誤りでした。2026-11-26 にはアカウントのキーが Pod に入り、ログインできました（[#156](https://github.com/litkhai/runpod-hols/issues/156)）。
+- **SSH：`ssh.direct` が現れるまで 4 分以上かかりました**（EUR-IS-1）。sshd は応答しましたが、このマシンのキーがアカウントに登録されていないと考え、ログインは試しませんでした。この判断は誤りでした。2026-11-26 にはアカウントのキーが Pod に入り、ログインできました（[#156](https://github.com/litkhai/notes-on-runpod/issues/156)）。
 
-**2026-11-26 からデフォルトのイメージは `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`**（[#143](https://github.com/litkhai/runpod-hols/issues/143)）。それまでは 1.0.7。CUDA 12.8 と torch 2.9.1 は同じです。`terraform validate` は通過し、`apply` は再実行していません。イメージ自体は REST v2 の GPU Pod（L4、Secure）で確認しました。SSH、`torch.cuda.is_available()` と CUDA の行列積、`startJupyter` で作成して 126 秒後の 8888 プロキシの JupyterLab です。
+**2026-11-26 からデフォルトのイメージは `runpod/pytorch:2.2.0-cu1281-torch291-ubuntu2404`**（[#143](https://github.com/litkhai/notes-on-runpod/issues/143)）。それまでは 1.0.7。CUDA 12.8 と torch 2.9.1 は同じです。`terraform validate` は通過し、`apply` は再実行していません。イメージ自体は REST v2 の GPU Pod（L4、Secure）で確認しました。SSH、`torch.cuda.is_available()` と CUDA の行列積、`startJupyter` で作成して 126 秒後の 8888 プロキシの JupyterLab です。
 
-**`apply` 後の SSH ログイン、2026-11-26**（[#156](https://github.com/litkhai/runpod-hols/issues/156)）。EU-RO-1 の RTX 4090、$0.89/hr、デフォルトイメージ 2.2.0（18 秒前の試行では 4 種類の GPU すべてで容量なし）。`apply` 開始から 102 秒後に `ssh.direct` が現れ、このマシンの `~/.ssh/id_ed25519` で初回からログインできました。`nvidia-smi` はドライバ 595.112.07 の RTX 4090 を表示し、torch 2.9.1+cu128 で CUDA の行列積が動きました。この構成はキーを送りません。コンテナの PID 1 に `PUBLIC_KEY` があり、`authorized_keys` には 2 本のキーがあったので、アカウントのキーが Pod に入っています。2026-11-24 の「キーが登録されていない」という記録は誤りでした。`destroy` で Pod を削除し、全体で 109 秒、約 USD 0.03。
+**`apply` 後の SSH ログイン、2026-11-26**（[#156](https://github.com/litkhai/notes-on-runpod/issues/156)）。EU-RO-1 の RTX 4090、$0.89/hr、デフォルトイメージ 2.2.0（18 秒前の試行では 4 種類の GPU すべてで容量なし）。`apply` 開始から 102 秒後に `ssh.direct` が現れ、このマシンの `~/.ssh/id_ed25519` で初回からログインできました。`nvidia-smi` はドライバ 595.112.07 の RTX 4090 を表示し、torch 2.9.1+cu128 で CUDA の行列積が動きました。この構成はキーを送りません。コンテナの PID 1 に `PUBLIC_KEY` があり、`authorized_keys` には 2 本のキーがあったので、アカウントのキーが Pod に入っています。2026-11-24 の「キーが登録されていない」という記録は誤りでした。`destroy` で Pod を削除し、全体で 109 秒、約 USD 0.03。
 
 このページの残りはプロバイダー 1.0.8 についての記述で、10 月の実行の記録として残しています。
 
 ### プロバイダー 2.2.0（2026-12-14）
 
-2.1.0（2026-12-10）と 2.2.0（2026-12-11）は `runpod/terraform-provider-runpod` の GitHub リリースとして出ましたが、2026-12-14 時点で Terraform Registry の最新はまだ 2.0.0 で、`= 2.2.0` で `init -upgrade` すると失敗します。ラボは `= 2.0.0` のままです。実行は 2.2.0 リリースの `darwin_arm64` zip（`SHA256SUMS` とチェックサム一致）を CLI 設定の `filesystem_mirror` で使い、Terraform 1.17.2、GraphQL 権限のないラボ用キーで行いました（[#200](https://github.com/litkhai/runpod-hols/issues/200)）。記録：[`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/runpod-hols/blob/main/terraform/results/provider_2.2.0_2026-12-14.json)。
+2.1.0（2026-12-10）と 2.2.0（2026-12-11）は `runpod/terraform-provider-runpod` の GitHub リリースとして出ましたが、2026-12-14 時点で Terraform Registry の最新はまだ 2.0.0 で、`= 2.2.0` で `init -upgrade` すると失敗します。ラボは `= 2.0.0` のままです。実行は 2.2.0 リリースの `darwin_arm64` zip（`SHA256SUMS` とチェックサム一致）を CLI 設定の `filesystem_mirror` で使い、Terraform 1.17.2、GraphQL 権限のないラボ用キーで行いました（[#200](https://github.com/litkhai/notes-on-runpod/issues/200)）。記録：[`provider_2.2.0_2026-12-14.json`](https://github.com/litkhai/notes-on-runpod/blob/main/terraform/results/provider_2.2.0_2026-12-14.json)。
 
 | 手順 | 結果 |
 |---|---|
@@ -700,7 +700,7 @@ provider 自体のサンプルは 1.0.9 向けで、1.0.8 では動きません�
 | **`start_ssh` / `start_jupyter` も送信されません** | それでも SSH は動いた。イメージがデフォルトで 22 番ポートを公開しているため。Jupyter は未確認 |
 | **volume のデータセンターはストレージに対応している必要があります。** 以前のデフォルトの `US-KS-2` は `storageSupport = false` を返した | デフォルトを `EU-RO-1` に変更。apply の前に `dataCenters { id storageSupport }` を確認すること |
 
-**Jupyter：2026-11-26 に確認**（[#161](https://github.com/litkhai/runpod-hols/issues/161)）。provider 2.0.0 は `start_jupyter`（デフォルト `true`）を送るようになりました。EU-RO-1 の RTX 2000 Ada、$0.24/hr（在庫のあった最初の GPU）で、`apply` の 126 秒後に 8888 プロキシが *Jupyter Server* のログインページを返し、Pod の `ports` は `8888/http`、`22/tcp` でした。`destroy` も問題なく、全体で 133 秒、約 USD 0.01。
+**Jupyter：2026-11-26 に確認**（[#161](https://github.com/litkhai/notes-on-runpod/issues/161)）。provider 2.0.0 は `start_jupyter`（デフォルト `true`）を送るようになりました。EU-RO-1 の RTX 2000 Ada、$0.24/hr（在庫のあった最初の GPU）で、`apply` の 126 秒後に 8888 プロキシが *Jupyter Server* のログインページを返し、Pod の `ports` は `8888/http`、`22/tcp` でした。`destroy` も問題なく、全体で 133 秒、約 USD 0.01。
 
 <div class="note" markdown="1">
 GPU やデータセンターの ID を推測しないでください。`data "runpod_data_centers"` と `data "runpod_gpu_types"` から読み取ってください。data source だけの設定は `apply` しても何も作成しません。
@@ -750,6 +750,6 @@ terraform destroy    # when finished
 仮定の話ではありません。Runpod の公式 provider リポジトリには `examples/pytorch/terraform.tfstate` がコミットされています。この習慣を真似しないでください。
 </div>
 
-[リポジトリのトラック全体 →](https://github.com/litkhai/runpod-hols/tree/main/terraform)
+[リポジトリのトラック全体 →](https://github.com/litkhai/notes-on-runpod/tree/main/terraform)
 
 </div>

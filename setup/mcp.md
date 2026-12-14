@@ -8,7 +8,7 @@
 
 [`runpod/runpod-mcp`](https://github.com/runpod/runpod-mcp) is Runpod's official Model Context Protocol server. It lets agents like Claude Code, Claude Desktop, Cursor, Windsurf and VS Code manage Pods, Serverless endpoints, storage, templates, the account and the organization conversationally.
 
-The version described here is `@runpod/mcp-server` **5.0.0** (2026-11-23, ⭐88). The tool list below was read from the source at that tag on 2026-11-24; the server was not connected and no tool was called ([#106](https://github.com/litkhai/runpod-hols/issues/106)). The SDK is for code you ship; MCP is for the exploratory work around it.
+The version described here is `@runpod/mcp-server` **5.0.0** (2026-11-23, ⭐88). The tool list below was read from the source at that tag on 2026-11-24; the server was not connected and no tool was called ([#106](https://github.com/litkhai/notes-on-runpod/issues/106)). The SDK is for code you ship; MCP is for the exploratory work around it.
 
 ### Two Connection Modes
 
@@ -75,7 +75,7 @@ Any client that accepts a URL-based MCP entry:
 Changes since the 3.2.0 this page was first written for, that affect use here:
 
 - **Every list returns one page** (5.0.0): `limit` 1–100, default 20, and a `cursor`; follow `pagination.nextCursor`.
-- **A scoped key with GraphQL set to None is accepted** by the hosted server (5.0.0): its pre-flight now falls back to `GET /v2/account`. The lab key from [#103](https://github.com/litkhai/runpod-hols/issues/103) is such a key.
+- **A scoped key with GraphQL set to None is accepted** by the hosted server (5.0.0): its pre-flight now falls back to `GET /v2/account`. The lab key from [#103](https://github.com/litkhai/notes-on-runpod/issues/103) is such a key.
 - **Node.js 20** or newer for local mode (was 18).
 
 ### The Full Plugin Bundle
@@ -87,7 +87,7 @@ claude plugin marketplace add runpod/runpod-plugins-official
 claude plugin install runpod@runpod
 ```
 
-It registers `https://mcp.runpod.io/` (sign in with `/mcp`) and installs 18 skills — a `runpod` router, `runpod-mcp`, `runpodctl`, `runpod-flash`, `runpod-pod-deploy`, `runpod-pod-doctor`, `runpod-serverless-deploy`, `runpod-endpoint-ops`, `runpod-vllm`, `runpod-discovery`, `runpod-cost-audit`, `runpod-lifecycle-crud`, `runpod-templates`, `runpod-build-template`, `runpod-usage`, `runpod-companion-clis`, `runpod-migrate`, `runpod-cloud-migrate` — and two commands, `/runpod:migrate` and `/runpod:migrate-cloud`. `/runpod:migrate` was compared against a hand migration in [#101](https://github.com/litkhai/runpod-hols/issues/101). Other agents get the skills with `npx skills add runpod/runpod-plugins-official`.
+It registers `https://mcp.runpod.io/` (sign in with `/mcp`) and installs 18 skills — a `runpod` router, `runpod-mcp`, `runpodctl`, `runpod-flash`, `runpod-pod-deploy`, `runpod-pod-doctor`, `runpod-serverless-deploy`, `runpod-endpoint-ops`, `runpod-vllm`, `runpod-discovery`, `runpod-cost-audit`, `runpod-lifecycle-crud`, `runpod-templates`, `runpod-build-template`, `runpod-usage`, `runpod-companion-clis`, `runpod-migrate`, `runpod-cloud-migrate` — and two commands, `/runpod:migrate` and `/runpod:migrate-cloud`. `/runpod:migrate` was compared against a hand migration in [#101](https://github.com/litkhai/notes-on-runpod/issues/101). Other agents get the skills with `npx skills add runpod/runpod-plugins-official`.
 
 ### Requirements
 
@@ -109,7 +109,7 @@ Reviewing what an agent is about to create is cheaper than discovering it on the
 
 [`runpod/runpod-mcp`](https://github.com/runpod/runpod-mcp) 는 Runpod 의 공식 Model Context Protocol 서버입니다. Claude Code, Claude Desktop, Cursor, Windsurf, VS Code 같은 에이전트에서 Pod, Serverless 엔드포인트, 스토리지, 템플릿, 계정과 조직을 대화로 관리할 수 있게 해줍니다.
 
-여기서 다루는 버전은 `@runpod/mcp-server` **5.0.0** (2026-11-23, ⭐88) 입니다. 아래 도구 목록은 2026-11-24 에 그 태그의 소스에서 읽었으며, 서버에 연결하거나 도구를 호출하지는 않았습니다 ([#106](https://github.com/litkhai/runpod-hols/issues/106)). SDK 는 배포할 코드를 위한 것이고 MCP 는 그 주변의 탐색적 작업을 위한 것입니다.
+여기서 다루는 버전은 `@runpod/mcp-server` **5.0.0** (2026-11-23, ⭐88) 입니다. 아래 도구 목록은 2026-11-24 에 그 태그의 소스에서 읽었으며, 서버에 연결하거나 도구를 호출하지는 않았습니다 ([#106](https://github.com/litkhai/notes-on-runpod/issues/106)). SDK 는 배포할 코드를 위한 것이고 MCP 는 그 주변의 탐색적 작업을 위한 것입니다.
 
 ### 두 가지 연결 방식
 
@@ -176,7 +176,7 @@ URL 기반 MCP 항목을 받는 클라이언트라면:
 이 문서를 처음 쓴 3.2.0 이후, 여기서 쓰는 데 영향이 있는 변화:
 
 - **모든 목록이 한 페이지씩 돌려줍니다** (5.0.0). `limit` 1–100, 기본 20, 그리고 `cursor`. `pagination.nextCursor` 를 따라가세요.
-- **GraphQL 을 None 으로 둔 scoped 키도 받습니다** (5.0.0). hosted 서버의 사전 확인이 이제 `GET /v2/account` 로 다시 확인합니다. [#103](https://github.com/litkhai/runpod-hols/issues/103) 의 실습용 키가 그런 키입니다.
+- **GraphQL 을 None 으로 둔 scoped 키도 받습니다** (5.0.0). hosted 서버의 사전 확인이 이제 `GET /v2/account` 로 다시 확인합니다. [#103](https://github.com/litkhai/notes-on-runpod/issues/103) 의 실습용 키가 그런 키입니다.
 - local 방식은 **Node.js 20** 이상 (이전 18).
 
 ### 플러그인 번들
@@ -188,7 +188,7 @@ claude plugin marketplace add runpod/runpod-plugins-official
 claude plugin install runpod@runpod
 ```
 
-`https://mcp.runpod.io/` 를 등록하고 (`/mcp` 로 로그인), 스킬 18개 — `runpod` 라우터, `runpod-mcp`, `runpodctl`, `runpod-flash`, `runpod-pod-deploy`, `runpod-pod-doctor`, `runpod-serverless-deploy`, `runpod-endpoint-ops`, `runpod-vllm`, `runpod-discovery`, `runpod-cost-audit`, `runpod-lifecycle-crud`, `runpod-templates`, `runpod-build-template`, `runpod-usage`, `runpod-companion-clis`, `runpod-migrate`, `runpod-cloud-migrate` — 와 명령 두 개 `/runpod:migrate`, `/runpod:migrate-cloud` 를 설치합니다. `/runpod:migrate` 는 [#101](https://github.com/litkhai/runpod-hols/issues/101) 에서 손으로 한 이전과 비교했습니다. 다른 에이전트는 `npx skills add runpod/runpod-plugins-official` 로 스킬을 받습니다.
+`https://mcp.runpod.io/` 를 등록하고 (`/mcp` 로 로그인), 스킬 18개 — `runpod` 라우터, `runpod-mcp`, `runpodctl`, `runpod-flash`, `runpod-pod-deploy`, `runpod-pod-doctor`, `runpod-serverless-deploy`, `runpod-endpoint-ops`, `runpod-vllm`, `runpod-discovery`, `runpod-cost-audit`, `runpod-lifecycle-crud`, `runpod-templates`, `runpod-build-template`, `runpod-usage`, `runpod-companion-clis`, `runpod-migrate`, `runpod-cloud-migrate` — 와 명령 두 개 `/runpod:migrate`, `/runpod:migrate-cloud` 를 설치합니다. `/runpod:migrate` 는 [#101](https://github.com/litkhai/notes-on-runpod/issues/101) 에서 손으로 한 이전과 비교했습니다. 다른 에이전트는 `npx skills add runpod/runpod-plugins-official` 로 스킬을 받습니다.
 
 ### 요구 사항
 

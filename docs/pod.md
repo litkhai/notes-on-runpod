@@ -11,7 +11,7 @@ permalink: /pod/
 ## English
 
 <div class="note" markdown="1">
-**Lab 01 runs end to end** — launch from Python, connect over SSH, tear down, CPU by default. First run on 2026-11-05 with `runpod` 1.12.0; re-run on 2026-11-24 with `runpod` 2.4.0 and a key with GraphQL set to None ([#126](https://github.com/litkhai/runpod-hols/issues/126)): a `cpu3c` 2-vCPU CPU Pod at $0.06/hr, SSH reachable within minutes, under one cent in total. On 2026-11-26 `teardown.py --stop` on an L4 GPU Pod left it `EXITED`, listed as stopped with the volume still billed, and a plain `teardown.py` then terminated it ([#153](https://github.com/litkhai/runpod-hols/issues/153)). [See the lab](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect).
+**Lab 01 runs end to end** — launch from Python, connect over SSH, tear down, CPU by default. First run on 2026-11-05 with `runpod` 1.12.0; re-run on 2026-11-24 with `runpod` 2.4.0 and a key with GraphQL set to None ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)): a `cpu3c` 2-vCPU CPU Pod at $0.06/hr, SSH reachable within minutes, under one cent in total. On 2026-11-26 `teardown.py --stop` on an L4 GPU Pod left it `EXITED`, listed as stopped with the volume still billed, and a plain `teardown.py` then terminated it ([#153](https://github.com/litkhai/notes-on-runpod/issues/153)). [See the lab](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect).
 </div>
 
 A Pod is a GPU or CPU container you rent and control. Unlike Serverless it stays up until you stop it, keeps its filesystem, and gives you shell access. This is where development, experimentation and fine-tuning happen.
@@ -20,10 +20,10 @@ A Pod is a GPU or CPU container you rent and control. Unlike Serverless it stays
 
 | Lab | Status |
 |---|---|
-| [01-launch-connect](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect) | ✅ Run 2026-11-05 — launch from Python, connect over SSH, tear down. CPU by default |
-| [02-storage](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage) | ✅ Run 2026-11-05 — what survives a stop, a terminate, and a CPU Pod |
-| [03-custom-template](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template) | ✅ Run 2026-11-05 — a template with plain and secret environment variables |
-| [04-pod-to-serverless](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless) | ✅ Run 2026-11-05 — develop on a Pod, serve the same file from Serverless via a network volume |
+| [01-launch-connect](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect) | ✅ Run 2026-11-05 — launch from Python, connect over SSH, tear down. CPU by default |
+| [02-storage](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage) | ✅ Run 2026-11-05 — what survives a stop, a terminate, and a CPU Pod |
+| [03-custom-template](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template) | ✅ Run 2026-11-05 — a template with plain and secret environment variables |
+| [04-pod-to-serverless](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless) | ✅ Run 2026-11-05 — develop on a Pod, serve the same file from Serverless via a network volume |
 
 ### Storage — the concept that matters most
 
@@ -45,7 +45,7 @@ Anything you want to keep goes in `/workspace` or a Network Volume. Never leave 
 
 ### Lab 02 — storage
 
-Run on 2026-11-05 in EU-RO-1 with marker files on each tier ([the lab](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage)):
+Run on 2026-11-05 in EU-RO-1 with marker files on each tier ([the lab](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage)):
 
 | Action | Container disk `/` | Pod volume `/workspace` | Network volume `/workspace` |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Run on 2026-11-05 in EU-RO-1 with marker files on each tier ([the lab](https://g
 
 While stopped, the account's `currentSpendPerHr` was `0.003` for a 10 GB Pod volume, but the Pod's `costPerHr` still showed the running rate, `0.89`. In EU-RO-1 both kinds of volume were a FUSE mount, `mfs#euro.runpod.net:9421`; `df` showed the whole 2.3 PB filesystem, and writes stopped at the 10 GB allocation with `Disk quota exceeded`.
 
-**US-MO-2, 2026-11-27** ([#168](https://github.com/litkhai/runpod-hols/issues/168)): the same steps in a second data center gave the same picture. The Pod volume (on an L4) and the network volume were both `mfs#us-mo-2.runpod.net:9421`; markers on `/workspace` survived stop/start and a new Pod, those in `/root` did not.
+**US-MO-2, 2026-11-27** ([#168](https://github.com/litkhai/notes-on-runpod/issues/168)): the same steps in a second data center gave the same picture. The Pod volume (on an L4) and the network volume were both `mfs#us-mo-2.runpod.net:9421`; markers on `/workspace` survived stop/start and a new Pod, those in `/root` did not.
 
 ### Global volume (beta)
 
@@ -86,7 +86,7 @@ Use it for read-mostly data that several regions need — weights, configs, data
 
 ### Lab 03 — templates and secrets
 
-A template's `env` can hold {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %}, replaced with the secret's value at boot. Run on 2026-11-05 with a random demo secret ([the lab](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template)):
+A template's `env` can hold {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %}, replaced with the secret's value at boot. Run on 2026-11-05 with a random demo secret ([the lab](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template)):
 
 <figure class="shot"><a href="{{ '/assets/img/pod/create-secret.webp' | relative_url }}"><img src="{{ '/assets/img/pod/create-secret.webp' | relative_url }}" alt="Create secret form with the RUNPOD_SECRET reference example" loading="lazy" width="1400" height="998"></a><figcaption>Create secret (Credentials → Secrets): the form states the rule above — a secret reaches a Pod or endpoint only through an env var that references it.</figcaption></figure>
 
@@ -103,13 +103,13 @@ A template's `env` can hold {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %}, r
 **Inside the Pod a secret is a plain file.** `/etc/rp_environment`, mode 644, held the resolved secret and the Pod's `RUNPOD_API_KEY`. Secrets keep values out of templates and the API, not out of the container.
 </div>
 
-**GPU Pod and start command, 2026-11-27** ([#167](https://github.com/litkhai/runpod-hols/issues/167)): a template with `category: NVIDIA` and a `cmd` (the console's *Container start command*, `dockerStartCmd` in v1) on an RTX 2000 Ada. The command ran and then `exec /start.sh` brought SSH up; the GPU was visible and the secret arrived. `restart` returned 200 and the Pod came back with the rotated secret in a new container — a file written outside volumes was gone. A Pod-level `cmd` overrode the template's.
+**GPU Pod and start command, 2026-11-27** ([#167](https://github.com/litkhai/notes-on-runpod/issues/167)): a template with `category: NVIDIA` and a `cmd` (the console's *Container start command*, `dockerStartCmd` in v1) on an RTX 2000 Ada. The command ran and then `exec /start.sh` brought SSH up; the GPU was visible and the secret arrived. `restart` returned 200 and the Pod came back with the rotated secret in a new container — a file written outside volumes was gone. A Pod-level `cmd` overrode the template's.
 
-**A secret on a Serverless endpoint, 2026-12-07** ([#175](https://github.com/litkhai/runpod-hols/issues/175)): the worker's env had the resolved value, without the `RUNPOD_API_KEY` and `/etc/rp_environment` a Pod gets; a rotated value reached it only after the worker restarted.
+**A secret on a Serverless endpoint, 2026-12-07** ([#175](https://github.com/litkhai/notes-on-runpod/issues/175)): the worker's env had the resolved value, without the `RUNPOD_API_KEY` and `/etc/rp_environment` a Pod gets; a rotated value reached it only after the worker restarted.
 
 ### Lab 04 — from a Pod to Serverless
 
-One network volume, mounted at `/workspace` on a Pod and at `/runpod-volume` on Serverless workers, lets an endpoint run the file you just tested on the Pod — no image build. The template sets `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]` and `PYTHONPATH` to packages installed on the volume. Run on 2026-11-05 on RTX 4090 in EU-RO-1 ([the lab](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless)):
+One network volume, mounted at `/workspace` on a Pod and at `/runpod-volume` on Serverless workers, lets an endpoint run the file you just tested on the Pod — no image build. The template sets `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]` and `PYTHONPATH` to packages installed on the volume. Run on 2026-11-05 on RTX 4090 in EU-RO-1 ([the lab](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless)):
 
 | Step | Result |
 |---|---|
@@ -120,13 +120,13 @@ One network volume, mounted at `/workspace` on a Pod and at `/runpod-volume` on 
 
 Good for iterating; for production, bake the code into an image as Serverless Lab 01 does — the volume pins the endpoint to one data center and makes every cold start import over the network.
 
-**Labs 02–04 re-run on REST v2, 2026-11-24** ([#123](https://github.com/litkhai/runpod-hols/issues/123)). Lab 03: a v2 `restart` answered `400 not enough free vcpu on the host` and left the Pod `EXITED`; `start` worked on the third try a minute later, with the rotated secret. Lab 02: the Pod volume survived stop and start (on an L4 — no RTX 4090 in EU-RO-1), a network volume carried a marker to a new Pod, and REST v2 now refuses a Pod volume on a CPU Pod. Lab 04: `pip install` onto the network volume took 219 s instead of ten minutes, and the endpoint served the same file with a 92.8 s first job; the template deleted at once.
+**Labs 02–04 re-run on REST v2, 2026-11-24** ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)). Lab 03: a v2 `restart` answered `400 not enough free vcpu on the host` and left the Pod `EXITED`; `start` worked on the third try a minute later, with the rotated secret. Lab 02: the Pod volume survived stop and start (on an L4 — no RTX 4090 in EU-RO-1), a network volume carried a marker to a new Pod, and REST v2 now refuses a Pod volume on a CPU Pod. Lab 04: `pip install` onto the network volume took 219 s instead of ten minutes, and the endpoint served the same file with a 92.8 s first job; the template deleted at once.
 
-**Editing on the Pod while the endpoint is live, 2026-12-07** ([#177](https://github.com/litkhai/runpod-hols/issues/177)): with the Pod and a warm worker on the same volume, a file the Pod wrote showed up in the worker's next job seconds later, but an edit to `handler.py` did not — the warm worker kept the module it had imported and ran the new code only after it went idle and restarted.
+**Editing on the Pod while the endpoint is live, 2026-12-07** ([#177](https://github.com/litkhai/notes-on-runpod/issues/177)): with the Pod and a warm worker on the same volume, a file the Pod wrote showed up in the worker's next job seconds later, but an edit to `handler.py` did not — the warm worker kept the module it had imported and ran the new code only after it went idle and restarted.
 
 ### Queued Pods — wait for a GPU instead of failing
 
-A REST v2 create with `queue` is placed when stock appears, instead of failing with *no instances currently available*. Run on 2026-11-24 with the lab key ([#111](https://github.com/litkhai/runpod-hols/issues/111)):
+A REST v2 create with `queue` is placed when stock appears, instead of failing with *no instances currently available*. Run on 2026-11-24 with the lab key ([#111](https://github.com/litkhai/notes-on-runpod/issues/111)):
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -149,7 +149,7 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 
 What it changes:
 
-- **No retry loop for stock.** In October a type with no stock failed 10 creates out of 10 (C25), and stock flipped all day (C27). This RTX 2000 Ada read `NONE` before and after and was still placed in between. `queue` exists only on `POST /v2/pods`; the cluster lab's wait for A100 or H100 ([#93](https://github.com/litkhai/runpod-hols/issues/93)) still polls.
+- **No retry loop for stock.** In October a type with no stock failed 10 creates out of 10 (C25), and stock flipped all day (C27). This RTX 2000 Ada read `NONE` before and after and was still placed in between. `queue` exists only on `POST /v2/pods`; the cluster lab's wait for A100 or H100 ([#93](https://github.com/litkhai/notes-on-runpod/issues/93)) still polls.
 - **A queued Pod costs nothing until it deploys — then it bills without asking.** Bound it with `expiresAt` (default and cap 30 days) or `allowedHours`, and watch `/v2/queued-pods`. `notifyEmail` must be an address on the account; not tried here.
 - **Billing lags.** Five minutes after the deploy, `/v2/billing/pods` had no record yet; `spendRate.current` is the live signal.
 
@@ -161,11 +161,11 @@ What it changes:
 | CPU Pod without an instance id | Sent; the API rejects it: `instanceId` is required | Rejected in the SDK |
 | CPU Pod with `volume_mount_path` and no network volume | Sent; the volume is dropped | Rejected in the SDK |
 
-Lab 01 pins `runpod~=2.4.0` since 2026-11-24 ([#126](https://github.com/litkhai/runpod-hols/issues/126)). Porting it took more than the create call: the REST objects say `status`, not `desiredStatus`, so the old running-Pod check found nothing, and `runtime.uptime` stayed at 4 seconds, so `status.py` counts from `startedAt`. [What else changed in 2.x]({{ '/sdk/client/' | relative_url }}). Instance ids look like `cpu3c-2-4` — flavor, vCPU, memory in GB.
+Lab 01 pins `runpod~=2.4.0` since 2026-11-24 ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)). Porting it took more than the create call: the REST objects say `status`, not `desiredStatus`, so the old running-Pod check found nothing, and `runtime.uptime` stayed at 4 seconds, so `status.py` counts from `startedAt`. [What else changed in 2.x]({{ '/sdk/client/' | relative_url }}). Instance ids look like `cpu3c-2-4` — flavor, vCPU, memory in GB.
 
 ### Without SSH — exec and logs
 
-REST v2 runs a command in a Pod and streams its logs over HTTPS, with no SSH key, port or public IP. Run on 2026-11-24 on a `cpu3c` 2-vCPU CPU Pod created without `startSsh` or ports ([#112](https://github.com/litkhai/runpod-hols/issues/112)).
+REST v2 runs a command in a Pod and streams its logs over HTTPS, with no SSH key, port or public IP. Run on 2026-11-24 on a `cpu3c` 2-vCPU CPU Pod created without `startSsh` or ports ([#112](https://github.com/litkhai/notes-on-runpod/issues/112)).
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods/$POD_ID/exec -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -183,7 +183,7 @@ curl -sN -m 15 -H "Authorization: Bearer $RUNPOD_API_KEY" "https://api.runpod.io
 | `echo marker > /proc/1/fd/1` | The line appeared in the log stream as `source: container` |
 | `logs?tail=20` | `system` lines (image pull, container start) and `container` lines (the image's start script); `source=` picks one |
 
-**The key needs GraphQL access.** With the lab key (GraphQL None) exec answered `403 This API key cannot run commands on pods` and logs `403 Access to the requested resource was denied`. A key with REST *All resources* and GraphQL Read only got logs but still not exec; GraphQL Read / Write unlocked both. The spec names only `pods:write` and `pods:read`. Serverless worker logs behave the same way ([#104](https://github.com/litkhai/runpod-hols/issues/104)).
+**The key needs GraphQL access.** With the lab key (GraphQL None) exec answered `403 This API key cannot run commands on pods` and logs `403 Access to the requested resource was denied`. A key with REST *All resources* and GraphQL Read only got logs but still not exec; GraphQL Read / Write unlocked both. The spec names only `pods:write` and `pods:read`. Serverless worker logs behave the same way ([#104](https://github.com/litkhai/notes-on-runpod/issues/104)).
 
 Three CPU Pods of about two minutes each, about USD 0.01 in all.
 
@@ -219,7 +219,7 @@ Note that `runpod/containers` is shared ground with the Serverless track — `ru
 ## 한국어
 
 <div class="note" markdown="1">
-**실습 01 은 처음부터 끝까지 실행됩니다** — Python 으로 기동, SSH 접속, 정리, 기본값 CPU. 2026-11-05 `runpod` 1.12.0 으로 처음 실행했고, 2026-11-24 `runpod` 2.4.0 과 GraphQL 을 None 으로 둔 키로 다시 실행했습니다 ([#126](https://github.com/litkhai/runpod-hols/issues/126)). `cpu3c` vCPU 2개 CPU Pod 시간당 $0.06, 몇 분 안에 SSH 접속, 총비용 1센트 미만. 2026-11-26 L4 GPU Pod 에서 `teardown.py --stop` 을 실행하자 Pod 은 `EXITED` 가 되어 볼륨은 계속 과금되는 중지 상태로 표시됐고, 이어 `teardown.py` 로 삭제했습니다 ([#153](https://github.com/litkhai/runpod-hols/issues/153)). [실습 보기](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect).
+**실습 01 은 처음부터 끝까지 실행됩니다** — Python 으로 기동, SSH 접속, 정리, 기본값 CPU. 2026-11-05 `runpod` 1.12.0 으로 처음 실행했고, 2026-11-24 `runpod` 2.4.0 과 GraphQL 을 None 으로 둔 키로 다시 실행했습니다 ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)). `cpu3c` vCPU 2개 CPU Pod 시간당 $0.06, 몇 분 안에 SSH 접속, 총비용 1센트 미만. 2026-11-26 L4 GPU Pod 에서 `teardown.py --stop` 을 실행하자 Pod 은 `EXITED` 가 되어 볼륨은 계속 과금되는 중지 상태로 표시됐고, 이어 `teardown.py` 로 삭제했습니다 ([#153](https://github.com/litkhai/notes-on-runpod/issues/153)). [실습 보기](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect).
 </div>
 
 Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serverless 와 달리 중지할 때까지 떠 있고, 파일시스템이 유지되며, 셸 접속이 가능합니다. 개발, 실험, 파인튜닝이 이루어지는 곳입니다.
@@ -228,10 +228,10 @@ Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serv
 
 | 실습 | 상태 |
 |---|---|
-| [01-launch-connect](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect) | ✅ 2026-11-05 실행 — Python 으로 기동, SSH 접속, 정리. 기본값 CPU |
-| [02-storage](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage) | ✅ 2026-11-05 실행 — 중지, 삭제, CPU Pod 에서 무엇이 남는가 |
-| [03-custom-template](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template) | ✅ 2026-11-05 실행 — 일반 환경변수와 시크릿 환경변수를 쓰는 템플릿 |
-| [04-pod-to-serverless](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless) | ✅ 2026-11-05 실행 — Pod 에서 개발하고, 네트워크 볼륨으로 같은 파일을 Serverless 에서 서빙 |
+| [01-launch-connect](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect) | ✅ 2026-11-05 실행 — Python 으로 기동, SSH 접속, 정리. 기본값 CPU |
+| [02-storage](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage) | ✅ 2026-11-05 실행 — 중지, 삭제, CPU Pod 에서 무엇이 남는가 |
+| [03-custom-template](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template) | ✅ 2026-11-05 실행 — 일반 환경변수와 시크릿 환경변수를 쓰는 템플릿 |
+| [04-pod-to-serverless](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless) | ✅ 2026-11-05 실행 — Pod 에서 개발하고, 네트워크 볼륨으로 같은 파일을 Serverless 에서 서빙 |
 
 ### 스토리지 — 가장 중요한 개념
 
@@ -253,7 +253,7 @@ Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serv
 
 ### 실습 02 — 스토리지
 
-2026-11-05 EU-RO-1 에서 계층마다 표식 파일을 두고 실행했습니다 ([실습](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage)).
+2026-11-05 EU-RO-1 에서 계층마다 표식 파일을 두고 실행했습니다 ([실습](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage)).
 
 | 동작 | 컨테이너 디스크 `/` | Pod 볼륨 `/workspace` | 네트워크 볼륨 `/workspace` |
 |---|---|---|---|
@@ -267,7 +267,7 @@ Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serv
 
 중지 중 계정의 `currentSpendPerHr` 는 10 GB Pod 볼륨에 대해 `0.003` 이었지만, Pod 의 `costPerHr` 는 실행 중 요금 `0.89` 를 그대로 보여줬습니다. EU-RO-1 에서는 두 종류의 볼륨 모두 FUSE 마운트 `mfs#euro.runpod.net:9421` 이었고, `df` 는 2.3 PB 파일시스템 전체를 보여줬으며, 쓰기는 10 GB 할당에서 `Disk quota exceeded` 로 멈췄습니다.
 
-**US-MO-2, 2026-11-27** ([#168](https://github.com/litkhai/runpod-hols/issues/168)): 두 번째 데이터센터에서 같은 단계를 실행해 같은 결과를 얻었습니다. Pod 볼륨 (L4) 과 네트워크 볼륨 모두 `mfs#us-mo-2.runpod.net:9421` 이었고, `/workspace` 의 표식은 중지·시작과 새 Pod 을 거쳐도 남았으며 `/root` 의 표식은 사라졌습니다.
+**US-MO-2, 2026-11-27** ([#168](https://github.com/litkhai/notes-on-runpod/issues/168)): 두 번째 데이터센터에서 같은 단계를 실행해 같은 결과를 얻었습니다. Pod 볼륨 (L4) 과 네트워크 볼륨 모두 `mfs#us-mo-2.runpod.net:9421` 이었고, `/workspace` 의 표식은 중지·시작과 새 Pod 을 거쳐도 남았으며 `/root` 의 표식은 사라졌습니다.
 
 ### Global volume (베타)
 
@@ -294,7 +294,7 @@ Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serv
 
 ### 실습 03 — 템플릿과 시크릿
 
-템플릿의 `env` 에 {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %} 를 넣으면 부팅 시 시크릿 값으로 바뀝니다. 2026-11-05 임의의 데모 시크릿으로 실행했습니다 ([실습](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template)).
+템플릿의 `env` 에 {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %} 를 넣으면 부팅 시 시크릿 값으로 바뀝니다. 2026-11-05 임의의 데모 시크릿으로 실행했습니다 ([실습](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template)).
 
 <figure class="shot"><a href="{{ '/assets/img/pod/create-secret.webp' | relative_url }}"><img src="{{ '/assets/img/pod/create-secret.webp' | relative_url }}" alt="RUNPOD_SECRET 참조 예시가 있는 Create secret 화면" loading="lazy" width="1400" height="998"></a><figcaption>Create secret (Credentials → Secrets): 화면도 위 규칙을 그대로 적어 둔다. 시크릿은 그것을 참조하는 환경변수를 통해서만 Pod 나 엔드포인트에 들어간다.</figcaption></figure>
 
@@ -311,13 +311,13 @@ Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serv
 **Pod 안에서 시크릿은 평범한 파일입니다.** 권한 644 인 `/etc/rp_environment` 에 치환된 시크릿과 Pod 의 `RUNPOD_API_KEY` 가 들어 있었습니다. 시크릿은 값을 템플릿과 API 에서 감춰 주지만, 컨테이너 안에서까지 감추지는 않습니다.
 </div>
 
-**GPU Pod 과 시작 명령, 2026-11-27** ([#167](https://github.com/litkhai/runpod-hols/issues/167)): `category: NVIDIA` 와 `cmd` (콘솔의 *Container start command*, v1 의 `dockerStartCmd`) 를 넣은 템플릿을 RTX 2000 Ada 에서 실행했습니다. 명령이 돈 뒤 `exec /start.sh` 로 SSH 가 떴고, GPU 가 보였고, 시크릿도 들어왔습니다. `restart` 는 200 을 돌려줬고 Pod 은 교체된 시크릿을 가진 새 컨테이너로 돌아왔습니다 — 볼륨 밖에 쓴 파일은 사라졌습니다. Pod 에 준 `cmd` 가 템플릿의 것보다 우선했습니다.
+**GPU Pod 과 시작 명령, 2026-11-27** ([#167](https://github.com/litkhai/notes-on-runpod/issues/167)): `category: NVIDIA` 와 `cmd` (콘솔의 *Container start command*, v1 의 `dockerStartCmd`) 를 넣은 템플릿을 RTX 2000 Ada 에서 실행했습니다. 명령이 돈 뒤 `exec /start.sh` 로 SSH 가 떴고, GPU 가 보였고, 시크릿도 들어왔습니다. `restart` 는 200 을 돌려줬고 Pod 은 교체된 시크릿을 가진 새 컨테이너로 돌아왔습니다 — 볼륨 밖에 쓴 파일은 사라졌습니다. Pod 에 준 `cmd` 가 템플릿의 것보다 우선했습니다.
 
-**Serverless 엔드포인트의 시크릿, 2026-12-07** ([#175](https://github.com/litkhai/runpod-hols/issues/175)): 워커 env 에 해석된 값이 있었고, Pod 이 받는 `RUNPOD_API_KEY` 와 `/etc/rp_environment` 는 없었습니다. 교체한 값은 워커가 다시 시작한 뒤에야 들어왔습니다.
+**Serverless 엔드포인트의 시크릿, 2026-12-07** ([#175](https://github.com/litkhai/notes-on-runpod/issues/175)): 워커 env 에 해석된 값이 있었고, Pod 이 받는 `RUNPOD_API_KEY` 와 `/etc/rp_environment` 는 없었습니다. 교체한 값은 워커가 다시 시작한 뒤에야 들어왔습니다.
 
 ### 실습 04 — Pod 에서 Serverless 로
 
-네트워크 볼륨 하나를 Pod 에는 `/workspace`, Serverless 워커에는 `/runpod-volume` 으로 붙이면, 이미지 빌드 없이 Pod 에서 방금 테스트한 파일을 엔드포인트가 실행합니다. 템플릿에 `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]` 와 볼륨에 설치한 패키지를 가리키는 `PYTHONPATH` 를 둡니다. 2026-11-05 EU-RO-1 의 RTX 4090 에서 실행했습니다 ([실습](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless)).
+네트워크 볼륨 하나를 Pod 에는 `/workspace`, Serverless 워커에는 `/runpod-volume` 으로 붙이면, 이미지 빌드 없이 Pod 에서 방금 테스트한 파일을 엔드포인트가 실행합니다. 템플릿에 `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]` 와 볼륨에 설치한 패키지를 가리키는 `PYTHONPATH` 를 둡니다. 2026-11-05 EU-RO-1 의 RTX 4090 에서 실행했습니다 ([실습](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless)).
 
 | 단계 | 결과 |
 |---|---|
@@ -328,13 +328,13 @@ Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serv
 
 반복 개발에는 좋습니다. 프로덕션은 Serverless 실습 01 처럼 코드를 이미지에 구우세요. 볼륨은 엔드포인트를 한 데이터센터에 묶고, 콜드 스타트마다 네트워크 너머로 import 하게 만듭니다.
 
-**실습 02–04 를 REST v2 로 재실행, 2026-11-24** ([#123](https://github.com/litkhai/runpod-hols/issues/123)). 실습 03: v2 `restart` 가 `400 not enough free vcpu on the host` 를 돌려주고 Pod 을 `EXITED` 로 남겼고, `start` 는 1분 뒤 세 번째에 성공했으며 교체한 시크릿이 들어 있었습니다. 실습 02: Pod 볼륨은 중지·재개 후에도 남았고 (EU-RO-1 에 RTX 4090 이 없어 L4 사용), 네트워크 볼륨은 표식을 새 Pod 으로 옮겼으며, REST v2 는 이제 CPU Pod 의 Pod 볼륨을 거부합니다. 실습 04: 네트워크 볼륨에 `pip install` 이 10분이 아니라 219초 걸렸고, 엔드포인트가 같은 파일을 첫 작업 92.8초로 서빙했으며, 템플릿은 바로 삭제됐습니다.
+**실습 02–04 를 REST v2 로 재실행, 2026-11-24** ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)). 실습 03: v2 `restart` 가 `400 not enough free vcpu on the host` 를 돌려주고 Pod 을 `EXITED` 로 남겼고, `start` 는 1분 뒤 세 번째에 성공했으며 교체한 시크릿이 들어 있었습니다. 실습 02: Pod 볼륨은 중지·재개 후에도 남았고 (EU-RO-1 에 RTX 4090 이 없어 L4 사용), 네트워크 볼륨은 표식을 새 Pod 으로 옮겼으며, REST v2 는 이제 CPU Pod 의 Pod 볼륨을 거부합니다. 실습 04: 네트워크 볼륨에 `pip install` 이 10분이 아니라 219초 걸렸고, 엔드포인트가 같은 파일을 첫 작업 92.8초로 서빙했으며, 템플릿은 바로 삭제됐습니다.
 
-**엔드포인트가 살아 있는 동안 Pod 에서 수정, 2026-12-07** ([#177](https://github.com/litkhai/runpod-hols/issues/177)): Pod 과 따뜻한 워커가 같은 볼륨을 쓸 때, Pod 이 쓴 파일은 몇 초 뒤 워커의 다음 작업에 보였지만 `handler.py` 수정은 그렇지 않았습니다. 따뜻한 워커는 이미 import 한 모듈을 계속 썼고, 유휴로 내려갔다 다시 시작한 뒤에야 새 코드를 실행했습니다.
+**엔드포인트가 살아 있는 동안 Pod 에서 수정, 2026-12-07** ([#177](https://github.com/litkhai/notes-on-runpod/issues/177)): Pod 과 따뜻한 워커가 같은 볼륨을 쓸 때, Pod 이 쓴 파일은 몇 초 뒤 워커의 다음 작업에 보였지만 `handler.py` 수정은 그렇지 않았습니다. 따뜻한 워커는 이미 import 한 모듈을 계속 썼고, 유휴로 내려갔다 다시 시작한 뒤에야 새 코드를 실행했습니다.
 
 ### 대기 Pod — 실패하는 대신 GPU 를 기다리기
 
-REST v2 생성에 `queue` 를 주면 *no instances currently available* 로 실패하는 대신 재고가 생길 때 배치됩니다. 2026-11-24 에 실습용 키로 실행했습니다 ([#111](https://github.com/litkhai/runpod-hols/issues/111)).
+REST v2 생성에 `queue` 를 주면 *no instances currently available* 로 실패하는 대신 재고가 생길 때 배치됩니다. 2026-11-24 에 실습용 키로 실행했습니다 ([#111](https://github.com/litkhai/notes-on-runpod/issues/111)).
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -357,7 +357,7 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 
 바뀌는 것:
 
-- **재고를 위한 재시도 루프가 필요 없습니다.** 10월에는 재고 없는 종류가 생성 10번 중 10번 실패했고 (C25), 재고는 하루 종일 바뀌었습니다 (C27). 이 RTX 2000 Ada 는 전후로 `NONE` 이었는데도 그 사이에 배치됐습니다. `queue` 는 `POST /v2/pods` 에만 있으므로 A100·H100 을 기다리는 클러스터 실습 ([#93](https://github.com/litkhai/runpod-hols/issues/93)) 은 여전히 폴링합니다.
+- **재고를 위한 재시도 루프가 필요 없습니다.** 10월에는 재고 없는 종류가 생성 10번 중 10번 실패했고 (C25), 재고는 하루 종일 바뀌었습니다 (C27). 이 RTX 2000 Ada 는 전후로 `NONE` 이었는데도 그 사이에 배치됐습니다. `queue` 는 `POST /v2/pods` 에만 있으므로 A100·H100 을 기다리는 클러스터 실습 ([#93](https://github.com/litkhai/notes-on-runpod/issues/93)) 은 여전히 폴링합니다.
 - **대기 Pod 은 배치되기 전까지 무료지만, 배치되면 묻지 않고 과금됩니다.** `expiresAt` (기본값이자 상한 30일) 이나 `allowedHours` 로 제한하고 `/v2/queued-pods` 를 지켜보세요. `notifyEmail` 은 계정의 주소여야 하며 여기서는 시도하지 않았습니다.
 - **과금 기록은 늦게 올라옵니다.** 배치 5분 뒤에도 `/v2/billing/pods` 에 기록이 없었습니다. 실시간 신호는 `spendRate.current` 입니다.
 
@@ -369,11 +369,11 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 | 인스턴스 ID 없는 CPU Pod | 전송됨. API 가 거부: `instanceId` 필수 | SDK 에서 거부 |
 | 네트워크 볼륨 없이 `volume_mount_path` 를 준 CPU Pod | 전송됨. 볼륨은 빠짐 | SDK 에서 거부 |
 
-실습 01 은 2026-11-24 부터 `runpod~=2.4.0` 으로 고정합니다 ([#126](https://github.com/litkhai/runpod-hols/issues/126)). 포팅은 생성 호출만의 문제가 아니었습니다. REST 객체에는 `desiredStatus` 가 아니라 `status` 가 있어 예전 실행 중 Pod 확인이 아무것도 찾지 못했고, `runtime.uptime` 이 4초에 머물러 `status.py` 는 `startedAt` 부터 계산합니다. [2.x 의 다른 변경점]({{ '/sdk/client/' | relative_url }}). 인스턴스 ID 는 `cpu3c-2-4` 처럼 flavor, vCPU, 메모리(GB) 순입니다.
+실습 01 은 2026-11-24 부터 `runpod~=2.4.0` 으로 고정합니다 ([#126](https://github.com/litkhai/notes-on-runpod/issues/126)). 포팅은 생성 호출만의 문제가 아니었습니다. REST 객체에는 `desiredStatus` 가 아니라 `status` 가 있어 예전 실행 중 Pod 확인이 아무것도 찾지 못했고, `runtime.uptime` 이 4초에 머물러 `status.py` 는 `startedAt` 부터 계산합니다. [2.x 의 다른 변경점]({{ '/sdk/client/' | relative_url }}). 인스턴스 ID 는 `cpu3c-2-4` 처럼 flavor, vCPU, 메모리(GB) 순입니다.
 
 ### SSH 없이 — exec 와 로그
 
-REST v2 는 SSH 키·포트·공인 IP 없이 HTTPS 로 Pod 안에서 명령을 실행하고 로그를 스트리밍합니다. 2026-11-24 에 `startSsh` 와 포트 없이 만든 `cpu3c` 2 vCPU CPU Pod 에서 실행했습니다 ([#112](https://github.com/litkhai/runpod-hols/issues/112)).
+REST v2 는 SSH 키·포트·공인 IP 없이 HTTPS 로 Pod 안에서 명령을 실행하고 로그를 스트리밍합니다. 2026-11-24 에 `startSsh` 와 포트 없이 만든 `cpu3c` 2 vCPU CPU Pod 에서 실행했습니다 ([#112](https://github.com/litkhai/notes-on-runpod/issues/112)).
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods/$POD_ID/exec -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -391,7 +391,7 @@ curl -sN -m 15 -H "Authorization: Bearer $RUNPOD_API_KEY" "https://api.runpod.io
 | `echo marker > /proc/1/fd/1` | 그 줄이 로그 스트림에 `source: container` 로 나타남 |
 | `logs?tail=20` | `system` 줄 (이미지 pull, 컨테이너 시작) 과 `container` 줄 (이미지 시작 스크립트). `source=` 로 하나만 고를 수 있음 |
 
-**키에 GraphQL 권한이 필요합니다.** 실습용 키 (GraphQL None) 로는 exec 가 `403 This API key cannot run commands on pods`, 로그가 `403 Access to the requested resource was denied` 였습니다. REST *All resources* 에 GraphQL Read only 를 준 키는 로그는 됐지만 exec 는 여전히 안 됐고, GraphQL Read / Write 를 주자 둘 다 됐습니다. 스펙에는 `pods:write` 와 `pods:read` 만 적혀 있습니다. Serverless 워커 로그도 같습니다 ([#104](https://github.com/litkhai/runpod-hols/issues/104)).
+**키에 GraphQL 권한이 필요합니다.** 실습용 키 (GraphQL None) 로는 exec 가 `403 This API key cannot run commands on pods`, 로그가 `403 Access to the requested resource was denied` 였습니다. REST *All resources* 에 GraphQL Read only 를 준 키는 로그는 됐지만 exec 는 여전히 안 됐고, GraphQL Read / Write 를 주자 둘 다 됐습니다. 스펙에는 `pods:write` 와 `pods:read` 만 적혀 있습니다. Serverless 워커 로그도 같습니다 ([#104](https://github.com/litkhai/notes-on-runpod/issues/104)).
 
 약 2분짜리 CPU Pod 세 개, 합계 약 USD 0.01.
 
@@ -427,7 +427,7 @@ Pod 는 코드 저장소가 필요 없습니다. 콘솔, CLI, SDK 로 기동하�
 ## 简体中文
 
 <div class="note" markdown="1">
-**实验 01 已端到端跑通**——从 Python 启动、通过 SSH 连接、销毁，默认使用 CPU。2026-11-05 首次使用 `runpod` 1.12.0 运行；2026-11-24 使用 `runpod` 2.4.0 和 GraphQL 设为 None 的密钥重新运行（[#126](https://github.com/litkhai/runpod-hols/issues/126)）：一个 `cpu3c` 2 vCPU 的 CPU Pod，$0.06/hr，几分钟内可通过 SSH 连接，总费用不到一美分。2026-11-26 在 L4 GPU Pod 上执行 `teardown.py --stop` 后，Pod 变为 `EXITED`，显示为已停止且卷仍计费，随后用 `teardown.py` 将其销毁（[#153](https://github.com/litkhai/runpod-hols/issues/153)）。[查看实验](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect)。
+**实验 01 已端到端跑通**——从 Python 启动、通过 SSH 连接、销毁，默认使用 CPU。2026-11-05 首次使用 `runpod` 1.12.0 运行；2026-11-24 使用 `runpod` 2.4.0 和 GraphQL 设为 None 的密钥重新运行（[#126](https://github.com/litkhai/notes-on-runpod/issues/126)）：一个 `cpu3c` 2 vCPU 的 CPU Pod，$0.06/hr，几分钟内可通过 SSH 连接，总费用不到一美分。2026-11-26 在 L4 GPU Pod 上执行 `teardown.py --stop` 后，Pod 变为 `EXITED`，显示为已停止且卷仍计费，随后用 `teardown.py` 将其销毁（[#153](https://github.com/litkhai/notes-on-runpod/issues/153)）。[查看实验](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect)。
 </div>
 
 Pod 是你租用并自行控制的 GPU 或 CPU 容器。与 Serverless 不同，它会一直运行直到你停止它，保留其文件系统，并提供 shell 访问。开发、实验和微调都在这里进行。
@@ -436,10 +436,10 @@ Pod 是你租用并自行控制的 GPU 或 CPU 容器。与 Serverless 不同，
 
 | 实验 | 状态 |
 |---|---|
-| [01-launch-connect](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect) | ✅ 2026-11-05 已运行——从 Python 启动、通过 SSH 连接、销毁。默认使用 CPU |
-| [02-storage](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage) | ✅ 2026-11-05 已运行——stop、terminate 以及 CPU Pod 之后各保留了什么 |
-| [03-custom-template](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template) | ✅ 2026-11-05 已运行——带普通环境变量和 secret 环境变量的 template |
-| [04-pod-to-serverless](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless) | ✅ 2026-11-05 已运行——在 Pod 上开发，通过 network volume 从 Serverless 提供同一个文件 |
+| [01-launch-connect](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect) | ✅ 2026-11-05 已运行——从 Python 启动、通过 SSH 连接、销毁。默认使用 CPU |
+| [02-storage](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage) | ✅ 2026-11-05 已运行——stop、terminate 以及 CPU Pod 之后各保留了什么 |
+| [03-custom-template](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template) | ✅ 2026-11-05 已运行——带普通环境变量和 secret 环境变量的 template |
+| [04-pod-to-serverless](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless) | ✅ 2026-11-05 已运行——在 Pod 上开发，通过 network volume 从 Serverless 提供同一个文件 |
 
 ### 存储——最重要的概念
 
@@ -461,7 +461,7 @@ Pod 是你租用并自行控制的 GPU 或 CPU 容器。与 Serverless 不同，
 
 ### 实验 02 — 存储
 
-2026-11-05 在 EU-RO-1 运行，在每一层都放置了标记文件（[实验](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage)）：
+2026-11-05 在 EU-RO-1 运行，在每一层都放置了标记文件（[实验](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage)）：
 
 | 操作 | Container disk `/` | Pod volume `/workspace` | Network volume `/workspace` |
 |---|---|---|---|
@@ -475,7 +475,7 @@ Pod 是你租用并自行控制的 GPU 或 CPU 容器。与 Serverless 不同，
 
 停止期间，对于一个 10 GB 的 Pod volume，账号的 `currentSpendPerHr` 为 `0.003`，但 Pod 的 `costPerHr` 仍显示运行时的费率 `0.89`。在 EU-RO-1，两种 volume 都是 FUSE 挂载 `mfs#euro.runpod.net:9421`；`df` 显示的是整个 2.3 PB 的文件系统，而写入在达到 10 GB 分配量时以 `Disk quota exceeded` 停止。
 
-**US-MO-2，2026-11-27**（[#168](https://github.com/litkhai/runpod-hols/issues/168)）：在第二个数据中心执行相同步骤，结果相同。Pod volume（L4 上）和 network volume 都是 `mfs#us-mo-2.runpod.net:9421`；`/workspace` 上的标记在 stop/start 和新 Pod 之后仍在，`/root` 中的则没有。
+**US-MO-2，2026-11-27**（[#168](https://github.com/litkhai/notes-on-runpod/issues/168)）：在第二个数据中心执行相同步骤，结果相同。Pod volume（L4 上）和 network volume 都是 `mfs#us-mo-2.runpod.net:9421`；`/workspace` 上的标记在 stop/start 和新 Pod 之后仍在，`/root` 中的则没有。
 
 ### Global volume（测试版）
 
@@ -502,7 +502,7 @@ Pod 是你租用并自行控制的 GPU 或 CPU 容器。与 Serverless 不同，
 
 ### 实验 03 — Template 与 secret
 
-template 的 `env` 中可以写 {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %}，启动时会被替换为 secret 的值。2026-11-05 使用一个随机的演示 secret 运行（[实验](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template)）：
+template 的 `env` 中可以写 {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %}，启动时会被替换为 secret 的值。2026-11-05 使用一个随机的演示 secret 运行（[实验](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template)）：
 
 <figure class="shot"><a href="{{ '/assets/img/pod/create-secret.webp' | relative_url }}"><img src="{{ '/assets/img/pod/create-secret.webp' | relative_url }}" alt="带有 RUNPOD_SECRET 引用示例的 Create secret 表单" loading="lazy" width="1400" height="998"></a><figcaption>Create secret（Credentials → Secrets）：表单本身也写明了上面的规则——secret 只有通过引用它的环境变量才会进入 Pod 或端点。</figcaption></figure>
 
@@ -519,13 +519,13 @@ template 的 `env` 中可以写 {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %
 **在 Pod 内部，secret 只是一个普通文件。** `/etc/rp_environment`（权限 644）中存有解析后的 secret 以及 Pod 的 `RUNPOD_API_KEY`。secret 让值不出现在 template 和 API 中，但不会让值不出现在容器里。
 </div>
 
-**GPU Pod 与启动命令，2026-11-27**（[#167](https://github.com/litkhai/runpod-hols/issues/167)）：在 RTX 2000 Ada 上运行了带 `category: NVIDIA` 和 `cmd`（控制台的 *Container start command*，v1 中的 `dockerStartCmd`）的 template。命令执行后由 `exec /start.sh` 启动了 SSH；GPU 可见，secret 也已注入。`restart` 返回 200，Pod 以新容器带着轮换后的 secret 回来——写在 volume 之外的文件消失了。Pod 级别的 `cmd` 覆盖了 template 的。
+**GPU Pod 与启动命令，2026-11-27**（[#167](https://github.com/litkhai/notes-on-runpod/issues/167)）：在 RTX 2000 Ada 上运行了带 `category: NVIDIA` 和 `cmd`（控制台的 *Container start command*，v1 中的 `dockerStartCmd`）的 template。命令执行后由 `exec /start.sh` 启动了 SSH；GPU 可见，secret 也已注入。`restart` 返回 200，Pod 以新容器带着轮换后的 secret 回来——写在 volume 之外的文件消失了。Pod 级别的 `cmd` 覆盖了 template 的。
 
-**Serverless endpoint 上的 secret，2026-12-07**（[#175](https://github.com/litkhai/runpod-hols/issues/175)）：worker 的环境变量中是解析后的值，没有 Pod 会有的 `RUNPOD_API_KEY` 和 `/etc/rp_environment`；轮换后的值要等 worker 重启后才生效。
+**Serverless endpoint 上的 secret，2026-12-07**（[#175](https://github.com/litkhai/notes-on-runpod/issues/175)）：worker 的环境变量中是解析后的值，没有 Pod 会有的 `RUNPOD_API_KEY` 和 `/etc/rp_environment`；轮换后的值要等 worker 重启后才生效。
 
 ### 实验 04 — 从 Pod 到 Serverless
 
-一个 network volume 在 Pod 上挂载到 `/workspace`，在 Serverless worker 上挂载到 `/runpod-volume`，就能让 endpoint 运行你刚在 Pod 上测试过的文件——无需构建镜像。template 设置 `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]`，并将 `PYTHONPATH` 指向安装在 volume 上的包。2026-11-05 在 EU-RO-1 的 RTX 4090 上运行（[实验](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless)）：
+一个 network volume 在 Pod 上挂载到 `/workspace`，在 Serverless worker 上挂载到 `/runpod-volume`，就能让 endpoint 运行你刚在 Pod 上测试过的文件——无需构建镜像。template 设置 `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]`，并将 `PYTHONPATH` 指向安装在 volume 上的包。2026-11-05 在 EU-RO-1 的 RTX 4090 上运行（[实验](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless)）：
 
 | 步骤 | 结果 |
 |---|---|
@@ -536,13 +536,13 @@ template 的 `env` 中可以写 {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %
 
 适合迭代开发；用于生产时，应像 Serverless 实验 01 那样把代码打包进镜像——volume 会把 endpoint 固定在一个数据中心，并使每次冷启动都通过网络 import。
 
-**实验 02–04 在 REST v2 上重跑，2026-11-24**（[#123](https://github.com/litkhai/runpod-hols/issues/123)）。实验 03：v2 的 `restart` 返回 `400 not enough free vcpu on the host`，并让 Pod 停在 `EXITED`；一分钟后第三次 `start` 成功，带上了轮换后的 secret。实验 02：Pod volume 经过停止和启动后仍在（用的是 L4——EU-RO-1 没有 RTX 4090），network volume 把标记带到了新 Pod，而 REST v2 现在拒绝在 CPU Pod 上挂 Pod volume。实验 04：往 network volume 上 `pip install` 用了 219 秒而不是十分钟，endpoint 以 92.8 秒的首个任务提供了同一个文件；模板立即删除。
+**实验 02–04 在 REST v2 上重跑，2026-11-24**（[#123](https://github.com/litkhai/notes-on-runpod/issues/123)）。实验 03：v2 的 `restart` 返回 `400 not enough free vcpu on the host`，并让 Pod 停在 `EXITED`；一分钟后第三次 `start` 成功，带上了轮换后的 secret。实验 02：Pod volume 经过停止和启动后仍在（用的是 L4——EU-RO-1 没有 RTX 4090），network volume 把标记带到了新 Pod，而 REST v2 现在拒绝在 CPU Pod 上挂 Pod volume。实验 04：往 network volume 上 `pip install` 用了 219 秒而不是十分钟，endpoint 以 92.8 秒的首个任务提供了同一个文件；模板立即删除。
 
-**endpoint 运行时在 Pod 上修改，2026-12-07**（[#177](https://github.com/litkhai/runpod-hols/issues/177)）：Pod 和一个热 worker 共用同一个 volume 时，Pod 写入的文件几秒后就出现在 worker 的下一个作业中，但对 `handler.py` 的修改没有生效——热 worker 继续使用已 import 的模块，直到空闲后重启才运行新代码。
+**endpoint 运行时在 Pod 上修改，2026-12-07**（[#177](https://github.com/litkhai/notes-on-runpod/issues/177)）：Pod 和一个热 worker 共用同一个 volume 时，Pod 写入的文件几秒后就出现在 worker 的下一个作业中，但对 `handler.py` 的修改没有生效——热 worker 继续使用已 import 的模块，直到空闲后重启才运行新代码。
 
 ### 排队 Pod——等待 GPU 而不是直接失败
 
-REST v2 创建时带上 `queue`，在有库存时才放置，而不是因 *no instances currently available* 失败。2026-11-24 用实验密钥运行（[#111](https://github.com/litkhai/runpod-hols/issues/111)）：
+REST v2 创建时带上 `queue`，在有库存时才放置，而不是因 *no instances currently available* 失败。2026-11-24 用实验密钥运行（[#111](https://github.com/litkhai/notes-on-runpod/issues/111)）：
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -565,7 +565,7 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 
 带来的变化：
 
-- **不再需要为库存写重试循环。** 10 月里没有库存的类型 10 次创建全部失败（C25），库存全天都在变化（C27）。这个 RTX 2000 Ada 前后读数都是 `NONE`，却在中间被放置了。`queue` 只存在于 `POST /v2/pods`；等待 A100 或 H100 的集群实验（[#93](https://github.com/litkhai/runpod-hols/issues/93)）仍需轮询。
+- **不再需要为库存写重试循环。** 10 月里没有库存的类型 10 次创建全部失败（C25），库存全天都在变化（C27）。这个 RTX 2000 Ada 前后读数都是 `NONE`，却在中间被放置了。`queue` 只存在于 `POST /v2/pods`；等待 A100 或 H100 的集群实验（[#93](https://github.com/litkhai/notes-on-runpod/issues/93)）仍需轮询。
 - **排队 Pod 在部署前不收费——部署后不经确认就开始计费。** 用 `expiresAt`（默认且上限 30 天）或 `allowedHours` 加以限制，并关注 `/v2/queued-pods`。`notifyEmail` 必须是账号中的地址；此处未尝试。
 - **计费记录有延迟。** 部署 5 分钟后 `/v2/billing/pods` 仍无记录；实时信号是 `spendRate.current`。
 
@@ -577,11 +577,11 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 | 不带 instance id 的 CPU Pod | 会发送；API 拒绝：`instanceId` 为必填 | 在 SDK 中被拒绝 |
 | 带 `volume_mount_path` 但没有 network volume 的 CPU Pod | 会发送；volume 被丢弃 | 在 SDK 中被拒绝 |
 
-自 2026-11-24 起，实验 01 固定使用 `runpod~=2.4.0`（[#126](https://github.com/litkhai/runpod-hols/issues/126)）。移植不只是改创建调用：REST 对象中的字段是 `status` 而不是 `desiredStatus`，旧的运行中 Pod 检查什么也找不到；`runtime.uptime` 一直停在 4 秒，所以 `status.py` 从 `startedAt` 计算。[2.x 中的其他变化]({{ '/sdk/client/' | relative_url }})。instance id 形如 `cpu3c-2-4`——规格类型、vCPU、以 GB 计的内存。
+自 2026-11-24 起，实验 01 固定使用 `runpod~=2.4.0`（[#126](https://github.com/litkhai/notes-on-runpod/issues/126)）。移植不只是改创建调用：REST 对象中的字段是 `status` 而不是 `desiredStatus`，旧的运行中 Pod 检查什么也找不到；`runtime.uptime` 一直停在 4 秒，所以 `status.py` 从 `startedAt` 计算。[2.x 中的其他变化]({{ '/sdk/client/' | relative_url }})。instance id 形如 `cpu3c-2-4`——规格类型、vCPU、以 GB 计的内存。
 
 ### 不用 SSH——exec 与日志
 
-REST v2 通过 HTTPS 在 Pod 内运行命令并流式获取日志，无需 SSH 密钥、端口或公网 IP。2026-11-24 在一个不带 `startSsh` 和端口创建的 `cpu3c` 2 vCPU CPU Pod 上运行（[#112](https://github.com/litkhai/runpod-hols/issues/112)）。
+REST v2 通过 HTTPS 在 Pod 内运行命令并流式获取日志，无需 SSH 密钥、端口或公网 IP。2026-11-24 在一个不带 `startSsh` 和端口创建的 `cpu3c` 2 vCPU CPU Pod 上运行（[#112](https://github.com/litkhai/notes-on-runpod/issues/112)）。
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods/$POD_ID/exec -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -599,7 +599,7 @@ curl -sN -m 15 -H "Authorization: Bearer $RUNPOD_API_KEY" "https://api.runpod.io
 | `echo marker > /proc/1/fd/1` | 该行以 `source: container` 出现在日志流中 |
 | `logs?tail=20` | `system` 行（拉取镜像、启动容器）和 `container` 行（镜像的启动脚本）；可用 `source=` 只选一种 |
 
-**密钥需要 GraphQL 权限。** 用实验密钥（GraphQL 为 None）时，exec 返回 `403 This API key cannot run commands on pods`，日志返回 `403 Access to the requested resource was denied`。REST *All resources* 加 GraphQL Read only 的密钥能读日志，但 exec 仍不行；GraphQL Read / Write 后两者都可用。规范只写了 `pods:write` 和 `pods:read`。Serverless worker 日志也一样（[#104](https://github.com/litkhai/runpod-hols/issues/104)）。
+**密钥需要 GraphQL 权限。** 用实验密钥（GraphQL 为 None）时，exec 返回 `403 This API key cannot run commands on pods`，日志返回 `403 Access to the requested resource was denied`。REST *All resources* 加 GraphQL Read only 的密钥能读日志，但 exec 仍不行；GraphQL Read / Write 后两者都可用。规范只写了 `pods:write` 和 `pods:read`。Serverless worker 日志也一样（[#104](https://github.com/litkhai/notes-on-runpod/issues/104)）。
 
 三个约 2 分钟的 CPU Pod，合计约 USD 0.01。
 
@@ -635,7 +635,7 @@ Pod 不需要代码仓库——你可以从控制台、CLI 或 SDK 启动——�
 ## 日本語
 
 <div class="note" markdown="1">
-**ラボ 01 はエンドツーエンドで動作します**。Python から起動し、SSH で接続し、削除します。デフォルトは CPU です。2026-11-05 に `runpod` 1.12.0 で初回実行し、2026-11-24 に `runpod` 2.4.0 と GraphQL を None にしたキーで再実行しました（[#126](https://github.com/litkhai/runpod-hols/issues/126)）：`cpu3c` 2 vCPU の CPU Pod で $0.06/hr、数分で SSH 接続でき、合計 1 セント未満でした。2026-11-26 に L4 GPU Pod で `teardown.py --stop` を実行すると Pod は `EXITED` になり、ボリュームは課金が続く停止状態として表示され、その後 `teardown.py` で削除しました（[#153](https://github.com/litkhai/runpod-hols/issues/153)）。[ラボを見る](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect)。
+**ラボ 01 はエンドツーエンドで動作します**。Python から起動し、SSH で接続し、削除します。デフォルトは CPU です。2026-11-05 に `runpod` 1.12.0 で初回実行し、2026-11-24 に `runpod` 2.4.0 と GraphQL を None にしたキーで再実行しました（[#126](https://github.com/litkhai/notes-on-runpod/issues/126)）：`cpu3c` 2 vCPU の CPU Pod で $0.06/hr、数分で SSH 接続でき、合計 1 セント未満でした。2026-11-26 に L4 GPU Pod で `teardown.py --stop` を実行すると Pod は `EXITED` になり、ボリュームは課金が続く停止状態として表示され、その後 `teardown.py` で削除しました（[#153](https://github.com/litkhai/notes-on-runpod/issues/153)）。[ラボを見る](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect)。
 </div>
 
 Pod は借りて自分で制御する GPU または CPU コンテナです。Serverless と違い、停止するまで動き続け、ファイルシステムを保持し、シェルアクセスができます。開発、実験、ファインチューニングはここで行います。
@@ -644,10 +644,10 @@ Pod は借りて自分で制御する GPU または CPU コンテナです。Ser
 
 | ラボ | 状態 |
 |---|---|
-| [01-launch-connect](https://github.com/litkhai/runpod-hols/tree/main/pod/01-launch-connect) | ✅ 2026-11-05 実行。Python から起動、SSH で接続、削除。デフォルトは CPU |
-| [02-storage](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage) | ✅ 2026-11-05 実行。stop、terminate、CPU Pod の後に何が残るか |
-| [03-custom-template](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template) | ✅ 2026-11-05 実行。通常の環境変数と secret の環境変数を持つ template |
-| [04-pod-to-serverless](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless) | ✅ 2026-11-05 実行。Pod で開発し、network volume 経由で同じファイルを Serverless から提供 |
+| [01-launch-connect](https://github.com/litkhai/notes-on-runpod/tree/main/pod/01-launch-connect) | ✅ 2026-11-05 実行。Python から起動、SSH で接続、削除。デフォルトは CPU |
+| [02-storage](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage) | ✅ 2026-11-05 実行。stop、terminate、CPU Pod の後に何が残るか |
+| [03-custom-template](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template) | ✅ 2026-11-05 実行。通常の環境変数と secret の環境変数を持つ template |
+| [04-pod-to-serverless](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless) | ✅ 2026-11-05 実行。Pod で開発し、network volume 経由で同じファイルを Serverless から提供 |
 
 ### ストレージ：最も重要な概念
 
@@ -669,7 +669,7 @@ Pod は借りて自分で制御する GPU または CPU コンテナです。Ser
 
 ### ラボ 02 — ストレージ
 
-2026-11-05 に EU-RO-1 で、各階層にマーカーファイルを置いて実行しました（[ラボ](https://github.com/litkhai/runpod-hols/tree/main/pod/02-storage)）。
+2026-11-05 に EU-RO-1 で、各階層にマーカーファイルを置いて実行しました（[ラボ](https://github.com/litkhai/notes-on-runpod/tree/main/pod/02-storage)）。
 
 | 操作 | Container disk `/` | Pod volume `/workspace` | Network volume `/workspace` |
 |---|---|---|---|
@@ -683,7 +683,7 @@ Pod は借りて自分で制御する GPU または CPU コンテナです。Ser
 
 停止中、10 GB の Pod volume に対してアカウントの `currentSpendPerHr` は `0.003` でしたが、Pod の `costPerHr` は稼働時の料金 `0.89` のままでした。EU-RO-1 ではどちらの volume も FUSE マウント `mfs#euro.runpod.net:9421` でした。`df` は 2.3 PB のファイルシステム全体を表示し、書き込みは 10 GB の割り当てで `Disk quota exceeded` となって止まりました。
 
-**US-MO-2、2026-11-27**（[#168](https://github.com/litkhai/runpod-hols/issues/168)）：2 つ目のデータセンターで同じ手順を実行し、同じ結果になりました。Pod volume（L4）と network volume はどちらも `mfs#us-mo-2.runpod.net:9421` で、`/workspace` のマーカーは stop/start と新しい Pod を経ても残り、`/root` のものは消えました。
+**US-MO-2、2026-11-27**（[#168](https://github.com/litkhai/notes-on-runpod/issues/168)）：2 つ目のデータセンターで同じ手順を実行し、同じ結果になりました。Pod volume（L4）と network volume はどちらも `mfs#us-mo-2.runpod.net:9421` で、`/workspace` のマーカーは stop/start と新しい Pod を経ても残り、`/root` のものは消えました。
 
 ### Global volume（ベータ）
 
@@ -710,7 +710,7 @@ Pod は借りて自分で制御する GPU または CPU コンテナです。Ser
 
 ### ラボ 03 — Template と secret
 
-template の `env` には {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %} を書くことができ、起動時に secret の値に置き換えられます。2026-11-05 にランダムなデモ用 secret で実行しました（[ラボ](https://github.com/litkhai/runpod-hols/tree/main/pod/03-custom-template)）。
+template の `env` には {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %} を書くことができ、起動時に secret の値に置き換えられます。2026-11-05 にランダムなデモ用 secret で実行しました（[ラボ](https://github.com/litkhai/notes-on-runpod/tree/main/pod/03-custom-template)）。
 
 <figure class="shot"><a href="{{ '/assets/img/pod/create-secret.webp' | relative_url }}"><img src="{{ '/assets/img/pod/create-secret.webp' | relative_url }}" alt="RUNPOD_SECRET 参照の例が載った Create secret フォーム" loading="lazy" width="1400" height="998"></a><figcaption>Create secret（Credentials → Secrets）：フォーム自体が上のルールを書いています。シークレットは、それを参照する環境変数を通してのみ Pod やエンドポイントに届きます。</figcaption></figure>
 
@@ -727,13 +727,13 @@ template の `env` には {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %} を�
 **Pod の中では secret はただのファイルです。** `/etc/rp_environment`（モード 644）に、解決済みの secret と Pod の `RUNPOD_API_KEY` が入っていました。secret は値を template や API から隠しますが、コンテナからは隠しません。
 </div>
 
-**GPU Pod と起動コマンド、2026-11-27**（[#167](https://github.com/litkhai/runpod-hols/issues/167)）：`category: NVIDIA` と `cmd`（コンソールの *Container start command*、v1 の `dockerStartCmd`）を持つ template を RTX 2000 Ada で動かしました。コマンドが実行されたあと `exec /start.sh` で SSH が起動し、GPU が見え、secret も届きました。`restart` は 200 を返し、Pod はローテーション後の secret を持つ新しいコンテナで戻りました。volume の外に書いたファイルは消えていました。Pod 側の `cmd` が template のものより優先されました。
+**GPU Pod と起動コマンド、2026-11-27**（[#167](https://github.com/litkhai/notes-on-runpod/issues/167)）：`category: NVIDIA` と `cmd`（コンソールの *Container start command*、v1 の `dockerStartCmd`）を持つ template を RTX 2000 Ada で動かしました。コマンドが実行されたあと `exec /start.sh` で SSH が起動し、GPU が見え、secret も届きました。`restart` は 200 を返し、Pod はローテーション後の secret を持つ新しいコンテナで戻りました。volume の外に書いたファイルは消えていました。Pod 側の `cmd` が template のものより優先されました。
 
-**Serverless endpoint の secret、2026-12-07**（[#175](https://github.com/litkhai/runpod-hols/issues/175)）：worker の環境には解決済みの値があり、Pod に付く `RUNPOD_API_KEY` と `/etc/rp_environment` はありませんでした。ローテーション後の値は worker が再起動してから届きました。
+**Serverless endpoint の secret、2026-12-07**（[#175](https://github.com/litkhai/notes-on-runpod/issues/175)）：worker の環境には解決済みの値があり、Pod に付く `RUNPOD_API_KEY` と `/etc/rp_environment` はありませんでした。ローテーション後の値は worker が再起動してから届きました。
 
 ### ラボ 04 — Pod から Serverless へ
 
-1 つの network volume を Pod では `/workspace` に、Serverless の worker では `/runpod-volume` にマウントすると、Pod でテストしたばかりのファイルを endpoint で実行できます。イメージのビルドは不要です。template で `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]` を設定し、`PYTHONPATH` を volume にインストールしたパッケージに向けます。2026-11-05 に EU-RO-1 の RTX 4090 で実行しました（[ラボ](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless)）。
+1 つの network volume を Pod では `/workspace` に、Serverless の worker では `/runpod-volume` にマウントすると、Pod でテストしたばかりのファイルを endpoint で実行できます。イメージのビルドは不要です。template で `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]` を設定し、`PYTHONPATH` を volume にインストールしたパッケージに向けます。2026-11-05 に EU-RO-1 の RTX 4090 で実行しました（[ラボ](https://github.com/litkhai/notes-on-runpod/tree/main/pod/04-pod-to-serverless)）。
 
 | ステップ | 結果 |
 |---|---|
@@ -744,13 +744,13 @@ template の `env` には {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %} を�
 
 反復開発には向いています。本番では Serverless ラボ 01 のようにコードをイメージに焼き込んでください。volume は endpoint を 1 つのデータセンターに固定し、コールドスタートのたびにネットワーク越しの import を発生させます。
 
-**ラボ 02–04 を REST v2 で再実行、2026-11-24**（[#123](https://github.com/litkhai/runpod-hols/issues/123)）。ラボ 03：v2 の `restart` は `400 not enough free vcpu on the host` を返して Pod を `EXITED` のまま残し、`start` は 1 分後の 3 回目で成功、ローテーションしたシークレットが入っていました。ラボ 02：Pod volume は停止と再開の後も残り（EU-RO-1 に RTX 4090 がなく L4 を使用）、network volume は表示を新しい Pod に引き継ぎ、REST v2 は CPU Pod の Pod volume を拒否するようになりました。ラボ 04：network volume への `pip install` は 10 分ではなく 219 秒で、endpoint は同じファイルを最初のジョブ 92.8 秒で提供し、テンプレートはすぐに削除されました。
+**ラボ 02–04 を REST v2 で再実行、2026-11-24**（[#123](https://github.com/litkhai/notes-on-runpod/issues/123)）。ラボ 03：v2 の `restart` は `400 not enough free vcpu on the host` を返して Pod を `EXITED` のまま残し、`start` は 1 分後の 3 回目で成功、ローテーションしたシークレットが入っていました。ラボ 02：Pod volume は停止と再開の後も残り（EU-RO-1 に RTX 4090 がなく L4 を使用）、network volume は表示を新しい Pod に引き継ぎ、REST v2 は CPU Pod の Pod volume を拒否するようになりました。ラボ 04：network volume への `pip install` は 10 分ではなく 219 秒で、endpoint は同じファイルを最初のジョブ 92.8 秒で提供し、テンプレートはすぐに削除されました。
 
-**endpoint の稼働中に Pod で編集、2026-12-07**（[#177](https://github.com/litkhai/runpod-hols/issues/177)）：Pod とウォームな worker が同じ volume を使っているとき、Pod が書いたファイルは数秒後の worker の次の job で見えましたが、`handler.py` の編集は反映されませんでした。ウォームな worker は import 済みのモジュールを使い続け、アイドルになって再起動してから新しいコードを実行しました。
+**endpoint の稼働中に Pod で編集、2026-12-07**（[#177](https://github.com/litkhai/notes-on-runpod/issues/177)）：Pod とウォームな worker が同じ volume を使っているとき、Pod が書いたファイルは数秒後の worker の次の job で見えましたが、`handler.py` の編集は反映されませんでした。ウォームな worker は import 済みのモジュールを使い続け、アイドルになって再起動してから新しいコードを実行しました。
 
 ### 待機 Pod：失敗する代わりに GPU を待つ
 
-REST v2 の作成に `queue` を付けると、*no instances currently available* で失敗する代わりに、在庫が出たときに配置されます。2026-11-24 にラボ用キーで実行しました（[#111](https://github.com/litkhai/runpod-hols/issues/111)）。
+REST v2 の作成に `queue` を付けると、*no instances currently available* で失敗する代わりに、在庫が出たときに配置されます。2026-11-24 にラボ用キーで実行しました（[#111](https://github.com/litkhai/notes-on-runpod/issues/111)）。
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -773,7 +773,7 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 
 変わること：
 
-- **在庫のための再試行ループが不要になります。** 10 月には在庫のない種類が作成 10 回中 10 回失敗し（C25）、在庫は 1 日中変わっていました（C27）。この RTX 2000 Ada は前後とも `NONE` でしたが、その間に配置されました。`queue` は `POST /v2/pods` にしかないため、A100 か H100 を待つクラスターのラボ（[#93](https://github.com/litkhai/runpod-hols/issues/93)）は引き続きポーリングします。
+- **在庫のための再試行ループが不要になります。** 10 月には在庫のない種類が作成 10 回中 10 回失敗し（C25）、在庫は 1 日中変わっていました（C27）。この RTX 2000 Ada は前後とも `NONE` でしたが、その間に配置されました。`queue` は `POST /v2/pods` にしかないため、A100 か H100 を待つクラスターのラボ（[#93](https://github.com/litkhai/notes-on-runpod/issues/93)）は引き続きポーリングします。
 - **待機 Pod は配置されるまで無料ですが、配置されると確認なしに課金されます。** `expiresAt`（既定値かつ上限 30 日）や `allowedHours` で制限し、`/v2/queued-pods` を監視してください。`notifyEmail` はアカウントのアドレスである必要があり、ここでは試していません。
 - **課金の記録は遅れます。** 配置 5 分後でも `/v2/billing/pods` に記録はありませんでした。リアルタイムの指標は `spendRate.current` です。
 
@@ -785,11 +785,11 @@ curl -X POST https://api.runpod.io/v2/pods -H "Authorization: Bearer $RUNPOD_API
 | instance id なしの CPU Pod | 送信される。API が拒否：`instanceId` は必須 | SDK で拒否 |
 | `volume_mount_path` ありで network volume なしの CPU Pod | 送信される。volume は落とされる | SDK で拒否 |
 
-ラボ 01 は 2026-11-24 から `runpod~=2.4.0` に固定しています（[#126](https://github.com/litkhai/runpod-hols/issues/126)）。移植は作成呼び出しだけでは済みませんでした。REST のオブジェクトは `desiredStatus` ではなく `status` なので以前の稼働中 Pod のチェックは何も見つけられず、`runtime.uptime` が 4 秒のままだったため `status.py` は `startedAt` から数えます。[2.x でのその他の変更]({{ '/sdk/client/' | relative_url }})。instance id は `cpu3c-2-4` のような形式で、フレーバー、vCPU、GB 単位のメモリを表します。
+ラボ 01 は 2026-11-24 から `runpod~=2.4.0` に固定しています（[#126](https://github.com/litkhai/notes-on-runpod/issues/126)）。移植は作成呼び出しだけでは済みませんでした。REST のオブジェクトは `desiredStatus` ではなく `status` なので以前の稼働中 Pod のチェックは何も見つけられず、`runtime.uptime` が 4 秒のままだったため `status.py` は `startedAt` から数えます。[2.x でのその他の変更]({{ '/sdk/client/' | relative_url }})。instance id は `cpu3c-2-4` のような形式で、フレーバー、vCPU、GB 単位のメモリを表します。
 
 ### SSH なしで：exec とログ
 
-REST v2 は、SSH キー・ポート・パブリック IP なしに、HTTPS で Pod 内でコマンドを実行し、ログをストリーミングします。2026-11-24 に、`startSsh` とポートなしで作成した `cpu3c` 2 vCPU の CPU Pod で実行しました（[#112](https://github.com/litkhai/runpod-hols/issues/112)）。
+REST v2 は、SSH キー・ポート・パブリック IP なしに、HTTPS で Pod 内でコマンドを実行し、ログをストリーミングします。2026-11-24 に、`startSsh` とポートなしで作成した `cpu3c` 2 vCPU の CPU Pod で実行しました（[#112](https://github.com/litkhai/notes-on-runpod/issues/112)）。
 
 ```bash
 curl -X POST https://api.runpod.io/v2/pods/$POD_ID/exec -H "Authorization: Bearer $RUNPOD_API_KEY" \
@@ -807,7 +807,7 @@ curl -sN -m 15 -H "Authorization: Bearer $RUNPOD_API_KEY" "https://api.runpod.io
 | `echo marker > /proc/1/fd/1` | その行がログストリームに `source: container` として現れた |
 | `logs?tail=20` | `system` の行（イメージの pull、コンテナ起動）と `container` の行（イメージの起動スクリプト）。`source=` で一方だけ選べる |
 
-**キーに GraphQL の権限が必要です。** ラボ用キー（GraphQL None）では、exec は `403 This API key cannot run commands on pods`、ログは `403 Access to the requested resource was denied` でした。REST *All resources* に GraphQL Read only を付けたキーではログは取れましたが exec は不可で、GraphQL Read / Write で両方とも使えました。仕様には `pods:write` と `pods:read` しか書かれていません。Serverless のワーカーログも同じです（[#104](https://github.com/litkhai/runpod-hols/issues/104)）。
+**キーに GraphQL の権限が必要です。** ラボ用キー（GraphQL None）では、exec は `403 This API key cannot run commands on pods`、ログは `403 Access to the requested resource was denied` でした。REST *All resources* に GraphQL Read only を付けたキーではログは取れましたが exec は不可で、GraphQL Read / Write で両方とも使えました。仕様には `pods:write` と `pods:read` しか書かれていません。Serverless のワーカーログも同じです（[#104](https://github.com/litkhai/notes-on-runpod/issues/104)）。
 
 約 2 分の CPU Pod 3 つで、合計約 USD 0.01。
 

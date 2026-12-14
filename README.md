@@ -1,4 +1,8 @@
-# Runpod Hands-On Labs (HOLs)
+# Notes on Runpod
+
+Runpod hands-on labs (HOLs). The repository was `litkhai/runpod-hols` until 2026-12-14; old links redirect.
+
+Runpod 실습 모음 (HOL). 2026-12-14 까지 저장소 이름은 `litkhai/runpod-hols` 였고, 옛 링크는 새 주소로 넘어갑니다.
 
 **📖 [runpod.litkhai.dev](https://runpod.litkhai.dev)**
 
@@ -25,7 +29,7 @@ These labs cover Runpod's three compute products, plus the two things you need a
 ### 📁 Repository Structure
 
 ```
-runpod-hols/
+notes-on-runpod/
 ├── setup/               # ← Start here: keys, tools, auth check, MCP
 ├── serverless/          # Autoscaling inference endpoints
 │   ├── 01-hello-worker/ # handler → local test → container → deploy
@@ -114,7 +118,7 @@ Several corrections came out of that discipline. Runpod's own `worker-template` 
 
 ### The Documentation Site
 
-[`docs/`](./docs) is deployed to [runpod.litkhai.dev](https://runpod.litkhai.dev) by Vercel on every push to `main` (project root directory `docs/`, settings in [`docs/vercel.json`](./docs/vercel.json)); pull requests get a preview deployment. The old address `litkhai.github.io/runpod-hols` still works: [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes a redirect stub for every page, each sending to the same path on the new host.
+[`docs/`](./docs) is deployed to [runpod.litkhai.dev](https://runpod.litkhai.dev) by Vercel on every push to `main` (project root directory `docs/`, settings in [`docs/vercel.json`](./docs/vercel.json)); pull requests get a preview deployment. The GitHub Pages addresses still work: [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes a redirect stub for every page at `litkhai.github.io/notes-on-runpod`, each sending to the same path on the new host. The path from before the 2026-12-14 rename, `litkhai.github.io/runpod-hols`, is forwarded by stubs in the `litkhai.github.io` repository, because GitHub Pages does not redirect a renamed project site.
 
 | Choice | Why |
 |---|---|
@@ -186,7 +190,7 @@ Runpod 의 세 가지 컴퓨트 제품과, 그 주변에 필요한 두 가지를
 ### 📁 저장소 구조
 
 ```
-runpod-hols/
+notes-on-runpod/
 ├── setup/               # ← 여기서 시작: 키, 도구, 인증 확인, MCP
 ├── serverless/          # 오토스케일 추론 엔드포인트
 │   ├── 01-hello-worker/ # handler 작성 → 로컬 테스트 → 컨테이너화 → 배포
@@ -275,7 +279,7 @@ runpod-hols/
 
 ### 문서 사이트
 
-[`docs/`](./docs) 는 `main` 에 푸시될 때마다 Vercel 이 [runpod.litkhai.dev](https://runpod.litkhai.dev) 로 배포합니다(프로젝트 루트 디렉토리 `docs/`, 설정은 [`docs/vercel.json`](./docs/vercel.json)). PR 마다 미리보기 배포가 붙습니다. 옛 주소 `litkhai.github.io/runpod-hols` 도 계속 동작합니다. [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) 이 페이지마다 새 주소의 같은 경로로 넘겨주는 안내 페이지를 게시합니다.
+[`docs/`](./docs) 는 `main` 에 푸시될 때마다 Vercel 이 [runpod.litkhai.dev](https://runpod.litkhai.dev) 로 배포합니다(프로젝트 루트 디렉토리 `docs/`, 설정은 [`docs/vercel.json`](./docs/vercel.json)). PR 마다 미리보기 배포가 붙습니다. GitHub Pages 주소도 계속 동작합니다. [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) 이 `litkhai.github.io/notes-on-runpod` 에 페이지마다 새 주소의 같은 경로로 넘겨주는 안내 페이지를 게시합니다. 2026-12-14 이름 변경 전 경로 `litkhai.github.io/runpod-hols` 는 GitHub Pages 가 이름이 바뀐 프로젝트 사이트를 넘겨주지 않으므로 `litkhai.github.io` 저장소의 안내 페이지가 넘겨줍니다.
 
 | 선택 | 이유 |
 |---|---|

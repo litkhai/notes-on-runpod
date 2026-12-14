@@ -4,7 +4,7 @@ title: Overview
 permalink: /
 ---
 
-# Runpod Hands-On Labs
+# Notes on Runpod
 
 <div class="lang" data-lang="en" markdown="1">
 
@@ -82,8 +82,8 @@ The key difference is **state persistence**. A Pod keeps `/workspace` across sto
 ### Getting started
 
 ```bash
-git clone https://github.com/litkhai/runpod-hols
-cd runpod-hols
+git clone https://github.com/litkhai/notes-on-runpod
+cd notes-on-runpod
 ./setup/check-setup.sh
 ```
 
@@ -165,8 +165,8 @@ AI/ML 워크로드를 위한 GPU 클라우드 [Runpod](https://runpod.io) 의 �
 ### 시작하기
 
 ```bash
-git clone https://github.com/litkhai/runpod-hols
-cd runpod-hols
+git clone https://github.com/litkhai/notes-on-runpod
+cd notes-on-runpod
 ./setup/check-setup.sh
 ```
 
@@ -248,8 +248,8 @@ cd runpod-hols
 ### 开始
 
 ```bash
-git clone https://github.com/litkhai/runpod-hols
-cd runpod-hols
+git clone https://github.com/litkhai/notes-on-runpod
+cd notes-on-runpod
 ./setup/check-setup.sh
 ```
 
@@ -331,8 +331,8 @@ AI/ML ワークロード向けの GPU クラウド [Runpod](https://runpod.io) �
 ### はじめに
 
 ```bash
-git clone https://github.com/litkhai/runpod-hols
-cd runpod-hols
+git clone https://github.com/litkhai/notes-on-runpod
+cd notes-on-runpod
 ./setup/check-setup.sh
 ```
 

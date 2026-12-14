@@ -46,7 +46,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python deploy.py
 ```
 
-The template carries the model as environment variables — `MODEL_NAME=Qwen/Qwen2.5-1.5B-Instruct`, `MAX_MODEL_LEN=4096` — which is all [worker-vllm](https://github.com/runpod-workers/worker-vllm/tree/v2.30.2) needs. The run below listed three GPU types in order over REST v1: RTX 4090, RTX A5000, RTX A4500. REST v2 selects Serverless GPUs by pool and has no order, so `deploy.py` now asks for their pools — `ADA_24`, `AMPERE_24`, `AMPERE_16` (catalog read 2026-11-24) — and workers land on whichever has capacity. Field names are from the [REST v2 spec](https://api.runpod.io/v2/openapi.json); `deploy.py --dry-run` was run against it, the deploy itself was not re-run ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
+The template carries the model as environment variables — `MODEL_NAME=Qwen/Qwen2.5-1.5B-Instruct`, `MAX_MODEL_LEN=4096` — which is all [worker-vllm](https://github.com/runpod-workers/worker-vllm/tree/v2.30.2) needs. The run below listed three GPU types in order over REST v1: RTX 4090, RTX A5000, RTX A4500. REST v2 selects Serverless GPUs by pool and has no order, so `deploy.py` now asks for their pools — `ADA_24`, `AMPERE_24`, `AMPERE_16` (catalog read 2026-11-24) — and workers land on whichever has capacity. Field names are from the [REST v2 spec](https://api.runpod.io/v2/openapi.json); `deploy.py --dry-run` was run against it, the deploy itself was not re-run ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 ### Step 3 — Call it
 
@@ -110,7 +110,7 @@ Also seen:
 
 ### Re-run on REST v2 (2026-11-24)
 
-`deploy.py`, `chat.py` and `teardown.py` through REST v2 ([#123](https://github.com/litkhai/runpod-hols/issues/123)), pools `ADA_24`, `AMPERE_24`, `AMPERE_16`, `openai` 3.58.0:
+`deploy.py`, `chat.py` and `teardown.py` through REST v2 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)), pools `ADA_24`, `AMPERE_24`, `AMPERE_16`, `openai` 3.58.0:
 
 | Step | Result |
 |---|---|
@@ -121,7 +121,7 @@ Also seen:
 
 ### Re-run on worker-vllm v2.32.0 (2026-11-26)
 
-Same three scripts after the bump ([#143](https://github.com/litkhai/runpod-hols/issues/143)): `runpod/worker-v1-vllm:v2.32.0` (vLLM 0.34.0, Runpod worker SDK 2.3.0 per its release notes), `openai` 3.59.0, same pools.
+Same three scripts after the bump ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)): `runpod/worker-v1-vllm:v2.32.0` (vLLM 0.34.0, Runpod worker SDK 2.3.0 per its release notes), `openai` 3.59.0, same pools.
 
 | Step | Result |
 |---|---|
@@ -134,7 +134,7 @@ The first `chat.py` run answered; no retry was needed.
 
 ### Responses and Anthropic Messages routes (2026-11-27)
 
-([#162](https://github.com/litkhai/runpod-hols/issues/162)) Same image and model, `deploy.py`, then `chat.py` to start a worker (models after 166 s with the cold start, chat 1.1 s, first streamed token 0.64 s), then raw HTTP to the two routes worker-vllm documents on the OpenAI prefix, with the Runpod key as Bearer:
+([#162](https://github.com/litkhai/notes-on-runpod/issues/162)) Same image and model, `deploy.py`, then `chat.py` to start a worker (models after 166 s with the cold start, chat 1.1 s, first streamed token 0.64 s), then raw HTTP to the two routes worker-vllm documents on the OpenAI prefix, with the Runpod key as Bearer:
 
 | Route | Request | Result |
 |---|---|---|
@@ -148,7 +148,7 @@ The first `chat.py` run answered; no retry was needed.
 
 ### worker-vllm v2.32.2, second cold start, FlashBoot off (2026-12-07)
 
-`deploy.py` with `runpod/worker-v1-vllm:v2.32.2` (2026-12-02; Runpod SDK 2.4.0 inside), then a script sending queue jobs (`messages`, `max_tokens` 16) and `teardown.py` ([#174](https://github.com/litkhai/runpod-hols/issues/174)). `chat.py` was not re-run on this tag. Every job went to the same RTX 4090 worker in US-NC-1 and answered `Red`.
+`deploy.py` with `runpod/worker-v1-vllm:v2.32.2` (2026-12-02; Runpod SDK 2.4.0 inside), then a script sending queue jobs (`messages`, `max_tokens` 16) and `teardown.py` ([#174](https://github.com/litkhai/notes-on-runpod/issues/174)). `chat.py` was not re-run on this tag. Every job went to the same RTX 4090 worker in US-NC-1 and answered `Red`.
 
 | Request | `delayTime` | Execution | Next request, warm |
 |---|---|---|---|
@@ -160,7 +160,7 @@ FlashBoot made no difference here: the cold start with it off was the shortest o
 
 ### worker-vllm v2.33.0 (2026-12-14)
 
-`deploy.py`, `chat.py`, the Responses and Anthropic Messages requests of 2026-11-27, `chat.py` again, then `teardown.py`, on `runpod/worker-v1-vllm:v2.33.0` (2026-12-10, vLLM 0.35.0; Runpod SDK 2.4.0 per the release notes, unchanged since v2.32.1), same model and pools, FlashBoot on ([#199](https://github.com/litkhai/runpod-hols/issues/199)). Record: [`results/routes_2026-12-14.json`](./results/routes_2026-12-14.json).
+`deploy.py`, `chat.py`, the Responses and Anthropic Messages requests of 2026-11-27, `chat.py` again, then `teardown.py`, on `runpod/worker-v1-vllm:v2.33.0` (2026-12-10, vLLM 0.35.0; Runpod SDK 2.4.0 per the release notes, unchanged since v2.32.1), same model and pools, FlashBoot on ([#199](https://github.com/litkhai/notes-on-runpod/issues/199)). Record: [`results/routes_2026-12-14.json`](./results/routes_2026-12-14.json).
 
 | Step | Result |
 |---|---|
@@ -231,7 +231,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python deploy.py
 ```
 
-템플릿은 모델을 환경변수로 전달합니다. `MODEL_NAME=Qwen/Qwen2.5-1.5B-Instruct`, `MAX_MODEL_LEN=4096`. [worker-vllm](https://github.com/runpod-workers/worker-vllm/tree/v2.30.2) 에 필요한 것은 이것뿐입니다. 아래 실행은 REST v1 로 GPU 를 RTX 4090, RTX A5000, RTX A4500 순으로 지정했습니다. REST v2 는 Serverless GPU 를 풀로 고르고 순서가 없으므로, `deploy.py` 는 이제 이 셋의 풀 `ADA_24`, `AMPERE_24`, `AMPERE_16` (2026-11-24 카탈로그 확인) 을 지정하고, 워커는 여유가 있는 풀에 놓입니다. 필드 이름은 [REST v2 스펙](https://api.runpod.io/v2/openapi.json) 기준입니다. `deploy.py --dry-run` 은 실행했고 배포 자체는 다시 실행하지 않았습니다 ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
+템플릿은 모델을 환경변수로 전달합니다. `MODEL_NAME=Qwen/Qwen2.5-1.5B-Instruct`, `MAX_MODEL_LEN=4096`. [worker-vllm](https://github.com/runpod-workers/worker-vllm/tree/v2.30.2) 에 필요한 것은 이것뿐입니다. 아래 실행은 REST v1 로 GPU 를 RTX 4090, RTX A5000, RTX A4500 순으로 지정했습니다. REST v2 는 Serverless GPU 를 풀로 고르고 순서가 없으므로, `deploy.py` 는 이제 이 셋의 풀 `ADA_24`, `AMPERE_24`, `AMPERE_16` (2026-11-24 카탈로그 확인) 을 지정하고, 워커는 여유가 있는 풀에 놓입니다. 필드 이름은 [REST v2 스펙](https://api.runpod.io/v2/openapi.json) 기준입니다. `deploy.py --dry-run` 은 실행했고 배포 자체는 다시 실행하지 않았습니다 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 ### 3단계 — 호출
 
@@ -295,7 +295,7 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 
 ### REST v2 로 재실행 (2026-11-24)
 
-`deploy.py`, `chat.py`, `teardown.py` 를 REST v2 로 실행했습니다 ([#123](https://github.com/litkhai/runpod-hols/issues/123)). 풀 `ADA_24`, `AMPERE_24`, `AMPERE_16`, `openai` 3.58.0.
+`deploy.py`, `chat.py`, `teardown.py` 를 REST v2 로 실행했습니다 ([#123](https://github.com/litkhai/notes-on-runpod/issues/123)). 풀 `ADA_24`, `AMPERE_24`, `AMPERE_16`, `openai` 3.58.0.
 
 | 단계 | 결과 |
 |---|---|
@@ -306,7 +306,7 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 
 ### worker-vllm v2.32.0 재실행 (2026-11-26)
 
-버전을 올린 뒤 같은 세 스크립트로 다시 실행했습니다 ([#143](https://github.com/litkhai/runpod-hols/issues/143)). `runpod/worker-v1-vllm:v2.32.0` (릴리스 노트 기준 vLLM 0.34.0, Runpod 워커 SDK 2.3.0), `openai` 3.59.0, 풀은 같습니다.
+버전을 올린 뒤 같은 세 스크립트로 다시 실행했습니다 ([#143](https://github.com/litkhai/notes-on-runpod/issues/143)). `runpod/worker-v1-vllm:v2.32.0` (릴리스 노트 기준 vLLM 0.34.0, Runpod 워커 SDK 2.3.0), `openai` 3.59.0, 풀은 같습니다.
 
 | 단계 | 결과 |
 |---|---|
@@ -319,7 +319,7 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 
 ### Responses 와 Anthropic Messages 경로 (2026-11-27)
 
-([#162](https://github.com/litkhai/runpod-hols/issues/162)) 같은 이미지·모델로 `deploy.py`, 이어 `chat.py` 로 워커를 띄웠다 (콜드 스타트 포함 166초 뒤 모델 목록, 채팅 1.1초, 스트림 첫 토큰 0.64초). 그다음 worker-vllm 이 OpenAI 경로 아래에 문서화한 두 경로를 Runpod 키를 Bearer 로 넣어 HTTP 로 직접 호출했다:
+([#162](https://github.com/litkhai/notes-on-runpod/issues/162)) 같은 이미지·모델로 `deploy.py`, 이어 `chat.py` 로 워커를 띄웠다 (콜드 스타트 포함 166초 뒤 모델 목록, 채팅 1.1초, 스트림 첫 토큰 0.64초). 그다음 worker-vllm 이 OpenAI 경로 아래에 문서화한 두 경로를 Runpod 키를 Bearer 로 넣어 HTTP 로 직접 호출했다:
 
 | 경로 | 요청 | 결과 |
 |---|---|---|
@@ -333,7 +333,7 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 
 ### worker-vllm v2.32.2, 두 번째 콜드 스타트, FlashBoot 끔 (2026-12-07)
 
-`runpod/worker-v1-vllm:v2.32.2` (2026-12-02, Runpod SDK 2.4.0 내장) 로 `deploy.py` 를 실행하고, 큐 작업 (`messages`, `max_tokens` 16) 을 보내는 스크립트와 `teardown.py` 를 이어서 실행했습니다 ([#174](https://github.com/litkhai/runpod-hols/issues/174)). 이 태그로 `chat.py` 는 다시 돌리지 않았습니다. 모든 작업이 US-NC-1 의 같은 RTX 4090 워커로 갔고 `Red` 라고 답했습니다.
+`runpod/worker-v1-vllm:v2.32.2` (2026-12-02, Runpod SDK 2.4.0 내장) 로 `deploy.py` 를 실행하고, 큐 작업 (`messages`, `max_tokens` 16) 을 보내는 스크립트와 `teardown.py` 를 이어서 실행했습니다 ([#174](https://github.com/litkhai/notes-on-runpod/issues/174)). 이 태그로 `chat.py` 는 다시 돌리지 않았습니다. 모든 작업이 US-NC-1 의 같은 RTX 4090 워커로 갔고 `Red` 라고 답했습니다.
 
 | 요청 | `delayTime` | 실행 | 다음 요청 (따뜻할 때) |
 |---|---|---|---|
@@ -345,7 +345,7 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 
 ### worker-vllm v2.33.0 (2026-12-14)
 
-`runpod/worker-v1-vllm:v2.33.0` (2026-12-10, vLLM 0.35.0, 릴리스 노트상 Runpod SDK 2.4.0 으로 v2.32.1 이후 그대로) 로 `deploy.py`, `chat.py`, 2026-11-27 과 같은 Responses·Anthropic Messages 요청, 다시 `chat.py`, 그리고 `teardown.py` 를 실행했습니다. 모델과 풀은 같고 FlashBoot 켬 ([#199](https://github.com/litkhai/runpod-hols/issues/199)). 기록: [`results/routes_2026-12-14.json`](./results/routes_2026-12-14.json).
+`runpod/worker-v1-vllm:v2.33.0` (2026-12-10, vLLM 0.35.0, 릴리스 노트상 Runpod SDK 2.4.0 으로 v2.32.1 이후 그대로) 로 `deploy.py`, `chat.py`, 2026-11-27 과 같은 Responses·Anthropic Messages 요청, 다시 `chat.py`, 그리고 `teardown.py` 를 실행했습니다. 모델과 풀은 같고 FlashBoot 켬 ([#199](https://github.com/litkhai/notes-on-runpod/issues/199)). 기록: [`results/routes_2026-12-14.json`](./results/routes_2026-12-14.json).
 
 | 단계 | 결과 |
 |---|---|

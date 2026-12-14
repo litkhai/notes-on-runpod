@@ -68,7 +68,7 @@ Both are *available* and neither is *configurable*. What you choose is a GPU typ
 | `gpu.allowedCudaVersions`, `gpu.minCudaVersion` | Host CUDA versions |
 | `gpu.minRamPerGpu`, `gpu.minVcpuCountPerGpu` | Host resources per GPU |
 
-`POST /serverless` picks GPU *pools* (`gpu.pools`, narrowed with `gpu.excludedTypes`) and carries no GPU-topology field. The REST v2 surface was 75 paths (86 on 2026-12-07, with builds still read-only and no topology field); GitHub builds can be read (`GET /serverless/{id}/builds`) but not started, and nothing covers topology or partitioning. REST v1, which had 33 Pod properties and 23 paths, was retired on 2026-11-15 ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
+`POST /serverless` picks GPU *pools* (`gpu.pools`, narrowed with `gpu.excludedTypes`) and carries no GPU-topology field. The REST v2 surface was 75 paths (86 on 2026-12-07, with builds still read-only and no topology field); GitHub builds can be read (`GET /serverless/{id}/builds`) but not started, and nothing covers topology or partitioning. REST v1, which had 33 Pod properties and 23 paths, was retired on 2026-11-15 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 So the lever is SKU selection. Everything below is about reading that lever correctly.
 
@@ -111,7 +111,7 @@ The legend, [from NVIDIA](https://docs.nvidia.com/deploy/nvidia-smi/index.html):
 
 `NV#` between every GPU pair is what you want. Anything from `PIX` downwards means your all-reduce traffic is crossing PCIe, and `SYS` means it is also crossing sockets.
 
-Run on a Runpod Secure Cloud Pod, 2× `NVIDIA A100-SXM4-80GB`, driver 595.91.07, 2026-11-05 ([#14](https://github.com/litkhai/runpod-hols/issues/14)):
+Run on a Runpod Secure Cloud Pod, 2× `NVIDIA A100-SXM4-80GB`, driver 595.91.07, 2026-11-05 ([#14](https://github.com/litkhai/notes-on-runpod/issues/14)):
 
 ```
 	GPU0	GPU1	NIC0 … NIC9	CPU Affinity	NUMA Affinity
@@ -298,7 +298,7 @@ Multi-Instance GPU 는 물리 카드 하나를 **GPU Instance** 로 잘라 각�
 | `gpu.allowedCudaVersions`, `gpu.minCudaVersion` | 호스트 CUDA 버전 |
 | `gpu.minRamPerGpu`, `gpu.minVcpuCountPerGpu` | GPU 당 호스트 자원 |
 
-`POST /serverless` 는 GPU *풀* (`gpu.pools`, `gpu.excludedTypes` 로 제외) 을 고를 뿐 GPU 토폴로지 필드가 없습니다. REST v2 는 75개 경로였으며 (2026-12-07 에는 86개, 빌드는 여전히 조회만, 토폴로지 필드 없음), GitHub 빌드는 조회 (`GET /serverless/{id}/builds`) 만 되고 시작할 수 없습니다. 토폴로지·파티셔닝용 경로는 없습니다. Pod 속성 33개, 경로 23개였던 REST v1 은 2026-11-15 에 폐기됐습니다 ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
+`POST /serverless` 는 GPU *풀* (`gpu.pools`, `gpu.excludedTypes` 로 제외) 을 고를 뿐 GPU 토폴로지 필드가 없습니다. REST v2 는 75개 경로였으며 (2026-12-07 에는 86개, 빌드는 여전히 조회만, 토폴로지 필드 없음), GitHub 빌드는 조회 (`GET /serverless/{id}/builds`) 만 되고 시작할 수 없습니다. 토폴로지·파티셔닝용 경로는 없습니다. Pod 속성 33개, 경로 23개였던 REST v1 은 2026-11-15 에 폐기됐습니다 ([#101](https://github.com/litkhai/notes-on-runpod/issues/101)).
 
 즉 레버는 SKU 선택 하나입니다. 아래는 그 레버를 제대로 읽는 방법입니다.
 
@@ -341,7 +341,7 @@ nvidia-smi topo -m
 
 모든 GPU 쌍이 `NV#` 인 것이 목표입니다. `PIX` 이하라면 all-reduce 트래픽이 PCIe 를 건너고 있다는 뜻이고, `SYS` 라면 소켓까지 넘고 있다는 뜻입니다.
 
-Runpod Secure Cloud Pod, `NVIDIA A100-SXM4-80GB` 2장, 드라이버 595.91.07, 2026-11-05 에 실행했습니다 ([#14](https://github.com/litkhai/runpod-hols/issues/14)).
+Runpod Secure Cloud Pod, `NVIDIA A100-SXM4-80GB` 2장, 드라이버 595.91.07, 2026-11-05 에 실행했습니다 ([#14](https://github.com/litkhai/notes-on-runpod/issues/14)).
 
 ```
 	GPU0	GPU1	NIC0 … NIC9	CPU Affinity	NUMA Affinity

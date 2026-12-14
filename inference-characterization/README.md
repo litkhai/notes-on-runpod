@@ -112,7 +112,7 @@ To measure one GPU type on different hosts, pin each run to a datacenter with `-
 
 Raw results: [`lab/results/`](./lab/results). Profile table: [`lab/results/PROFILE.md`](./lab/results/PROFILE.md).
 
-**Re-run on REST v2, 2026-11-26** ([#157](https://github.com/litkhai/runpod-hols/issues/157)): one Secure RTX 4090 with every use case ran end to end (`RTX_4090_v2`, C37) after the CUDA filter changed from an exact `allowedCudaVersions` list to `minCudaVersion`; figures stayed in October's range. The Community step ([#155](https://github.com/litkhai/runpod-hols/issues/155)) did not complete (C38).
+**Re-run on REST v2, 2026-11-26** ([#157](https://github.com/litkhai/notes-on-runpod/issues/157)): one Secure RTX 4090 with every use case ran end to end (`RTX_4090_v2`, C37) after the CUDA filter changed from an exact `allowedCudaVersions` list to `minCudaVersion`; figures stayed in October's range. The Community step ([#155](https://github.com/litkhai/notes-on-runpod/issues/155)) did not complete (C38).
 
 ---
 
@@ -224,4 +224,4 @@ python3 pod_sweep.py --label RTX_4090_community --gpu "NVIDIA GeForce RTX 4090" 
 
 원자료: [`lab/results/`](./lab/results). 프로파일 표: [`lab/results/PROFILE.md`](./lab/results/PROFILE.md).
 
-**REST v2 재실행, 2026-11-26** ([#157](https://github.com/litkhai/runpod-hols/issues/157)): CUDA 필터를 정확 일치 목록 `allowedCudaVersions` 에서 `minCudaVersion` 으로 바꾼 뒤, Secure RTX 4090 한 대로 모든 유즈케이스가 처음부터 끝까지 돌았다(`RTX_4090_v2`, C37). 수치는 10월 범위 안이었다. Community 단계([#155](https://github.com/litkhai/runpod-hols/issues/155))는 끝까지 가지 못했다(C38).
+**REST v2 재실행, 2026-11-26** ([#157](https://github.com/litkhai/notes-on-runpod/issues/157)): CUDA 필터를 정확 일치 목록 `allowedCudaVersions` 에서 `minCudaVersion` 으로 바꾼 뒤, Secure RTX 4090 한 대로 모든 유즈케이스가 처음부터 끝까지 돌았다(`RTX_4090_v2`, C37). 수치는 10월 범위 안이었다. Community 단계([#155](https://github.com/litkhai/notes-on-runpod/issues/155))는 끝까지 가지 못했다(C38).
