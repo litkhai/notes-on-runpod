@@ -43,7 +43,7 @@ Both scale to zero; `spendRate.current` was `0` on 2026-12-14 after the #198–#
 The account's spend limit read USD 100 per hour that day (80 on 2026-11-26).
 
 API keys (2026-12-19): the lab key is `runpod-hols-lab-2026-12-19`
-([#206](https://github.com/litkhai/notes-on-runpod/issues/206)). Checked with read-only calls that day:
+([#206](https://github.com/litkhai/notes-on-runpod/issues/206)), created with a six-month expiry (around 2027-06-19; replacing it is [#221](https://github.com/litkhai/notes-on-runpod/issues/221)). Checked with read-only calls that day:
 REST v2 `GET` on pods, serverless, clusters, network-volumes, templates, account/secrets,
 audit-logs, billing/balance, catalog/gpus, catalog/cpus, account, account/limits and
 registries all 200; `/tags` 403 (tagging needs an organization) and `/organization` 403
@@ -69,7 +69,8 @@ Tracked as issues — [all open](https://github.com/litkhai/notes-on-runpod/issu
 [new labs](https://github.com/litkhai/notes-on-runpod/issues?q=is%3Aopen+label%3Aenhancement).
 
 - Open on 2026-12-19:
-  [#208](https://github.com/litkhai/notes-on-runpod/issues/208) Terraform provider 2.2.0 follow-ups.
+  [#208](https://github.com/litkhai/notes-on-runpod/issues/208) Terraform provider 2.2.0 follow-ups ·
+  [#221](https://github.com/litkhai/notes-on-runpod/issues/221) lab key expires around 2027-06-19.
 - The repository was `litkhai/runpod-hols` until 2026-12-14 ([#201](https://github.com/litkhai/notes-on-runpod/issues/201)); what keeps the old name is listed in `AGENTS.md`.
 - On 2026-12-07: [#184](https://github.com/litkhai/notes-on-runpod/issues/184) and [#185](https://github.com/litkhai/notes-on-runpod/issues/185) were run and closed that day (C39, C40).
 - [#52](https://github.com/litkhai/notes-on-runpod/issues/52) (A100 cluster, host PCIe faults) stays recorded as a failure; multi-node over InfiniBand was shown on H100 SXM instead ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)).
