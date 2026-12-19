@@ -42,12 +42,21 @@ Both scale to zero; `spendRate.current` was `0` on 2026-12-14 after the #198–#
 `vLLM v2.22.5` (`56snfp0y0lh5qc`) was no longer on the account on 2026-12-07 ([#173](https://github.com/litkhai/notes-on-runpod/issues/173)).
 The account's spend limit read USD 100 per hour that day (80 on 2026-11-26).
 
-API keys (2026-11-24): `runpod-hols-lab-2026-11-24` is scoped — REST Write on Pods,
-Serverless, Instant clusters, Volumes, Templates, Secrets; Read on Audit logs, Billing,
-Catalog, Tags, Account; `api.runpod.ai` Read/Write; GraphQL None
-([#103](https://github.com/litkhai/notes-on-runpod/issues/103)); it expires 2026-12-24 — replacing it is [#206](https://github.com/litkhai/notes-on-runpod/issues/206).
+API keys (2026-12-19): the lab key is `runpod-hols-lab-2026-12-19`
+([#206](https://github.com/litkhai/notes-on-runpod/issues/206)), created with a six-month expiry (around 2027-06-19; replacing it is [#221](https://github.com/litkhai/notes-on-runpod/issues/221)). Checked with read-only calls that day:
+REST v2 `GET` on pods, serverless, clusters, network-volumes, templates, account/secrets,
+audit-logs, billing/balance, catalog/gpus, catalog/cpus, account, account/limits and
+registries all 200; `/tags` 403 (tagging needs an organization) and `/organization` 403
+(no membership:read); `api.runpod.ai` `/health` 200 on both console endpoints; GraphQL
+`{ myself { id } }` 401. Write scopes were not exercised.
+A key created earlier that day still answered GraphQL after its GraphQL scope was set to
+None in the console, so it was replaced rather than edited, and deleted.
+The previous lab key, `runpod-hols-lab-2026-11-24`, had REST Write on Pods, Serverless,
+Instant clusters, Volumes, Templates, Secrets; Read on Audit logs, Billing, Catalog, Tags,
+Account; `api.runpod.ai` Read/Write; GraphQL None
+([#103](https://github.com/litkhai/notes-on-runpod/issues/103)); it was deleted in the console on 2026-12-19, five days before it expired.
 The full-access `runpod-hols-2026-11-07` key was deleted in the console on 2026-12-07
-([#186](https://github.com/litkhai/notes-on-runpod/issues/186)); the lab key is the only one left.
+([#186](https://github.com/litkhai/notes-on-runpod/issues/186)); the new lab key is the only one left.
 
 > `Endpoint.health()` reports worker slots even when nothing is billing. It is
 > not a spend signal — read `spendRate.current` from `GET /v2/account/limits`
@@ -59,9 +68,9 @@ Tracked as issues — [all open](https://github.com/litkhai/notes-on-runpod/issu
 [needs a re-run](https://github.com/litkhai/notes-on-runpod/issues?q=is%3Aopen+label%3Are-verify) ·
 [new labs](https://github.com/litkhai/notes-on-runpod/issues?q=is%3Aopen+label%3Aenhancement).
 
-- Open on 2026-12-14, after #198–#201 were merged:
-  [#206](https://github.com/litkhai/notes-on-runpod/issues/206) lab key expires 2026-12-24 ·
-  [#208](https://github.com/litkhai/notes-on-runpod/issues/208) Terraform provider 2.2.0 follow-ups.
+- Open on 2026-12-19:
+  [#208](https://github.com/litkhai/notes-on-runpod/issues/208) Terraform provider 2.2.0 follow-ups ·
+  [#221](https://github.com/litkhai/notes-on-runpod/issues/221) lab key expires around 2027-06-19.
 - The repository was `litkhai/runpod-hols` until 2026-12-14 ([#201](https://github.com/litkhai/notes-on-runpod/issues/201)); what keeps the old name is listed in `AGENTS.md`.
 - On 2026-12-07: [#184](https://github.com/litkhai/notes-on-runpod/issues/184) and [#185](https://github.com/litkhai/notes-on-runpod/issues/185) were run and closed that day (C39, C40).
 - [#52](https://github.com/litkhai/notes-on-runpod/issues/52) (A100 cluster, host PCIe faults) stays recorded as a failure; multi-node over InfiniBand was shown on H100 SXM instead ([#19](https://github.com/litkhai/notes-on-runpod/issues/19)).
