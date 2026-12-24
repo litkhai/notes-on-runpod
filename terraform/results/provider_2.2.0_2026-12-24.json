@@ -1,0 +1,275 @@
+{
+ "date": "2026-12-24",
+ "terraform": "1.17.2",
+ "provider": "2.2.0 (GitHub release, filesystem mirror)",
+ "user_agents": {
+  "python": "Python-urllib/3.15",
+  "curl": "curl/8.7.1",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+ },
+ "steps": [
+  {
+   "at": "09:04:00",
+   "step": "plan create",
+   "rc": 2,
+   "changes": [
+    {
+     "resource": "runpod_pod.lab",
+     "actions": [
+      "create"
+     ],
+     "changed": null,
+     "known_after_apply": null
+    }
+   ],
+   "error": ""
+  },
+  {
+   "at": "09:05:17",
+   "step": "apply create",
+   "gpu": "NVIDIA RTX 2000 Ada Generation",
+   "rc": 0,
+   "seconds": 77.3,
+   "error": ""
+  },
+  {
+   "at": "09:05:18",
+   "step": "pod",
+   "id": "jjuol9eznz7u42",
+   "cost": 0.24,
+   "status": "RUNNING"
+  },
+  {
+   "at": "09:05:18",
+   "step": "jupyter",
+   "after_apply_s": 0.6,
+   "probe": "python /",
+   "status": 403,
+   "server": "cloudflare",
+   "location": null,
+   "title": "Access denied | jjuol9eznz7u42-8888.proxy.runpod.net used Cloudflare to restrict",
+   "body": null
+  },
+  {
+   "at": "09:05:18",
+   "step": "jupyter",
+   "after_apply_s": 0.6,
+   "probe": "curl /",
+   "status": 404,
+   "server": "cloudflare",
+   "location": null,
+   "title": null,
+   "body": ""
+  },
+  {
+   "at": "09:05:19",
+   "step": "jupyter",
+   "after_apply_s": 0.6,
+   "probe": "browser /",
+   "status": 404,
+   "server": "cloudflare",
+   "location": null,
+   "title": null,
+   "body": ""
+  },
+  {
+   "at": "09:05:19",
+   "step": "jupyter",
+   "after_apply_s": 0.6,
+   "probe": "python /api",
+   "status": 403,
+   "server": "cloudflare",
+   "location": null,
+   "title": "Access denied | jjuol9eznz7u42-8888.proxy.runpod.net used Cloudflare to restrict",
+   "body": null
+  },
+  {
+   "at": "09:05:19",
+   "step": "jupyter",
+   "after_apply_s": 0.6,
+   "probe": "curl /api",
+   "status": 200,
+   "server": "cloudflare",
+   "location": null,
+   "title": null,
+   "body": "{\"version\": \"2.21.1\"}"
+  },
+  {
+   "at": "09:05:20",
+   "step": "jupyter",
+   "after_apply_s": 0.6,
+   "probe": "browser /api",
+   "status": 200,
+   "server": "cloudflare",
+   "location": null,
+   "title": null,
+   "body": "{\"version\": \"2.21.1\"}"
+  },
+  {
+   "at": "09:05:26",
+   "step": "jupyter",
+   "after_apply_s": 7.9,
+   "probe": "curl /",
+   "status": 302,
+   "server": "cloudflare",
+   "location": "/lab?",
+   "title": null,
+   "body": ""
+  },
+  {
+   "at": "09:05:26",
+   "step": "jupyter",
+   "after_apply_s": 7.9,
+   "probe": "browser /",
+   "status": 302,
+   "server": "cloudflare",
+   "location": "/lab?",
+   "title": null,
+   "body": ""
+  },
+  {
+   "at": "09:06:22",
+   "step": "jupyter final",
+   "after_apply_s": 64.6,
+   "statuses": {
+    "python /": 403,
+    "curl /": 302,
+    "browser /": 302,
+    "python /api": 403,
+    "curl /api": 200,
+    "browser /api": 200
+   }
+  },
+  {
+   "at": "09:06:27",
+   "step": "jupyter inside",
+   "result": "200"
+  },
+  {
+   "at": "09:06:33",
+   "step": "plan no-op",
+   "rc": 0,
+   "changes": [
+    {
+     "resource": "runpod_pod.lab",
+     "actions": [
+      "no-op"
+     ],
+     "changed": [],
+     "known_after_apply": []
+    }
+   ],
+   "error": ""
+  },
+  {
+   "at": "09:06:37",
+   "step": "before rename",
+   "pid1_etimes": 84,
+   "marker": "m208"
+  },
+  {
+   "at": "09:06:38",
+   "step": "plan rename",
+   "rc": 2,
+   "changes": [
+    {
+     "resource": "runpod_pod.lab",
+     "actions": [
+      "update"
+     ],
+     "changed": [
+      "name"
+     ],
+     "known_after_apply": [
+      "args",
+      "cluster_id",
+      "cluster_ip",
+      "cost",
+      "created_at",
+      "cuda_version",
+      "data_center_id",
+      "env",
+      "global_networking",
+      "locked",
+      "machine_id",
+      "memory_in_gb",
+      "runtime",
+      "started_at",
+      "status",
+      "template_id",
+      "volume_encrypted"
+     ]
+    }
+   ],
+   "error": ""
+  },
+  {
+   "at": "09:06:41",
+   "step": "apply rename",
+   "rc": 0,
+   "seconds": 3.0,
+   "error": ""
+  },
+  {
+   "at": "09:06:43",
+   "step": "after rename",
+   "since_before_s": 5.3,
+   "name": "hol-208-pod-renamed",
+   "ssh_same": true,
+   "ssh_error": "ssh: connect to host <ip> port 37001: Connection refused"
+  },
+  {
+   "at": "09:07:09",
+   "step": "after rename",
+   "since_before_s": 30.7,
+   "name": "hol-208-pod-renamed",
+   "ssh_same": false,
+   "pid1_etimes": 24,
+   "marker": "no-marker"
+  },
+  {
+   "at": "09:07:35",
+   "step": "after rename",
+   "since_before_s": 56.6,
+   "name": "hol-208-pod-renamed",
+   "ssh_same": false,
+   "pid1_etimes": 50,
+   "marker": "no-marker"
+  },
+  {
+   "at": "09:08:00",
+   "step": "after rename",
+   "since_before_s": 81.9,
+   "name": "hol-208-pod-renamed",
+   "ssh_same": false,
+   "pid1_etimes": 75,
+   "marker": "no-marker"
+  },
+  {
+   "at": "09:08:25",
+   "step": "after rename",
+   "since_before_s": 107.3,
+   "name": "hol-208-pod-renamed",
+   "ssh_same": false,
+   "pid1_etimes": 101,
+   "marker": "no-marker"
+  },
+  {
+   "at": "09:08:47",
+   "step": "destroy",
+   "rc": 0,
+   "seconds": 2.0,
+   "error": ""
+  },
+  {
+   "at": "09:08:53",
+   "step": "end",
+   "minutes": 4.9,
+   "pods": 0,
+   "spendRate": {
+    "current": 0,
+    "limit": 100
+   }
+  }
+ ]
+}
