@@ -50,13 +50,14 @@ The rest of this page describes provider 1.0.8 and stays as the record of the Oc
 | Step | Result |
 |---|---|
 | 2.0.0 configuration planned on 2.2.0 | `02-pod` and `01-endpoint`: exit code 0, no change |
-| Rename an existing Pod (created on 2.0.0) | Applied in 2.6 s, but the plan also showed `env` changing and **the container restarted**: PID 1 was 21 s old before and 23 s old about 25 s later, and the SSH address changed. The changelog says a rename no longer restarts; a rename on a Pod created by 2.2.0 was not tried |
+| Rename an existing Pod (created on 2.0.0) | Applied in 2.6 s, but the plan also showed `env` changing and **the container restarted**: PID 1 was 21 s old before and 23 s old about 25 s later, and the SSH address changed. The changelog says a rename no longer restarts |
+| Rename a Pod created on 2.2.0 (2026-12-24, [#208](https://github.com/litkhai/notes-on-runpod/issues/208)) | **Restarted too.** `name` was the only configured value that changed. PID 1 was 84 s old before; 31 s later it was 24 s old, a file written to `/root` was gone and the SSH address had changed. By the 2.2.0 source, a rename leaves out `image` and an unchanged `env` but still sends `disk`, `ports` and `mounts`; which of them restarts the container was not isolated |
 | `wait_for_ready = true` added to that Pod | In-place, no restart (PID 1 26 s → 44 s) |
 | New Pod with `wait_for_ready = true` | `apply` took 110.9 s (2.1 s without it) and SSH answered 3 s later, `nvidia-smi` included |
 | `01-endpoint` on 2.2.0 | One `/runsync`: `Hello, Terraform!` in 32.4 s (cold start); `destroy` 5.8 s |
 | Warning on every plan | `API returned status 401` from "the GraphQL shim": the provider reads the deprecated `machine_id` and `volume_encrypted` (Pod) and `users` (endpoint) from GraphQL and reports them as null with a key without GraphQL. Same warning as on 2.0.0; not an error |
 
-The JupyterLab check after the new Pod got 403 for 5 minutes. The probe used Python's default User-Agent, which the proxy may refuse, so this says nothing about Jupyter.
+**JupyterLab after `wait_for_ready`, 2026-12-24** ([#208](https://github.com/litkhai/notes-on-runpod/issues/208)). `apply` took 77.3 s on an RTX 2000 Ada. With a browser or curl User-Agent, `/api` answered 200 within 3 s of `apply` returning, and `/` went from 404 to a redirect to `/lab` within 10 s. Python's default User-Agent got 403 (Cloudflare "Access denied") for all 65 s of probing, on the same Pod at the same time. That explains the five minutes of 403 on 2026-12-14: set a User-Agent when a script calls the proxy. The notebook UI was not opened in a browser. The Pod ran under 5 minutes at $0.24/hr, about USD 0.02. Record: [`./results/provider_2.2.0_2026-12-24.json`](./results/provider_2.2.0_2026-12-24.json).
 
 ### ⚠️ Read This First — Two Blocking Issues
 
@@ -292,13 +293,14 @@ The provider works for the core cases, but it is young — 9 releases, ~2,000 do
 | 단계 | 결과 |
 |---|---|
 | 2.0.0 설정을 2.2.0 으로 plan | `02-pod`, `01-endpoint` 모두 종료 코드 0, 변경 없음 |
-| 기존 Pod (2.0.0 으로 생성) 이름 변경 | 2.6초에 적용됐지만 plan 에 `env` 변경도 있었고 **컨테이너가 재시작됐습니다**: PID 1 이 21초였다가 약 25초 뒤 23초, SSH 주소도 바뀜. 변경 기록은 이름 변경이 더 이상 재시작하지 않는다고 합니다. 2.2.0 으로 만든 Pod 의 이름 변경은 해보지 않았습니다 |
+| 기존 Pod (2.0.0 으로 생성) 이름 변경 | 2.6초에 적용됐지만 plan 에 `env` 변경도 있었고 **컨테이너가 재시작됐습니다**: PID 1 이 21초였다가 약 25초 뒤 23초, SSH 주소도 바뀜. 변경 기록은 이름 변경이 더 이상 재시작하지 않는다고 합니다 |
+| 2.2.0 으로 만든 Pod 이름 변경 (2026-12-24, [#208](https://github.com/litkhai/notes-on-runpod/issues/208)) | **역시 재시작됐습니다.** 설정값 중 바뀐 것은 `name` 뿐이었습니다. PID 1 이 84초였다가 31초 뒤 24초였고, `/root` 에 쓴 파일이 사라졌으며 SSH 주소도 바뀌었습니다. 2.2.0 소스를 보면 이름 변경 때 `image` 와 바뀌지 않은 `env` 는 빼지만 `disk`, `ports`, `mounts` 는 여전히 보냅니다. 이 중 무엇이 재시작을 일으키는지는 가려내지 않았습니다 |
 | 그 Pod 에 `wait_for_ready = true` 추가 | 제자리 변경, 재시작 없음 (PID 1 26초 → 44초) |
 | `wait_for_ready = true` 로 새 Pod | `apply` 110.9초 (없을 때 2.1초), 3초 뒤 SSH 와 `nvidia-smi` 응답 |
 | 2.2.0 의 `01-endpoint` | `/runsync` 한 번: 32.4초에 `Hello, Terraform!` (콜드 스타트). `destroy` 5.8초 |
 | 모든 plan 의 경고 | "GraphQL shim" 의 `API returned status 401`: 프로바이더가 폐기 예정인 `machine_id`, `volume_encrypted` (Pod) 와 `users` (엔드포인트) 를 GraphQL 로 읽고, GraphQL 권한 없는 키에서는 null 로 둡니다. 2.0.0 과 같은 경고이며 오류가 아닙니다 |
 
-새 Pod 의 JupyterLab 확인은 5분 동안 403 이었습니다. 확인에 Python 기본 User-Agent 를 써서 프록시가 거절했을 수 있으므로, Jupyter 에 대해서는 아무것도 말해주지 않습니다.
+**`wait_for_ready` 뒤의 JupyterLab, 2026-12-24** ([#208](https://github.com/litkhai/notes-on-runpod/issues/208)). RTX 2000 Ada 에서 `apply` 는 77.3초 걸렸습니다. 브라우저나 curl User-Agent 로는 `apply` 가 끝난 지 3초 안에 `/api` 가 200 이었고, `/` 는 10초 안에 404 에서 `/lab` 리다이렉트로 바뀌었습니다. Python 기본 User-Agent 는 같은 Pod 에 같은 시각에 보냈는데도 확인한 65초 내내 403 (Cloudflare "Access denied") 이었습니다. 2026-12-14 의 5분간 403 은 이 때문입니다. 스크립트로 프록시를 부를 때는 User-Agent 를 지정하세요. 노트북 화면을 브라우저로 열어 보지는 않았습니다. Pod 는 시간당 $0.24 로 5분 미만 돌았고 약 USD 0.02 입니다. 기록: [`./results/provider_2.2.0_2026-12-24.json`](./results/provider_2.2.0_2026-12-24.json).
 
 ### ⚠️ 먼저 읽을 것 — 두 가지 차단 이슈
 
